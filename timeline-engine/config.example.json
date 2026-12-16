@@ -1,0 +1,20 @@
+{
+  "lockId": "example-01",
+  "source": {
+    "audio": "inputs/audio.wav",
+    "audioSha256": "REPLACE_WITH_64_HEX_DIGITS",
+    "srt": "inputs/captions.srt",
+    "srtSha256": "REPLACE_WITH_64_HEX_DIGITS"
+  },
+  "clip": {"startMs": 0, "endMs": 5000, "sampleRate": 48000},
+  "markersMs": [
+    {"name": "opening", "timeMs": 0},
+    {"name": "transition", "timeMs": 2500}
+  ],
+  "output": {
+    "wav": "output/voice.wav",
+    "srt": "output/captions.srt",
+    "javascript": "output/captions.js",
+    "report": "output/timeline-lock.md"
+  }
+}

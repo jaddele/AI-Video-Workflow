@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+examples/synthetic-timeline/generated/
+*.tmp
+*.temp
+*.log
+.pytest_cache/
