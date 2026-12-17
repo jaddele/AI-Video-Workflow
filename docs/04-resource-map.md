@@ -1,30 +1,53 @@
-# 开源工具资源地图
+# 开源工具资源地图与能力目录
 
-以下是设计包 v0.2 的候选链接和当时记录的仓库许可证，不包含第三方代码或素材，也不是安装清单。记录日期为 2026-12-16；本次整理未重新联网核验。版本、子目录、字体、示例、模型和云服务可能适用不同条款，使用前以官方对应版本的 LICENSE 和文档为准。
+本页是人工阅读入口。机器可读目录位于 `resources/capability-catalog.json`，字段定义见同目录的 `capability-catalog.schema.json`。
 
-## 视频制作与工作流
+## 目录定位
 
-| 官方仓库 | 设计包记录的许可证 |
+能力目录用于减少 Agent 每次从零搜索、筛选和重复评估的成本。它是候选资源索引，不是安装清单、可信名单或自动执行许可。目录中的记录可能过期；检索结果必须结合当前任务重新判断。
+
+首版目录从本页原有候选项目转录而来，保留来源说明。**本版没有逐一重新核验项目功能、维护状态、版本或许可证**，因此相关记录均标记为候选，许可证状态为未核验或自定义条款。不得把记录中的旧许可证标签当作法律结论。
+
+## Agent 检索流程
+
+1. **先查本地目录**：按任务描述、`domains`、`capabilities` 和 `search_terms` 检索现有记录。
+2. **检查适配性**：阅读候选项目当前 README、文档、发布记录、依赖和运行条件；确认它解决的是当前任务，而不是仅名称相似。
+3. **检查许可与风险**：核对当前提交中的 LICENSE、第三方素材/模型/字体条款、数据处理方式和安装脚本。没有明确许可证的代码不得默认可自由复用。
+4. **必要时再搜索 GitHub**：本地目录没有合适候选、信息过期或需求有变化时，才进行有针对性的仓库搜索。记录查询词和检索日期，避免无目标地重复搜索。
+5. **小范围试验**：在隔离或项目局部环境中验证安装、运行、输出质量、性能和兼容性。未验证前不得把候选标记为推荐。
+6. **更新目录**：只有在有证据时才更新状态、版本、许可证核验日期、测试结果和替代关系。
+
+## 状态定义
+
+| 状态 | 含义 |
 |---|---|
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | Apache-2.0 |
-| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | MIT |
-| [Motion Showreel / garden-skills](https://github.com/ConardLi/garden-skills) | MIT（仓库） |
-| [Motion Skills](https://github.com/iart-ai/motion-skills) | MIT |
-| [brief2mp4](https://github.com/qualixar/brief2mp4) | MIT |
-| [BrewReel](https://github.com/Finderchangchang/brewreel) | Apache-2.0 |
-| [video-shotcraft-dsh](https://github.com/kingselyjoe/video-shotcraft-dsh) | Apache-2.0 |
-| [FY Code Animation](https://github.com/Akillll-DuoHe/fy-code-animation) | 自定义条款，非标准开源许可证；须核验具体限制 |
-| [GSAP AI Skills](https://github.com/greensock/gsap-skills) | MIT（Skill 仓库；运行库条款另查） |
+| `candidate` | 已收录，尚未完成当前任务所需的评估 |
+| `reviewed` | 已阅读当前文档、维护情况和许可信息，但尚未在目标工作流中验证 |
+| `tested` | 已在明确环境和任务中实际运行，并记录证据 |
+| `recommended` | 在特定任务范围内通过验证，可优先考虑；不是所有场景的通用最佳选择 |
+| `deprecated` | 有替代或维护/兼容性原因，不建议新项目采用 |
+| `rejected` | 有明确理由不纳入当前能力集合 |
 
-## 图形、动画与音频
+状态不是永久属性。版本、许可证、维护情况和项目目标变化时，应重新审查。
 
-| 官方仓库 | 设计包记录的许可证 |
-|---|---|
-| [Three.js](https://github.com/mrdoob/three.js) | MIT |
-| [PixiJS](https://github.com/pixijs/pixijs) | MIT |
-| [Rough.js](https://github.com/rough-stuff/rough) | MIT |
-| [animeStudio](https://github.com/denerFernandes/animeStudio) | MIT |
-| [Drawn by Code](https://github.com/illodev/drawn-by-code) | 主代码 MIT；示例素材另查 |
-| [Papermotion](https://github.com/francozanardi/papermotion) | MIT |
-| [WhisperX](https://github.com/m-bain/whisperX) | BSD-2-Clause；模型及依赖另查 |
-| [FFmpeg](https://github.com/FFmpeg/FFmpeg) | LGPL-2.1-or-later；具体构建可能受 GPL 等条款影响，参见官方资料 |
+## 目录字段
+
+每条记录包含稳定 ID、仓库地址、资源类型、领域、能力标签、检索词、适用/不适用提示、许可证声明、评估状态和来源。后续可以增加版本、最近发布、维护活跃度、依赖、替代关系、测试证据和适配器，但应由真实需求驱动。
+
+## 何时搜索 GitHub
+
+优先使用结构化的仓库搜索，而不是无边界地扫描代码。GitHub REST API 的仓库搜索可按关键词和限定符缩小范围；代码搜索有单独的认证和速率限制。搜索结果也可能不完整，因此应检查项目原始仓库和具体版本。参见 [GitHub REST API 搜索文档](https://docs.github.com/en/rest/search/search)。
+
+## 许可与安全边界
+
+- 仓库许可证不一定覆盖其中的模型、数据集、字体、示例、图片、音乐或其他第三方资产。
+- 自定义条款、无许可证或许可范围不清楚的项目，保持候选状态；不得擅自复制、分发或集成。
+- 记录仓库地址和来源，不等于复制其代码。优先通过官方安装方式、包管理器、CLI、API、MCP 或 Skill 接口使用。
+- 检查安装脚本、依赖来源、网络访问、凭据需求和运行权限；未经用户授权，不安装大型依赖、不运行不可信脚本、不调用付费服务。
+- 能力目录本身不授权 Agent 修改公共仓库、替换生产依赖或发布内容。
+
+## 当前首批候选
+
+首批 17 项来自本页此前整理的候选列表。它们全部仍是 `candidate`，不是经过本轮测试的推荐名单。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
+
+后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
