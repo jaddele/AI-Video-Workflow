@@ -62,6 +62,21 @@ class WorkflowMemoryTests(unittest.TestCase):
         result = memory.search_memories(self.memory_dir, "rosdep 依赖安装", limit=2)
         self.assertEqual(result["failure_memory"][0]["id"], record_id)
 
+    def test_unconfirmed_failure_cannot_be_marked_resolved(self):
+        with self.assertRaisesRegex(memory.MemoryError, "confidence=confirmed"):
+            memory.add_failure_memory(
+                self.memory_dir,
+                project="Render",
+                title="Unverified fix",
+                symptom="Preview freezes.",
+                cause="The cause is not known.",
+                resolution="A restart appeared to help once.",
+                tags=["preview", "freeze"],
+                source="Unverified troubleshooting note",
+                confidence="observed",
+                status="resolved",
+            )
+
     def test_hypothesis_is_not_promoted_to_confirmed(self):
         memory.add_failure_memory(
             self.memory_dir,
