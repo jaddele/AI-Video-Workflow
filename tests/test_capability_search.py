@@ -118,6 +118,14 @@ class CapabilitySearchTests(unittest.TestCase):
         self.assertTrue(results)
         self.assertEqual(results[0]["id"], "whisperx")
 
+    def test_reviewed_upstream_entry_is_searchable_and_not_marked_tested(self):
+        records = search.load_catalog(search.DEFAULT_CATALOG)
+        item = next(record for record in records if record["id"] == "hyperframes")
+        self.assertEqual(item["review"]["status"], "reviewed")
+        self.assertFalse(item["review"]["tested_in_workflow"])
+        self.assertEqual(item["license"]["status"], "verified")
+        self.assertEqual(item["upstream"]["latest_release_tag"], "v0.10.46")
+
     def test_cli_json_output(self):
         with tempfile.TemporaryDirectory() as directory:
             catalog_path = Path(directory) / "catalog.json"
