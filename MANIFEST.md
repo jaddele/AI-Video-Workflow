@@ -21,7 +21,7 @@
 | `docs/09-license-and-attribution.md` | 设计包 v0.2 许可规范，移除私人项目名称 |
 | `docs/10-voice-and-timeline.md` | 设计包 v0.2 音频时间轴规范，补充现有引擎输入限制 |
 | `docs/11-workflow-memory.md` | 私有项目记忆与失败经验的格式、检索、隐私和生命周期规范 |
-| `docs/12-idea-evaluation-and-audience-interaction.md` | 新功能想法的市场/开源方案核验、复杂度门槛和短视频观众互动设计规范 |
+| `docs/12-audience-interaction-design.md` | 以信息缺口、预测、预期反转和叙事回收为核心的短视频观众互动与悬念设计规范 |
 | `templates/VIDEO_BRIEF.md`、`SCRIPT.md`、`STYLE_GUIDE.md`、`STORYBOARD.md`、`REVIEW.md` | 设计包 v0.2 的选题、口播、美术、分镜和审片模板 |
 | `templates/TIMELINE_LOCK.md`、`TOOL_PLAN.md`、`ASSET_MANIFEST.csv`、`DEPENDENCY_MANIFEST.csv` | 设计包 v0.2 的锁定、工具和权利登记模板 |
 | `skills/video-workflow/SKILL.md` | 本次依据工作流和用户要求编写并迭代；包含本地优先能力发现和候选审查边界，无第三方 Skill 副本 |
