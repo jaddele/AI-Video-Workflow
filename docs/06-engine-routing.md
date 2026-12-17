@@ -4,7 +4,7 @@
 
 ## 一条命令，先本地后 GitHub
 
-日常只运行：
+日常只运行一个入口（它会同时查找本机私有记忆、能力目录，并在必要时访问 GitHub）：
 
 ```bash
 python tools/capability_discovery.py "spatial motion graphics"
@@ -12,11 +12,12 @@ python tools/capability_discovery.py "spatial motion graphics"
 
 它按固定顺序工作：
 
-1. 检索本地 `resources/capability-catalog.json`。
-2. 如果有本地匹配，直接返回；默认不访问网络。
-3. 如果没有匹配，调用一次 GitHub Repository Search API，最多返回 5 个仓库摘要。
-4. 把精简元数据缓存到用户本机，默认 7 天；缓存过期才重新请求。
-5. 网络失败时回退到已有缓存；`--offline` 完全不联网，`--refresh --always-discover` 才强制对比最新结果。
+1. 检索本机 `.workflow-memory/` 中的项目记忆和失败经验，每类默认最多返回 2 条摘要；缺少记忆文件不影响运行。
+2. 检索本地 `resources/capability-catalog.json`。
+3. 如果能力目录有本地匹配，直接返回；默认不访问网络。
+4. 如果没有匹配，调用一次 GitHub Repository Search API，最多返回 5 个仓库摘要。
+5. 把精简元数据缓存到用户本机，默认 7 天；缓存过期才重新请求。
+6. 网络失败时回退到已有缓存；`--offline` 完全不联网，`--refresh --always-discover` 才强制对比最新结果。
 
 这套设计有意限制 Agent 的注意力和 token 消耗：
 
@@ -26,8 +27,11 @@ python tools/capability_discovery.py "spatial motion graphics"
 - 本地记录若为 `reviewed` 且 `reviewed_at` 在 90 天内，复用已有复核结论；除非任务涉及未覆盖细节或上游有重大变化，不重复读取 README/LICENSE。
 - 搜索接口只取仓库元数据，不逐仓库发起详情请求，不扫描源码，不下载代码。
 - 搜索结果只是候选，不是推荐、许可结论或安装授权。
+- 记忆目录是本机私有数据，默认被 Git 忽略；只读取命中摘要，不扫描完整文件。
 
 旧的 `tools/capability_search.py` 保留为纯离线检索器。需要本地匹配但禁止任何网络访问时，可直接使用它，或给发现器加 `--offline`。
+
+项目记忆的初始化、记录、检索和归档见 [项目记忆与失败经验](11-workflow-memory.md)。
 
 ## 评估边界
 
