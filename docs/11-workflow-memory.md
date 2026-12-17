@@ -8,18 +8,18 @@
 
 ## 隐私与存储位置
 
-默认存储在仓库根目录的 \`.workflow-memory/\`：
+默认存储在仓库根目录的 `.workflow-memory/`：
 
-- \`projects.json\`：项目背景、稳定决定、约束、已验证做法。
-- \`failures.json\`：故障症状、原因、解决方法和预防措施。
+- `projects.json`：项目背景、稳定决定、约束、已验证做法。
+- `failures.json`：故障症状、原因、解决方法和预防措施。
 
-该目录已加入根 \`.gitignore\`，不会随本仓库提交或推送。它是本机私有工作数据，不是云端同步或备份服务。需要在多个仓库间共享本机记忆时，可设置环境变量 \`AI_VIDEO_WORKFLOW_MEMORY_DIR\` 指向仓库外的私有目录，或使用 \`--memory-dir\` 指定位置。
+该目录已加入根 `.gitignore`，不会随本仓库提交或推送。它是本机私有工作数据，不是云端同步或备份服务。需要在多个仓库间共享本机记忆时，可设置环境变量 `AI_VIDEO_WORKFLOW_MEMORY_DIR` 指向仓库外的私有目录，或使用 `--memory-dir` 指定位置。
 
 首次使用：
 
-\`\`\`bash
+```bash
 python tools/workflow_memory.py init
-\`\`\`
+```
 
 不初始化也可以运行能力发现器；缺失的记忆文件会被当作空库，不影响其他检索。
 
@@ -29,9 +29,9 @@ python tools/workflow_memory.py init
 
 日常仍然只需要运行一个入口：
 
-\`\`\`bash
+```bash
 python tools/capability_discovery.py "spatial motion graphics"
-\`\`\`
+```
 
 该命令现在同时检索：
 
@@ -42,17 +42,17 @@ python tools/capability_discovery.py "spatial motion graphics"
 
 记忆检索是本地关键词匹配，要求查询词全部命中；不是语义搜索。Agent 只阅读命中的摘要，不得为了“了解上下文”而默认读取两个完整 JSON 文件。需要完整记录时，再用 ID 定点查看：
 
-\`\`\`bash
+```bash
 python tools/workflow_memory.py show <memory-id>
-\`\`\`
+```
 
-可用 \`--memory-limit 0\` 关闭记忆结果，或用 \`--memory-dir\` 指向其他私有目录。
+可用 `--memory-limit 0` 关闭记忆结果，或用 `--memory-dir` 指向其他私有目录。
 
 ## 记录项目记忆
 
 只保存对后续工作有持续价值的项目事实，例如：已确认的视觉方向、输出限制、工具选择、被创作者批准的流程决定、已验证的复用方法。能力条目使用“能力 -> 工具 -> 状态 -> 经验”格式，区分候选、已使用和已验证。
 
-\`\`\`bash
+```bash
 python tools/workflow_memory.py record-project ^
   --project "EP001" ^
   --title "Approved visual direction" ^
@@ -65,7 +65,9 @@ python tools/workflow_memory.py record-project ^
   --constraint "记录仍然有效的限制。" ^
   --source "项目 Brief 或审片记录的路径/名称" ^
   --confidence confirmed
-\`\`\`
+```
+
+其中 `--capability` 使用“能力 -> 工具 -> 状态 -> 经验”格式；`candidate` 表示候选，`used` 表示已使用，`verified` 表示已在目标项目验证。不要把候选写成已验证。
 
 PowerShell 和 CMD 的续行符不同；也可以把命令写成一行。重复的决定不应多次保存，先搜索现有记录。
 
@@ -73,11 +75,11 @@ PowerShell 和 CMD 的续行符不同；也可以把命令写成一行。重复�
 
 失败记录必须区分“看到了什么”和“确认了什么”：
 
-- \`hypothesis\`：原因只是猜测，状态通常为 \`open\`。
-- \`observed\`：故障现象可复现，但原因或修复尚未完全验证。
-- \`confirmed\`：原因与解决方法已经验证。
+- `hypothesis`：原因只是猜测，状态通常为 `open`。
+- `observed`：故障现象可复现，但原因或修复尚未完全验证。
+- `confirmed`：原因与解决方法已经验证。
 
-\`\`\`bash
+```bash
 python tools/workflow_memory.py record-failure ^
   --project "EP001" ^
   --title "Preview render stalls" ^
@@ -91,25 +93,25 @@ python tools/workflow_memory.py record-failure ^
   --confidence confirmed ^
   --status resolved ^
   --severity medium
-\`\`\`
+```
 
-不要把“重试后暂时正常”写成已确认根因。未解决问题可以先以 \`hypothesis\` + \`open\` 保存，之后验证再更新本地记录。
+不要把“重试后暂时正常”写成已确认根因。未解决问题可以先以 `hypothesis` + `open` 保存，之后验证再更新本地记录。
 
 ## 生命周期
 
 | 字段 | 用法 |
 |---|---|
-| 项目记忆 \`active\` | 当前项目仍适用，默认参与检索 |
-| 项目记忆 \`archived\` | 项目结束或结论不再适用，不参与默认检索 |
-| 失败记忆 \`open\` | 问题尚未解决，需避免重复排查 |
-| 失败记忆 \`resolved\` | 有已验证解决方法，可复用 |
-| 失败记忆 \`obsolete\` | 环境或版本变化后不再适用，不参与默认检索 |
+| 项目记忆 `active` | 当前项目仍适用，默认参与检索 |
+| 项目记忆 `archived` | 项目结束或结论不再适用，不参与默认检索 |
+| 失败记忆 `open` | 问题尚未解决，需避免重复排查 |
+| 失败记忆 `resolved` | 有已验证解决方法，可复用 |
+| 失败记忆 `obsolete` | 环境或版本变化后不再适用，不参与默认检索 |
 
 按 ID 归档：
 
-\`\`\`bash
+```bash
 python tools/workflow_memory.py archive <memory-id>
-\`\`\`
+```
 
 每条记录包含来源和更新时间。版本、工具、项目约束发生变化时，先核对旧记录是否仍有效；不要把过时结论继续当作事实。
 
@@ -126,7 +128,7 @@ python tools/workflow_memory.py archive <memory-id>
 
 ## 文件与接口
 
-- 机器可读格式：\`resources/project-memory.schema.json\`、\`resources/failure-memory.schema.json\`。
-- 本地实现：\`tools/workflow_memory.py\`。
-- 自动检索：\`tools/capability_discovery.py\`。
-- 自动化测试：\`tests/test_workflow_memory.py\` 和 \`tests/test_capability_discovery.py\`。
+- 机器可读格式：`resources/project-memory.schema.json`、`resources/failure-memory.schema.json`。
+- 本地实现：`tools/workflow_memory.py`。
+- 自动检索：`tools/capability_discovery.py`。
+- 自动化测试：`tests/test_workflow_memory.py` 和 `tests/test_capability_discovery.py`。
