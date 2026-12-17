@@ -1,0 +1,800 @@
+{
+  "catalog_version": "0.1.0",
+  "updated_at": "2026-12-17",
+  "records": [
+    {
+      "id": "hyperframes",
+      "name": "HyperFrames",
+      "repository": "heygen-com/hyperframes",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "resource_type": "framework",
+      "domains": [
+        "video-workflow",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "html-based-video-composition",
+        "browser-rendered-scenes",
+        "video-rendering"
+      ],
+      "search_terms": [
+        "html video",
+        "browser video renderer",
+        "web animation to video",
+        "video composition"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要将 HTML/CSS/JavaScript 场景组合并渲染为视频时，先检查当前版本的渲染链路与浏览器要求。"
+        ],
+        "not_for": [
+          "不要仅凭仓库名称推断它适合所有视频剪辑或时间轴任务。"
+        ]
+      },
+      "license": {
+        "recorded_value": "Apache-2.0",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "repository": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "resource_type": "framework",
+      "domains": [
+        "video-workflow",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "code-driven-animation",
+        "timeline-based-animation",
+        "programmatic-video"
+      ],
+      "search_terms": [
+        "programmatic animation",
+        "typescript animation",
+        "timeline animation",
+        "motion graphics"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要以代码组织动画场景和时间线，并希望将动画作为可维护工程时。"
+        ],
+        "not_for": [
+          "不要假设它与现有 HyperFrames 工程或渲染流程可以直接互换；需先做集成验证。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "garden-skills",
+      "name": "Motion Showreel / garden-skills",
+      "repository": "ConardLi/garden-skills",
+      "url": "https://github.com/ConardLi/garden-skills",
+      "resource_type": "skill-collection",
+      "domains": [
+        "agent-skills",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "motion-design-guidance",
+        "agent-workflow-reference"
+      ],
+      "search_terms": [
+        "motion design skill",
+        "animation agent skill",
+        "visual motion guidance"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要参考社区提供的动效设计 Skill 或动画工作流指引时，先检查具体 Skill 的内容、适配环境和来源。"
+        ],
+        "not_for": [
+          "不要将仓库整体视为已安装、已验证或默认可信的技能集合。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT (repository)",
+        "status": "unverified",
+        "notes": [
+          "仓库许可证不自动覆盖其中引用的第三方素材、字体或示例。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "motion-skills",
+      "name": "Motion Skills",
+      "repository": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "resource_type": "skill-collection",
+      "domains": [
+        "agent-skills",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "motion-design-guidance",
+        "agent-workflow-reference"
+      ],
+      "search_terms": [
+        "motion skill",
+        "animation skill",
+        "motion graphics agent"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要检索可供 Agent 参考的动效设计方法或动画执行指引时。"
+        ],
+        "not_for": [
+          "在阅读具体 Skill、依赖和许可证前，不要直接安装或执行其中内容。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "brief2mp4",
+      "name": "brief2mp4",
+      "repository": "qualixar/brief2mp4",
+      "url": "https://github.com/qualixar/brief2mp4",
+      "resource_type": "workflow",
+      "domains": [
+        "video-workflow",
+        "agent-workflows"
+      ],
+      "capabilities": [
+        "brief-to-video-workflow",
+        "video-production-automation"
+      ],
+      "search_terms": [
+        "brief to video",
+        "automated video workflow",
+        "video agent pipeline"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究从创意 Brief 到视频产物的自动化流程设计时，可作为工作流参考。"
+        ],
+        "not_for": [
+          "不要在未核对其输入假设、输出质量和依赖前直接替换本仓库流程。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "brewreel",
+      "name": "BrewReel",
+      "repository": "Finderchangchang/brewreel",
+      "url": "https://github.com/Finderchangchang/brewreel",
+      "resource_type": "workflow",
+      "domains": [
+        "video-workflow",
+        "agent-workflows"
+      ],
+      "capabilities": [
+        "video-production-workflow",
+        "video-automation-reference"
+      ],
+      "search_terms": [
+        "video workflow",
+        "automated video production",
+        "video agent"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要比较社区视频生产工作流、自动化步骤和 Agent 协作方式时。"
+        ],
+        "not_for": [
+          "不要假设其工作流、模型服务或依赖与本地环境兼容。"
+        ]
+      },
+      "license": {
+        "recorded_value": "Apache-2.0",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "video-shotcraft-dsh",
+      "name": "video-shotcraft-dsh",
+      "repository": "kingselyjoe/video-shotcraft-dsh",
+      "url": "https://github.com/kingselyjoe/video-shotcraft-dsh",
+      "resource_type": "workflow",
+      "domains": [
+        "video-workflow",
+        "agent-workflows"
+      ],
+      "capabilities": [
+        "shot-planning-reference",
+        "video-production-workflow"
+      ],
+      "search_terms": [
+        "shot planning",
+        "storyboard workflow",
+        "video production agent"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究镜头规划、分镜或 Agent 辅助视频生产流程时。"
+        ],
+        "not_for": [
+          "不要在未阅读其实现前将它视为可直接运行的渲染引擎。"
+        ]
+      },
+      "license": {
+        "recorded_value": "Apache-2.0",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "fy-code-animation",
+      "name": "FY Code Animation",
+      "repository": "Akillll-DuoHe/fy-code-animation",
+      "url": "https://github.com/Akillll-DuoHe/fy-code-animation",
+      "resource_type": "toolkit",
+      "domains": [
+        "motion-graphics",
+        "agent-skills"
+      ],
+      "capabilities": [
+        "code-driven-animation",
+        "animation-workflow-reference"
+      ],
+      "search_terms": [
+        "code animation",
+        "animation workflow",
+        "motion graphics code"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究代码驱动动画的实现方式或相关工作流时，先检查自定义条款和具体文件范围。"
+        ],
+        "not_for": [
+          "不得仅凭仓库存在就将其视为标准开源许可证下可自由复用的项目。"
+        ]
+      },
+      "license": {
+        "recorded_value": "Custom terms; not a standard open-source license",
+        "status": "custom",
+        "notes": [
+          "既有资源地图已提示其为自定义条款；使用前必须阅读当前条款并确认允许的用途。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "gsap-skills",
+      "name": "GSAP AI Skills",
+      "repository": "greensock/gsap-skills",
+      "url": "https://github.com/greensock/gsap-skills",
+      "resource_type": "skill-collection",
+      "domains": [
+        "agent-skills",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "gsap-usage-guidance",
+        "animation-agent-guidance"
+      ],
+      "search_terms": [
+        "GSAP skill",
+        "GSAP agent",
+        "JavaScript animation guidance"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "项目已经选择 GSAP，需要 Agent 按官方或社区指引编写动画时。"
+        ],
+        "not_for": [
+          "不要将 Skill 仓库的许可证等同于 GSAP 运行库的许可证；两者需要分别核验。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT (Skill repository; runtime license separate)",
+        "status": "unverified",
+        "notes": [
+          "Skill 仓库和 GSAP 运行库的许可边界不同，需分别核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "threejs",
+      "name": "Three.js",
+      "repository": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "resource_type": "library",
+      "domains": [
+        "graphics-rendering",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "3d-web-graphics",
+        "webgl-rendering",
+        "scene-graph"
+      ],
+      "search_terms": [
+        "3D web graphics",
+        "WebGL scene",
+        "3D browser animation"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要在浏览器中构建 3D 场景、物体和摄像机运动时。"
+        ],
+        "not_for": [
+          "若需求只是简单 2D 排版或轻量转场，不要默认引入 3D 引擎。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "pixijs",
+      "name": "PixiJS",
+      "repository": "pixijs/pixijs",
+      "url": "https://github.com/pixijs/pixijs",
+      "resource_type": "library",
+      "domains": [
+        "graphics-rendering",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "2d-rendering",
+        "web-graphics",
+        "sprite-animation"
+      ],
+      "search_terms": [
+        "2D renderer",
+        "WebGL 2D",
+        "sprite animation",
+        "interactive graphics"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要高性能 2D 图形、精灵或交互式画面渲染时。"
+        ],
+        "not_for": [
+          "若已有 SVG/DOM/Canvas 方案足够，不要无理由增加额外渲染层。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "roughjs",
+      "name": "Rough.js",
+      "repository": "rough-stuff/rough",
+      "url": "https://github.com/rough-stuff/rough",
+      "resource_type": "library",
+      "domains": [
+        "graphics-rendering",
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "hand-drawn-style-graphics",
+        "svg-canvas-drawing"
+      ],
+      "search_terms": [
+        "hand drawn SVG",
+        "sketch graphics",
+        "rough canvas drawing"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要手绘、草图或不规则线条风格的 SVG/Canvas 图形时。"
+        ],
+        "not_for": [
+          "不要将其当作完整视频时间轴或场景编排引擎。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "animestudio",
+      "name": "animeStudio",
+      "repository": "denerFernandes/animeStudio",
+      "url": "https://github.com/denerFernandes/animeStudio",
+      "resource_type": "unknown",
+      "domains": [
+        "motion-graphics"
+      ],
+      "capabilities": [
+        "animation-tooling"
+      ],
+      "search_terms": [
+        "animation studio",
+        "animation authoring",
+        "motion graphics tool"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "作为动画创作工具候选，需先阅读 README、确认项目定位和运行方式。"
+        ],
+        "not_for": [
+          "在项目定位、维护状态和许可未核实前，不要将它用于生产链路。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；功能描述刻意保持宽泛，待后续核验。"
+      }
+    },
+    {
+      "id": "drawn-by-code",
+      "name": "Drawn by Code",
+      "repository": "illodev/drawn-by-code",
+      "url": "https://github.com/illodev/drawn-by-code",
+      "resource_type": "toolkit",
+      "domains": [
+        "motion-graphics",
+        "graphics-rendering"
+      ],
+      "capabilities": [
+        "code-generated-illustration",
+        "drawn-visuals"
+      ],
+      "search_terms": [
+        "drawn by code",
+        "programmatic illustration",
+        "code generated visuals"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究通过代码生成插画或绘制型视觉素材的实现方式时。"
+        ],
+        "not_for": [
+          "不要默认示例素材与主代码适用相同许可证；需分别核验。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT (main code; example assets separate)",
+        "status": "unverified",
+        "notes": [
+          "既有资源地图提示示例素材另有许可边界。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "papermotion",
+      "name": "Papermotion",
+      "repository": "francozanardi/papermotion",
+      "url": "https://github.com/francozanardi/papermotion",
+      "resource_type": "library",
+      "domains": [
+        "motion-graphics",
+        "graphics-rendering"
+      ],
+      "capabilities": [
+        "paper-style-motion-graphics",
+        "animation"
+      ],
+      "search_terms": [
+        "paper motion graphics",
+        "paper animation",
+        "cutout animation"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究纸张、剪纸或纸艺风格动效时。"
+        ],
+        "not_for": [
+          "不要在未检查渲染方式和项目状态前将其当作可直接集成的生产依赖。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "unverified",
+        "notes": [
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "whisperx",
+      "name": "WhisperX",
+      "repository": "m-bain/whisperX",
+      "url": "https://github.com/m-bain/whisperX",
+      "resource_type": "cli-tool",
+      "domains": [
+        "audio",
+        "speech-processing"
+      ],
+      "capabilities": [
+        "speech-to-text",
+        "word-level-alignment",
+        "speaker-diarization"
+      ],
+      "search_terms": [
+        "audio transcription",
+        "word timestamps",
+        "speech alignment",
+        "speaker diarization"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要将语音转成文字、获得词级时间戳或进行说话人分离时。"
+        ],
+        "not_for": [
+          "不要忽略模型权重、第三方模型、依赖和硬件需求的独立许可及资源成本。"
+        ]
+      },
+      "license": {
+        "recorded_value": "BSD-2-Clause (models and dependencies separate)",
+        "status": "unverified",
+        "notes": [
+          "主仓库许可证不自动覆盖模型、权重和依赖。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    },
+    {
+      "id": "ffmpeg",
+      "name": "FFmpeg",
+      "repository": "FFmpeg/FFmpeg",
+      "url": "https://github.com/FFmpeg/FFmpeg",
+      "resource_type": "cli-tool",
+      "domains": [
+        "media-processing",
+        "audio",
+        "video-workflow"
+      ],
+      "capabilities": [
+        "audio-video-transcoding",
+        "media-inspection",
+        "filtering",
+        "muxing"
+      ],
+      "search_terms": [
+        "video encode",
+        "audio processing",
+        "transcoding",
+        "ffprobe",
+        "media muxing"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要执行音视频解码、编码、转封装、滤镜、媒体信息检查或批处理时。"
+        ],
+        "not_for": [
+          "不要只看项目仓库标签就推断本机二进制的构建许可；不同构建选项可能改变许可证义务。"
+        ]
+      },
+      "license": {
+        "recorded_value": "LGPL-2.1-or-later (specific builds may include GPL components)",
+        "status": "unverified",
+        "notes": [
+          "实际构建配置可能包含 GPL 组件；必须核对所使用二进制的构建选项和许可证。"
+        ]
+      },
+      "review": {
+        "status": "candidate",
+        "last_reviewed": null,
+        "tested_in_workflow": false,
+        "evidence": []
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-16",
+        "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      }
+    }
+  ]
+}
