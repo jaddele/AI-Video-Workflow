@@ -11,7 +11,7 @@
 5. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
 6. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
 
-其他入口：[选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [质量检查](docs/08-quality-gates.md) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
+其他入口：[选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [功能想法评估与观众互动设计](docs/12-idea-evaluation-and-audience-interaction.md) · [质量检查](docs/08-quality-gates.md) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
 
 ## 当前边界
 
