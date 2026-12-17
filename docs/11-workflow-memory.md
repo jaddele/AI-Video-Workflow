@@ -53,23 +53,12 @@ python tools/workflow_memory.py show <memory-id>
 只保存对后续工作有持续价值的项目事实，例如：已确认的视觉方向、输出限制、工具选择、被创作者批准的流程决定、已验证的复用方法。能力条目使用“能力 -> 工具 -> 状态 -> 经验”格式，区分候选、已使用和已验证。
 
 ```bash
-python tools/workflow_memory.py record-project ^
-  --project "EP001" ^
-  --title "Approved visual direction" ^
-  --summary "用一到两句话说明稳定背景和结论。" ^
-  --tag "motion graphics" ^
-  --tag "visual direction" ^
-  --capability "2D/2.5D parallax -> Motion Canvas -> verified: 记录使用结果" ^
-  --decision "记录已确认的决定。" ^
-  --known-good "记录已验证可复用的做法。" ^
-  --constraint "记录仍然有效的限制。" ^
-  --source "项目 Brief 或审片记录的路径/名称" ^
-  --confidence confirmed
+python tools/workflow_memory.py record-project --project "EP001" --title "Approved visual direction" --summary "用一到两句话说明稳定背景和结论。" --tag "motion graphics" --tag "visual direction" --capability "2D/2.5D parallax -> Motion Canvas -> verified: 记录使用结果" --decision "记录已确认的决定。" --known-good "记录已验证可复用的做法。" --constraint "记录仍然有效的限制。" --source "项目 Brief 或审片记录的路径/名称" --confidence confirmed
 ```
 
 其中 `--capability` 使用“能力 -> 工具 -> 状态 -> 经验”格式；`candidate` 表示候选，`used` 表示已使用，`verified` 表示已在目标项目验证。不要把候选写成已验证。
 
-PowerShell 和 CMD 的续行符不同；也可以把命令写成一行。重复的决定不应多次保存，先搜索现有记录。更新项目决定或追加能力时使用 `update-project <memory-id>`，例如：
+示例使用单行命令，可直接在 PowerShell 或 CMD 执行。重复的决定不应多次保存，先搜索现有记录。更新项目决定或追加能力时使用 `update-project <memory-id>`，例如：
 
 ```bash
 python tools/workflow_memory.py update-project <memory-id> --capability "audio timeline -> Timeline Engine -> verified: 已在项目中通过"
@@ -86,19 +75,7 @@ python tools/workflow_memory.py update-project <memory-id> --capability "audio t
 `status=resolved` 必须同时使用 `confidence=confirmed`；否则应保持 `status=open`，避免把临时缓解误记成已解决。
 
 ```bash
-python tools/workflow_memory.py record-failure ^
-  --project "EP001" ^
-  --title "Preview render stalls" ^
-  --symptom "描述可以复现的具体表现。" ^
-  --cause "记录已验证原因；尚未确认时明确写成假设。" ^
-  --resolution "记录实际验证过的解决方法；未解决时写明尚未解决。" ^
-  --prevention "记录下一次如何提前识别或避免。" ^
-  --tag "preview" ^
-  --tag "render" ^
-  --source "复现记录、测试报告或问题单" ^
-  --confidence confirmed ^
-  --status resolved ^
-  --severity medium
+python tools/workflow_memory.py record-failure --project "EP001" --title "Preview render stalls" --symptom "描述可以复现的具体表现。" --cause "记录已验证原因；尚未确认时明确写成假设。" --resolution "记录实际验证过的解决方法；未解决时写明尚未解决。" --prevention "记录下一次如何提前识别或避免。" --tag "preview" --tag "render" --source "复现记录、测试报告或问题单" --confidence confirmed --status resolved --severity medium
 ```
 
 不要把“重试后暂时正常”写成已确认根因。未解决问题可以先以 `hypothesis` + `open` 保存。验证后用 `update-failure` 更新根因、修复和状态：
