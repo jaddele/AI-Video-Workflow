@@ -33,7 +33,7 @@
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
 | `resources/project-memory.schema.json`、`resources/failure-memory.schema.json` | 本机私有项目记忆与失败经验的 JSON Schema；实际记录不进入仓库 |
-| `resources/capability-catalog.json` | 从原资源地图转录 17 个项目；6 项含 2026-12-17 上游复核记录，11 项保持候选状态；不包含第三方代码或素材 |
+| `resources/capability-catalog.json` | 包含 20 个项目；9 项含 2026-12-17 上游复核记录，11 项保持候选状态；不包含第三方代码或素材 |
 | `tools/capability_search.py` | Python 标准库离线关键词检索器；只读本地能力目录，不联网、不安装或执行候选项目 |
 | `tests/test_capability_search.py` | 能力检索器单元测试，使用临时合成目录和仓库目录样例 |
 | `tools/capability_discovery.py` | Python 标准库本地优先发现器；整合本机项目/失败记忆、能力目录、单次 GitHub 搜索和用户本机 7 天缓存，不安装或执行候选项目 |
