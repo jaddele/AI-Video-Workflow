@@ -1,6 +1,7 @@
 import datetime as dt
 import json
 import os
+import sys
 import tempfile
 import unittest
 import urllib.error
@@ -172,6 +173,24 @@ class CapabilityDiscoveryTests(unittest.TestCase):
     def test_limit_is_bounded(self):
         with self.assertRaisesRegex(ValueError, "between 1 and"):
             self.call_discover(limit=100)
+
+    def test_refresh_also_queries_even_with_local_match(self):
+        self.records = [{
+            "id": "spatial-motion",
+            "name": "Spatial Motion",
+            "repository": "example/spatial-motion",
+            "resource_type": "library",
+            "domains": ["motion-graphics"],
+            "capabilities": ["spatial motion graphics"],
+            "search_terms": ["spatial motion graphics"],
+            "selection_hints": {},
+            "review": {"status": "reviewed"},
+            "license": {"status": "verified", "recorded_value": "MIT"},
+        }]
+        with mock.patch.object(discovery.urllib.request, "urlopen", return_value=self.response(repo_item())) as request:
+            result = self.call_discover(refresh=True)
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(result["source"], "catalog+github_live")
 
     def test_always_discover_queries_even_with_local_match(self):
         self.records = [{
