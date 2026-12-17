@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaddele/AI-Video-Workflow/blob/main/resources/failure-memory.schema.json",
+  "title": "Private Failure Memory Store",
+  "type": "object",
+  "required": ["memory_version", "updated_at", "records"],
+  "properties": {
+    "memory_version": {"type": "string"},
+    "updated_at": {"type": "string", "format": "date"},
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "record_type", "project", "title", "symptom", "cause", "resolution", "tags", "confidence", "status", "severity", "created_at", "updated_at", "source"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "record_type": {"const": "failure"},
+          "project": {"type": "string", "minLength": 1, "maxLength": 200},
+          "title": {"type": "string", "minLength": 1, "maxLength": 200},
+          "symptom": {"type": "string", "minLength": 1, "maxLength": 5000},
+          "cause": {"type": "string", "minLength": 1, "maxLength": 5000},
+          "resolution": {"type": "string", "minLength": 1, "maxLength": 5000},
+          "prevention": {"type": "string", "default": ""},
+          "related_capability": {"type": "string", "default": ""},
+          "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "search_terms": {"type": "array", "items": {"type": "string"}, "default": []},
+          "confidence": {"enum": ["hypothesis", "observed", "confirmed"]},
+          "status": {"enum": ["open", "resolved", "obsolete"]},
+          "severity": {"enum": ["low", "medium", "high"]},
+          "created_at": {"type": "string", "format": "date"},
+          "updated_at": {"type": "string", "format": "date"},
+          "last_confirmed": {"type": ["string", "null"], "format": "date"},
+          "source": {"type": "string", "minLength": 1, "maxLength": 500}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
