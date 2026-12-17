@@ -121,6 +121,8 @@ def load_store(path: Path, record_type: str) -> dict[str, Any]:
                 _validate_text(record.get(field), field)
             if record.get("confidence") not in {"hypothesis", "observed", "confirmed"}:
                 raise MemoryError(f"{path.name} record {record_id} has invalid confidence.")
+            if status == "resolved" and record.get("confidence") != "confirmed":
+                raise MemoryError(f"{path.name} record {record_id} is resolved but its confidence is not confirmed.")
             if record.get("severity") not in {"low", "medium", "high"}:
                 raise MemoryError(f"{path.name} record {record_id} has invalid severity.")
         for field in ("created_at", "updated_at"):
@@ -381,7 +383,7 @@ def add_failure_memory(
     prevention: str = "",
     related_capability: str = "",
     confidence: str = "observed",
-    status: str = "resolved",
+    status: str = "open",
     severity: str = "medium",
     last_confirmed: str | None = None,
 ) -> str:
@@ -389,6 +391,8 @@ def add_failure_memory(
         raise MemoryError("Failure confidence must be hypothesis, observed, or confirmed.")
     if status not in {"open", "resolved", "obsolete"}:
         raise MemoryError("Failure status must be open, resolved, or obsolete.")
+    if status == "resolved" and confidence != "confirmed":
+        raise MemoryError("Resolved failures require confidence=confirmed; otherwise keep status=open.")
     if severity not in {"low", "medium", "high"}:
         raise MemoryError("Failure severity must be low, medium, or high.")
     if not tags:
@@ -472,6 +476,8 @@ def update_memory(
                 for value in cleaned:
                     if value not in current:
                         current.append(value)
+            if record_type == "failure" and record.get("status") == "resolved" and record.get("confidence") != "confirmed":
+                raise MemoryError("Resolved failures require confidence=confirmed.")
             record["updated_at"] = today()
             data["updated_at"] = today()
             write_store(path, data)
@@ -542,7 +548,7 @@ def build_parser() -> argparse.ArgumentParser:
     failure.add_argument("--tag", action="append", required=True)
     failure.add_argument("--source", required=True)
     failure.add_argument("--confidence", choices=("hypothesis", "observed", "confirmed"), default="observed")
-    failure.add_argument("--status", choices=("open", "resolved", "obsolete"), default="resolved")
+    failure.add_argument("--status", choices=("open", "resolved", "obsolete"), default="open")
     failure.add_argument("--severity", choices=("low", "medium", "high"), default="medium")
     failure.add_argument("--last-confirmed")
 
