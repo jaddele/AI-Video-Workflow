@@ -105,7 +105,7 @@ def search_catalog(
 
     for record in records:
         review_status = normalize(str(record.get("review", {}).get("status", "unknown")))
-        if not include_inactive and review_status in INACTIVE_STATUSES:
+        if not include_inactive and not status_filter and review_status in INACTIVE_STATUSES:
             continue
         if status_filter and review_status != status_filter:
             continue
@@ -122,7 +122,11 @@ def search_catalog(
         for field_name, weight, field_text in _search_fields(record):
             if not field_text:
                 continue
-            hits = {token for token in query_tokens if token in field_text}
+            field_tokens = set(field_text.split())
+            hits = {
+                token for token in query_tokens
+                if token in field_tokens or (not token.isascii() and token in field_text)
+            }
             if hits:
                 matched_tokens.update(hits)
                 score += weight * len(hits) / len(query_tokens)
@@ -132,7 +136,9 @@ def search_catalog(
                 if field_name not in matched_fields:
                     matched_fields.append(field_name)
 
-        if not matched_tokens:
+        # Require every query term to match somewhere in the record. This keeps
+        # broad multi-word queries from returning noisy one-word coincidences.
+        if len(matched_tokens) != len(set(query_tokens)):
             continue
 
         ranked.append(
