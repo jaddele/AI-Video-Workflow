@@ -180,6 +180,69 @@ class WorkflowMemoryTests(unittest.TestCase):
         result = memory.search_memories(self.memory_dir, "long")
         self.assertLessEqual(len(result["project_memory"][0]["summary"]), 220)
 
+    def test_update_failure_can_promote_hypothesis_after_verification(self):
+        record_id = memory.add_failure_memory(
+            self.memory_dir,
+            project="Render",
+            title="Preview stalls",
+            symptom="Preview stalls on a complex scene.",
+            cause="The cause is not known yet.",
+            resolution="Not yet resolved.",
+            tags=["preview", "render"],
+            source="Initial reproduction",
+            confidence="hypothesis",
+            status="open",
+        )
+        self.assertTrue(memory.update_memory(
+            self.memory_dir,
+            record_id,
+            updates={
+                "cause": "The preview renderer was processing hidden layers.",
+                "resolution": "Disable hidden layers during preview generation.",
+                "confidence": "confirmed",
+                "status": "resolved",
+                "last_confirmed": memory.today(),
+            },
+            append_values={"tags": ["hidden layers"]},
+        ))
+        result = memory.search_memories(self.memory_dir, "preview hidden layers")
+        item = result["failure_memory"][0]
+        self.assertEqual(item["confidence"], "confirmed")
+        self.assertEqual(item["status"], "resolved")
+        self.assertIn("hidden layers", item["tags"])
+
+    def test_update_project_appends_capability_without_duplicates(self):
+        record_id = memory.add_project_memory(
+            self.memory_dir,
+            project="Video",
+            title="Reusable capability",
+            summary="Keep a concise project baseline.",
+            tags=["video"],
+            capabilities=["timeline -> Timeline Engine -> verified"],
+            source="Approved project note",
+        )
+        memory.update_memory(
+            self.memory_dir,
+            record_id,
+            updates={"summary": "Updated stable project baseline."},
+            append_values={
+                "capabilities": [
+                    "timeline -> Timeline Engine -> verified",
+                    "2D parallax -> Motion Canvas -> candidate",
+                ],
+                "decisions": ["Keep the preview lightweight."],
+            },
+        )
+        record = memory.find_memory(self.memory_dir, record_id)
+        self.assertEqual(len(record["capabilities"]), 2)
+        self.assertEqual(record["summary"], "Updated stable project baseline.")
+
+    def test_memory_schemas_are_valid_json(self):
+        project = json.loads((ROOT / "resources" / "project-memory.schema.json").read_text(encoding="utf-8"))
+        failure = json.loads((ROOT / "resources" / "failure-memory.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("capabilities", project["properties"]["records"]["items"]["properties"])
+        self.assertIn("symptom", failure["properties"]["records"]["items"]["properties"])
+
     def test_archive_unknown_id_returns_false(self):
         self.assertFalse(memory.archive_memory(self.memory_dir, "missing"))
 
