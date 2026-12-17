@@ -11,7 +11,7 @@ description: Guide a creator and Codex through staged video production, from bri
 
 在选择第三方工具、Skill 或素材处理项目时，先定位仓库根目录并运行一次 `python tools/capability_discovery.py "<2-5 concise capability keywords>"`。它先检索本地目录；有匹配时不联网，无匹配时才进行一次 GitHub 仓库搜索，并将精简结果缓存 7 天。默认最多返回 5 个候选。不要再用其他搜索入口重复查询同一组关键词。
 
-仅在确实需要比较最新项目时使用 `--always-discover`；缓存过期或信息明显陈旧时才使用 `--refresh --always-discover`；`--offline` 禁止网络访问。最多深读前 1–3 个候选的 README、LICENSE 和必要的安装/依赖说明。搜索结果只是候选，不是质量排名、可信背书或安装许可。
+仅在确实需要比较最新项目时使用 `--always-discover`；缓存过期或信息明显陈旧时才使用 `--refresh --always-discover`；`--offline` 禁止网络访问。最多深读前 1–3 个新候选的 README、LICENSE 和必要的安装/依赖说明。若本地项目状态为 `reviewed` 且 `reviewed_at` 在 90 天内，复用目录中的已有结论，不重复读取相同文档；只有上游重大变化或当前任务需要未覆盖细节时才定点补读。搜索结果只是候选，不是质量排名、可信背书或安装许可。
 
 发现器不会逐个读取项目源码，不安装依赖、不运行脚本、不下载模型、不调用付费服务，也不会自动改写正式能力目录。阅读上游文档、版本、许可证、依赖和安装脚本；区分仓库许可证与模型、字体、示例素材等第三方条款。没有明确许可证的代码不得默认可自由复用。测试后再更新能力目录和证据。
 
