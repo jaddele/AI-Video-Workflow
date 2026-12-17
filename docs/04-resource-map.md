@@ -91,6 +91,20 @@ python tools/capability_search.py "video rendering" --json
 - 检查安装脚本、依赖来源、网络访问、凭据需求和运行权限；未经用户授权，不安装大型依赖、不运行不可信脚本、不调用付费服务。
 - 能力目录本身不授权 Agent 修改公共仓库、替换生产依赖或发布内容。
 
+## 音频分析与音效设计候选（2026-12-17）
+
+本轮针对 BGM 节奏/段落分析和按叙事检索 SFX 做了定向调研。以下项目均完成 README、许可文本和仓库元数据的资料审阅，但尚未在本工作流实测，状态只标记为 reviewed：
+
+| 项目 | 适用能力 | 当前判断 |
+|---|---|---|
+| [librosa](https://github.com/librosa/librosa) | 音频特征、onset、tempo/beat tracking、频谱分析 | 首选底层分析候选；ISC，发布活跃。可帮助找节奏锚点，但不会判断音乐叙事适配或自动设计混音。 |
+| [All-In-One](https://github.com/mir-aidj/all-in-one) | BPM、beat/downbeat、intro/verse/chorus 等结构标签 | 只在确实需要段落标签时评估；MIT，但依赖 PyTorch、NATTEN、Demucs 等，且上游最近提交较早，不作为默认依赖。 |
+| [foley](https://github.com/reeleehq/foley) | 按叙事语境检索、索引、筛选和编排音效，支持 MCP/CLI | 方向最贴近 SFX 自动化痛点；MIT，近期仍在开发，但版本号和社区采用度显示仍属早期。先隔离验证检索/编排，默认关闭生成和付费后端。 |
+
+Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；在明确接受该许可义务前，不作为默认候选。Freesound API 可用于搜索声音及元数据，但需 API key，素材许可与商业用途必须逐条核验。
+
+本工作流当前采用轻量路线：FFmpeg/ffprobe 负责媒体、响度、峰值、裁切与混音；需要节拍/频谱特征时再引入 librosa；需要语义化音效检索时再对 foley 做隔离验证。不要为了“自动化”一次安装全部工具。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。
+
 ## 当前首批候选
 
 首批 17 项来自本页此前整理的候选列表，其中 6 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
