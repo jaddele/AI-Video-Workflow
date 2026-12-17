@@ -198,6 +198,58 @@
             }
           },
           "additionalProperties": false
+        },
+        "upstream": {
+          "type": "object",
+          "description": "Public upstream metadata observed during a dated review; informational and time-sensitive.",
+          "required": [
+            "default_branch",
+            "pushed_at",
+            "archived",
+            "latest_release_tag",
+            "latest_release_published_at",
+            "repo_license_spdx",
+            "checked_at"
+          ],
+          "properties": {
+            "default_branch": {
+              "type": "string"
+            },
+            "pushed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "archived": {
+              "type": "boolean"
+            },
+            "latest_release_tag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "latest_release_published_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "repo_license_spdx": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false
