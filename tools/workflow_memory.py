@@ -62,6 +62,25 @@ def _validate_text(value: Any, field: str, *, required: bool = True) -> str:
     return cleaned
 
 
+def _validate_date(value: Any, field: str, *, optional: bool = False) -> None:
+    if optional and value is None:
+        return
+    if not isinstance(value, str):
+        raise MemoryError(f"'{field}' must be an ISO date.")
+    try:
+        dt.date.fromisoformat(value)
+    except ValueError as exc:
+        raise MemoryError(f"'{field}' must be an ISO date.") from exc
+
+
+def _clean_text_list(values: list[str] | None, field: str) -> list[str]:
+    if values is None:
+        return []
+    if not isinstance(values, list):
+        raise MemoryError(f"'{field}' must be a list of text values.")
+    return [_validate_text(value, field) for value in values]
+
+
 def load_store(path: Path, record_type: str) -> dict[str, Any]:
     """Load one local store and validate its minimal invariants."""
     if not path.exists():
@@ -93,6 +112,20 @@ def load_store(path: Path, record_type: str) -> dict[str, Any]:
         allowed = {"active", "archived"} if record_type == "project" else {"open", "resolved", "obsolete"}
         if status not in allowed:
             raise MemoryError(f"{path.name} record {record_id} has invalid status.")
+        if record_type == "project":
+            _validate_text(record.get("summary"), "summary")
+            if record.get("confidence") not in {"observed", "confirmed", "inferred"}:
+                raise MemoryError(f"{path.name} record {record_id} has invalid confidence.")
+        else:
+            for field in ("symptom", "cause", "resolution"):
+                _validate_text(record.get(field), field)
+            if record.get("confidence") not in {"hypothesis", "observed", "confirmed"}:
+                raise MemoryError(f"{path.name} record {record_id} has invalid confidence.")
+            if record.get("severity") not in {"low", "medium", "high"}:
+                raise MemoryError(f"{path.name} record {record_id} has invalid severity.")
+        for field in ("created_at", "updated_at"):
+            _validate_date(record.get(field), field)
+        _validate_date(record.get("last_confirmed"), "last_confirmed", optional=True)
     return data
 
 
@@ -256,6 +289,8 @@ def search_memories(memory_dir: Path, query: str, *, limit: int = DEFAULT_LIMIT)
         "failure_memory": [],
         "memory_error": None,
     }
+    if limit == 0:
+        return payload
     errors: list[str] = []
     for record_type, key in (("project", "project_memory"), ("failure", "failure_memory")):
         try:
@@ -314,10 +349,10 @@ def add_project_memory(
         "summary": _validate_text(summary, "summary"),
         "tags": [_validate_text(x, "tag") for x in tags],
         "search_terms": [],
-        "decisions": decisions or [],
-        "known_good": known_good or [],
-        "constraints": constraints or [],
-        "avoid": avoid or [],
+        "decisions": _clean_text_list(decisions, "decision"),
+        "known_good": _clean_text_list(known_good, "known_good"),
+        "constraints": _clean_text_list(constraints, "constraint"),
+        "avoid": _clean_text_list(avoid, "avoid"),
         "confidence": confidence,
         "status": "active",
         "created_at": today(),
@@ -325,6 +360,7 @@ def add_project_memory(
         "last_confirmed": last_confirmed,
         "source": _validate_text(source, "source"),
     }
+    _validate_date(last_confirmed, "last_confirmed", optional=True)
     return _add_record(memory_dir, "project", record)
 
 
@@ -373,6 +409,7 @@ def add_failure_memory(
         "last_confirmed": last_confirmed,
         "source": _validate_text(source, "source"),
     }
+    _validate_date(last_confirmed, "last_confirmed", optional=True)
     return _add_record(memory_dir, "failure", record)
 
 
