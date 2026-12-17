@@ -207,7 +207,9 @@ def github_search(
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise DiscoveryError("GitHub returned a response that was not valid JSON.") from exc
 
-    items = body.get("items") if isinstance(body, dict) else None
+    if not isinstance(body, dict):
+        raise DiscoveryError("GitHub returned an unexpected response shape.")
+    items = body.get("items")
     if not isinstance(items, list):
         raise DiscoveryError("GitHub response did not contain a repository results list.")
 
@@ -273,7 +275,7 @@ def discover(
 
     # A useful local match is the cheapest answer. Do not spend a network call
     # unless the caller explicitly asks to compare against fresh GitHub results.
-    if local_results and not always_discover:
+    if local_results and not always_discover and not refresh:
         return base
 
     search_query = build_search_query(query, language=language, min_stars=min_stars)
