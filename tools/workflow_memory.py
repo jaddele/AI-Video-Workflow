@@ -175,6 +175,7 @@ def _record_fields(record: dict[str, Any], record_type: str) -> list[tuple[str, 
             ("tags", 9, record.get("tags")),
             ("search_terms", 8, record.get("search_terms")),
             ("summary", 7, record.get("summary")),
+            ("capabilities", 7, record.get("capabilities")),
             ("decisions", 6, record.get("decisions")),
             ("known_good", 5, record.get("known_good")),
             ("constraints", 4, record.get("constraints")),
@@ -222,6 +223,7 @@ def _compact(record: dict[str, Any], record_type: str, score: float) -> dict[str
     if record_type == "project":
         common.update({
             "summary": _clip(record.get("summary", ""), 220),
+            "capabilities": [_clip(x, 140) for x in record.get("capabilities", [])[:3]],
             "decisions": [_clip(x, 120) for x in record.get("decisions", [])[:3]],
             "known_good": [_clip(x, 120) for x in record.get("known_good", [])[:3]],
             "constraints": [_clip(x, 100) for x in record.get("constraints", [])[:3]],
@@ -332,6 +334,7 @@ def add_project_memory(
     source: str,
     confidence: str = "observed",
     decisions: list[str] | None = None,
+    capabilities: list[str] | None = None,
     known_good: list[str] | None = None,
     constraints: list[str] | None = None,
     avoid: list[str] | None = None,
@@ -350,6 +353,7 @@ def add_project_memory(
         "tags": [_validate_text(x, "tag") for x in tags],
         "search_terms": [],
         "decisions": _clean_text_list(decisions, "decision"),
+        "capabilities": _clean_text_list(capabilities, "capability"),
         "known_good": _clean_text_list(known_good, "known_good"),
         "constraints": _clean_text_list(constraints, "constraint"),
         "avoid": _clean_text_list(avoid, "avoid"),
@@ -456,6 +460,7 @@ def build_parser() -> argparse.ArgumentParser:
     project.add_argument("--summary", required=True)
     project.add_argument("--tag", action="append", required=True)
     project.add_argument("--decision", action="append", default=[])
+    project.add_argument("--capability", action="append", default=[], help="Reusable capability entry: capability -> tool -> status -> note.")
     project.add_argument("--known-good", action="append", default=[])
     project.add_argument("--constraint", action="append", default=[])
     project.add_argument("--avoid", action="append", default=[])
@@ -522,6 +527,7 @@ def main(argv: list[str] | None = None) -> int:
                 source=args.source,
                 confidence=args.confidence,
                 decisions=args.decision,
+                capabilities=args.capability,
                 known_good=args.known_good,
                 constraints=args.constraint,
                 avoid=args.avoid,
