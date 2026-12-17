@@ -8,9 +8,24 @@
 
 首版目录从本页原有候选项目转录而来，保留来源说明。**本版没有逐一重新核验项目功能、维护状态、版本或许可证**，因此相关记录均标记为候选，许可证状态为未核验或自定义条款。不得把记录中的旧许可证标签当作法律结论。
 
+## 本地检索器
+
+仓库提供一个无第三方依赖的离线关键词检索器：
+
+```bash
+python tools/capability_search.py "speech to text" --domain speech-processing
+python tools/capability_search.py "hand drawn SVG" --type library --limit 5
+python tools/capability_search.py "video rendering" --json
+```
+
+- 默认读取仓库内的 `resources/capability-catalog.json`；可用 `--catalog` 指定其他目录文件。
+- 支持 `--domain`、`--type`、`--status`、`--limit` 和 `--json`。
+- 当前使用确定性的关键词匹配，要求查询词全部出现在同一条资源记录中；它不是语义向量检索，不联网，也不会安装或执行项目。
+- 没有结果时，再开展有针对性的 GitHub 搜索。Agent 应先提炼 2–5 个具体能力关键词，而不是把整段任务描述原样塞进检索器。
+
 ## Agent 检索流程
 
-1. **先查本地目录**：按任务描述、`domains`、`capabilities` 和 `search_terms` 检索现有记录。
+1. **先查本地目录**：优先运行 `python tools/capability_search.py "<concise task keywords>"`，再结合 `domains`、`capabilities` 和 `search_terms` 理解结果。
 2. **检查适配性**：阅读候选项目当前 README、文档、发布记录、依赖和运行条件；确认它解决的是当前任务，而不是仅名称相似。
 3. **检查许可与风险**：核对当前提交中的 LICENSE、第三方素材/模型/字体条款、数据处理方式和安装脚本。没有明确许可证的代码不得默认可自由复用。
 4. **必要时再搜索 GitHub**：本地目录没有合适候选、信息过期或需求有变化时，才进行有针对性的仓库搜索。记录查询词和检索日期，避免无目标地重复搜索。
