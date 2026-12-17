@@ -35,6 +35,7 @@ class WorkflowMemoryTests(unittest.TestCase):
             source="User-approved project review, 2026-12-17",
             confidence="confirmed",
             decisions=["Continue iterating the shared repository from actual production."],
+            capabilities=["2D/2.5D parallax -> spatial motion graphics -> verified visual direction"],
             known_good=["Keep production steps reusable and documented."],
         )
         result = memory.search_memories(self.memory_dir, "context mode", limit=2)
@@ -42,6 +43,7 @@ class WorkflowMemoryTests(unittest.TestCase):
         self.assertEqual(result["project_memory"][0]["id"], record_id)
         self.assertEqual(result["project_memory"][0]["confidence"], "confirmed")
         self.assertIn("reusable video workflow", result["project_memory"][0]["summary"])
+        self.assertIn("2D/2.5D parallax", result["project_memory"][0]["capabilities"][0])
 
     def test_record_failure_and_search_chinese_terms(self):
         record_id = memory.add_failure_memory(
@@ -197,6 +199,7 @@ class WorkflowMemoryTests(unittest.TestCase):
             "--summary", "Prefer illustrated 2D and 2.5D layers with parallax for this project.",
             "--tag", "spatial motion",
             "--tag", "illustration",
+            "--capability", "2D/2.5D parallax -> spatial motion graphics -> verified",
             "--source", "Approved project brief",
         )
         self.assertIn("Recorded project memory", result.stdout)
