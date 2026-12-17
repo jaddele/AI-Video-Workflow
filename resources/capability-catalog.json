@@ -44,6 +44,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/heygen-com/hyperframes/blob/main/README.md (blob bbc3fff86abd69c2cde7e4256b9e8a8eb141a609).",
+          "LICENSE inspected: https://github.com/heygen-com/hyperframes/blob/main/LICENSE (blob ae06b37e1c5116ccfaa615ac25ec1aabf5658d8c).",
+          "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-12-17T07:50:02Z; latest release v0.10.46 published 2026-12-15.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README describes HyperFrames as an open-source framework that deterministically renders HTML, CSS, JavaScript, media, and seekable animations to MP4; it also documents a separate hosted Studio product with free/paid plans.",
           "The current root LICENSE file contains Apache License 2.0.",
@@ -107,6 +110,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/motion-canvas/motion-canvas/blob/main/README.md (blob 446c8db1aa77f01ddea44d0ff89ed42aa03cd54b).",
+          "LICENSE inspected: https://github.com/motion-canvas/motion-canvas/blob/main/LICENSE (blob b30f04e173f68773714b7d9e2652caecbeec53f9).",
+          "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-07-02T20:01:32Z; latest release v3.17.2 published 2024-12-14.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README describes a TypeScript generator-based animation library plus a real-time preview editor, specialized for informative vector animation synchronized with voice-over.",
           "The current root LICENSE file contains the MIT License.",
@@ -444,6 +450,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/greensock/gsap-skills/blob/main/README.md (blob 5b7def98e5c1ad79d49c01d133f9370ebd65a2c5).",
+          "LICENSE inspected: https://github.com/greensock/gsap-skills/blob/main/LICENSE (blob fa2fe218371ee47b741db9d0fa7cf17cddc03eb8).",
+          "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-07-29T17:36:08Z; no latest release was returned.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README identifies this as the official GSAP AI Skills repository and says the Agent Skills are usable with Codex and other agents; it covers core API, timelines, plugins, frameworks, and performance.",
           "The current root LICENSE file contains the MIT License for this Skill repository; this is not by itself a license statement for every GSAP runtime distribution or third-party asset.",
@@ -506,6 +515,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/mrdoob/three.js/blob/dev/README.md (blob 7237aa514f305d2e3011a984673c07921076e2b6).",
+          "LICENSE inspected: https://github.com/mrdoob/three.js/blob/dev/LICENSE (blob 8ada2a5f982916b0ba4b7a0aa7de347587e745d7).",
+          "GitHub repository metadata checked 2026-12-17: default branch dev, archived=false, pushed_at=2026-12-17T08:32:39Z; latest release r187 published 2026-10-30.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README describes a JavaScript 3D library with WebGL/WebGPU renderers and SVG/CSS3D renderer addons; it includes scene/camera animation examples.",
           "The current root LICENSE file contains the MIT License.",
@@ -799,6 +811,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/m-bain/whisperX/blob/main/README.md (blob 931de933b73f675c3b2337a01b803ca55bba6460).",
+          "LICENSE inspected: https://github.com/m-bain/whisperX/blob/main/LICENSE (blob 21ec9f0a1ef9cdf0f0b4cadf510287102c244559).",
+          "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-11-21T12:32:21Z; latest release v3.8.6 published 2026-05-25.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README describes batched automatic speech recognition, word-level timestamps, and speaker diarization, using components including faster-whisper, wav2vec2 alignment, and pyannote-audio.",
           "The current root LICENSE file contains the BSD 2-Clause License.",
@@ -865,6 +880,9 @@
         "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
         "evidence": [
+          "README.md inspected: https://github.com/FFmpeg/FFmpeg/blob/master/README.md (blob 969e9ae2ae0a7bb31dfe22914989c8ec7c1de052).",
+          "COPYING.LGPLv2.1 inspected (blob 40924c2a6da76a2b0c639f6fe7ef0b2d095a6adb) and COPYING.GPLv2 inspected (blob d159169d1050894d3ea3b98e1c965c4058208fe1).",
+          "GitHub repository metadata checked 2026-12-17: default branch master, archived=false, pushed_at=2026-12-17T06:22:20Z; repository SPDX metadata is NOASSERTION and no latest release was returned.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
           "README describes FFmpeg as libraries and CLI tools for audio, video, subtitles, and metadata processing; it states the codebase is mainly LGPL with optional GPL components.",
           "Reviewed upstream COPYING.LGPLv2.1 and COPYING.GPLv2 files. GitHub repository metadata reports NOASSERTION, so inspect the exact source/build configuration rather than treating one SPDX label as universal.",
