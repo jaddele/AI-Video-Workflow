@@ -13,11 +13,11 @@
 | 6 Tool Routing | 确定最小可行工具与范围 | Codex 提案，GPT 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
 | 7 Assets | 准备插画、图表、录屏、实拍、音效、字体 | Codex + 创作者 | `assets/`、`asset-manifest.csv` | 当前候选使用的素材来源、用途及许可可追踪 |
 | 8A 样片 | 实现一个代表性片段并审片 | Codex + 创作者 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
-| 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Codex | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
+| 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Codex | `engine/`、全时长预览候选 | 全时长可审，交给第 9 阶段 |
 | 9 全片预览 | 检查叙事、重点画面、字幕、音画 | GPT + 创作者 + Codex | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
 | 10 Render | 最终规格渲染、转码、混音 | Codex | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
 | 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + GPT + Codex | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
-| 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
+| 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md`（按需复制 [复盘模板](../templates/RETROSPECTIVE.md)） | 审片和授权记录已归档 |
 
 文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。
 
@@ -35,3 +35,4 @@
 
 - **先脚本，再录音，再最终分镜。** 用锁定真人录音的时长和 SRT 定镜头。较简短的视频可将低成本预览同时提交为样片和全片预览，仍分别确认两组验收项。
 - **先复用本地环境。** 先在低成本预览中检查构图、镜头、节奏和性能。新增工具按 `tool-plan.md` 申报用途、替代方案、成本、许可与回滚方式。
+- **复盘可滚动记录。** 不必等整期结束才记录耗时、返工和复用情况；阶段结束后补充可验证的数据，最终再汇总结论。复盘应区分人工操作时间、总耗时和估算值。
