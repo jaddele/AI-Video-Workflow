@@ -19,6 +19,8 @@
 | 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + GPT + Codex | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
 | 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
 
+可选的创作者口播风格校准与私有档案见 [创作者口播风格档案](13-creator-voice-profile.md) 和 [档案模板](../templates/CREATOR_VOICE_PROFILE.md)。原始样本和已填写档案不得提交公开仓库。
+
 文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
 
 ## 三个审片确认点
