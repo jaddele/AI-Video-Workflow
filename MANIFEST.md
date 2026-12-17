@@ -4,7 +4,7 @@
 
 | 文件 | 来源与处理 |
 |---|---|
-| `README.md`、`.gitignore` | 本次新写的入口和忽略规则 |
+| `README.md`、`.gitignore` | 本次新写的入口和忽略规则；`.gitignore` 排除本机私有 `.workflow-memory/` |
 | `LICENSE` | 标准 MIT License 全文；版权署名 Copyright (c) 2026 Jared |
 | `THIRD_PARTY_NOTICES.md` | 必需外部工具与仅链接候选的许可边界 |
 | `MANIFEST.md`、`PRIVACY_LICENSE_REVIEW.md`、`RELEASE_READINESS.md`、`FINAL_RELEASE_REPORT.md` | 整理、检查和发布准备记录 |
@@ -20,17 +20,21 @@
 | `docs/08-quality-gates.md` | 设计包 v0.2 质量检查规范 |
 | `docs/09-license-and-attribution.md` | 设计包 v0.2 许可规范，移除私人项目名称 |
 | `docs/10-voice-and-timeline.md` | 设计包 v0.2 音频时间轴规范，补充现有引擎输入限制 |
+| `docs/11-workflow-memory.md` | 私有项目记忆与失败经验的格式、检索、隐私和生命周期规范 |
 | `templates/VIDEO_BRIEF.md`、`SCRIPT.md`、`STYLE_GUIDE.md`、`STORYBOARD.md`、`REVIEW.md` | 设计包 v0.2 的选题、口播、美术、分镜和审片模板 |
 | `templates/TIMELINE_LOCK.md`、`TOOL_PLAN.md`、`ASSET_MANIFEST.csv`、`DEPENDENCY_MANIFEST.csv` | 设计包 v0.2 的锁定、工具和权利登记模板 |
 | `skills/video-workflow/SKILL.md` | 本次依据工作流和用户要求编写并迭代；包含本地优先能力发现和候选审查边界，无第三方 Skill 副本 |
 | `examples/synthetic-timeline/generate.py`、`index.html`、`README.md` | 本次新写；合成正弦测试音、虚构字幕和简单浏览器演示 |
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
+| `resources/project-memory.schema.json`、`resources/failure-memory.schema.json` | 本机私有项目记忆与失败经验的 JSON Schema；实际记录不进入仓库 |
 | `resources/capability-catalog.json` | 从原资源地图转录 17 个项目；6 项含 2026-12-17 上游复核记录，11 项保持候选状态；不包含第三方代码或素材 |
 | `tools/capability_search.py` | Python 标准库离线关键词检索器；只读本地能力目录，不联网、不安装或执行候选项目 |
 | `tests/test_capability_search.py` | 能力检索器单元测试，使用临时合成目录和仓库目录样例 |
-| `tools/capability_discovery.py` | Python 标准库本地优先 GitHub 发现器；单次仓库搜索、用户本机 7 天缓存、过期缓存回退，不安装或执行候选项目 |
-| `tests/test_capability_discovery.py` | GitHub 发现器单元测试，使用模拟 HTTP 响应和临时缓存，不访问真实网络 |
+| `tools/capability_discovery.py` | Python 标准库本地优先发现器；整合本机项目/失败记忆、能力目录、单次 GitHub 搜索和用户本机 7 天缓存，不安装或执行候选项目 |
+| `tools/workflow_memory.py` | Python 标准库私有记忆管理器；本机初始化、检索、记录、查看和归档，无网络访问 |
+| `tests/test_capability_discovery.py` | 发现器单元测试，使用模拟 HTTP 响应、临时缓存和临时私有记忆，不访问真实网络 |
+| `tests/test_workflow_memory.py` | 项目/失败记忆初始化、检索、置信度、归档和 CLI 单元测试，使用临时目录 |
 | `.github/workflows/python-tests.yml` | 在推送和面向 main 的 Pull Request 上运行 Timeline Engine 与能力发现单元测试；仅使用 Python 标准库 |
 
-不复制依赖源码或二进制。能力目录只记录外部项目的公开元数据和链接，不构成安装或使用许可。FFmpeg 和 ffprobe 在运行时使用用户自行提供的本地版本；外部资源条款、版本和许可需在实际采用前核对。
+`.workflow-memory/` 是运行时私有目录，不属于本仓库发布内容；其实际 JSON 记录不应提交。\n\n不复制依赖源码或二进制。能力目录只记录外部项目的公开元数据和链接，不构成安装或使用许可。FFmpeg 和 ffprobe 在运行时使用用户自行提供的本地版本；外部资源条款、版本和许可需在实际采用前核对。
