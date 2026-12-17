@@ -107,6 +107,6 @@ Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；
 
 ## 当前首批候选
 
-首批 17 项来自本页此前整理的候选列表，其中 6 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
+目前目录共 20 项，其中 9 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
 
 后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
