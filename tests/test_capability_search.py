@@ -83,6 +83,12 @@ class CapabilitySearchTests(unittest.TestCase):
     def test_no_match_returns_empty_list(self):
         self.assertEqual(search.search_catalog(self.records, "unrelated quantum topic"), [])
 
+    def test_chinese_substring_searches_nested_hints(self):
+        item = resource("caption-helper", "Caption Helper", "example/caption-helper")
+        item["selection_hints"]["consider_when"] = ["适合处理视频字幕和口播文本"]
+        results = search.search_catalog([item], "视频字幕")
+        self.assertEqual([result["id"] for result in results], ["caption-helper"])
+
     def test_blank_query_and_invalid_limit_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "query"):
             search.search_catalog(self.records, "   ")
