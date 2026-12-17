@@ -23,6 +23,7 @@ from pathlib import Path
 from typing import Any
 
 from capability_search import DEFAULT_CATALOG, load_catalog, normalize, search_catalog
+from workflow_memory import DEFAULT_MEMORY_DIR, search_memories
 
 CACHE_FORMAT_VERSION = 1
 DEFAULT_TTL_HOURS = 168
@@ -239,6 +240,8 @@ def discover(
     refresh: bool = False,
     offline: bool = False,
     always_discover: bool = False,
+    memory_dir: Path = DEFAULT_MEMORY_DIR,
+    memory_limit: int = 2,
 ) -> dict[str, Any]:
     if limit < 1 or limit > MAX_LIMIT:
         raise ValueError(f"Limit must be between 1 and {MAX_LIMIT}.")
@@ -251,6 +254,7 @@ def discover(
     if refresh and offline:
         raise ValueError("--refresh and --offline cannot be used together.")
 
+    memory_results = search_memories(memory_dir, query, limit=memory_limit)
     local_results = search_catalog(
         records,
         query,
@@ -264,6 +268,9 @@ def discover(
         "query": query,
         "source": "catalog" if local_results else "none",
         "local_results": local_results,
+        "project_memory": memory_results["project_memory"],
+        "failure_memory": memory_results["failure_memory"],
+        "memory_error": memory_results["memory_error"],
         "github_results": [],
         "network_requested": False,
         "cache": {"hit": False, "stale": False, "fetched_at": None, "expires_at": None},
@@ -371,6 +378,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("query", nargs="+", help="Use 2-5 concise capability keywords, not a full task description.")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Local capability catalog JSON.")
     parser.add_argument("--cache-dir", type=Path, default=default_cache_dir(), help="User-local GitHub result cache directory.")
+    parser.add_argument("--memory-dir", type=Path, default=DEFAULT_MEMORY_DIR, help="Private local memory directory (never synced by this tool).")
+    parser.add_argument("--memory-limit", type=int, default=2, help="Maximum project and failure memory matches each (0-5, default 2).")
     parser.add_argument("--domain", help="Optional exact local catalog domain filter.")
     parser.add_argument("--type", "--resource-type", dest="resource_type", help="Optional local catalog resource type filter.")
     parser.add_argument("--status", help="Optional local catalog review status filter.")
@@ -389,6 +398,24 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def print_human(payload: dict[str, Any]) -> None:
+    projects = payload.get("project_memory", [])
+    failures = payload.get("failure_memory", [])
+    if projects:
+        print(f"Project memory matches: {len(projects)}")
+        for item in projects:
+            print(f"- {item['project']} / {item['title']} [{item['confidence']}]")
+            print(f"  {item['summary']}")
+            for decision in item.get("decisions", [])[:2]:
+                print(f"  Decision: {decision}")
+    if failures:
+        print(f"\nFailure memory matches: {len(failures)}")
+        for item in failures:
+            print(f"- {item['project']} / {item['title']} [{item['status']}; {item['confidence']}]")
+            print(f"  Symptom: {item['symptom']}")
+            print(f"  Cause: {item['cause']} | Resolution: {item['resolution']}")
+    if payload.get("memory_error"):
+        print(f"Memory notice: {payload['memory_error']}", file=sys.stderr)
+
     local = payload["local_results"]
     remote = payload["github_results"]
     if local:
@@ -449,6 +476,8 @@ def main(argv: list[str] | None = None) -> int:
             refresh=args.refresh,
             offline=args.offline,
             always_discover=args.always_discover,
+            memory_dir=args.memory_dir,
+            memory_limit=args.memory_limit,
         )
     except (OSError, ValueError) as exc:
         print(f"capability-discovery: {exc}", file=sys.stderr)
