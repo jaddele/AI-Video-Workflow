@@ -5,3 +5,4 @@ examples/synthetic-timeline/generated/
 *.temp
 *.log
 .pytest_cache/
+.cache/
