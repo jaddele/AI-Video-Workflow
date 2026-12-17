@@ -538,7 +538,7 @@ def build_parser() -> argparse.ArgumentParser:
     project.add_argument("--confidence", choices=("observed", "confirmed", "inferred"), default="observed")
     project.add_argument("--last-confirmed")
 
-    failure = sub.add_parser("record-failure", help="Record a failure, its cause and the verified resolution.")
+    failure = sub.add_parser("record-failure", help="Record a failure observation, hypothesis, or verified resolution.")
     failure.add_argument("--project", required=True)
     failure.add_argument("--title", required=True)
     failure.add_argument("--symptom", required=True)
