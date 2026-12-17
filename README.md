@@ -7,8 +7,9 @@
 1. 阅读 [生产流程与阶段门](docs/02-production-workflow.md)，按需复制 [模板](templates/) 到独立单期工作目录。
 2. 在 Codex 中按需使用 [Video Workflow Skill](skills/video-workflow/SKILL.md)：将该目录放入所用 Codex 环境的技能目录，或提供文件路径；其加载方式以当前环境为准。
 3. 使用 [Timeline Engine](timeline-engine/README.md) 将已锁定的音频和 SRT 转为音频片段、字幕、JavaScript 和报告。需要 Python 3.10+、本机 FFmpeg 与 ffprobe，无额外 Python 包。默认拒绝覆盖已有输出；明确允许覆盖时使用 `--force`。`--config` 相对启动目录，配置文件内部的相对路径相对配置文件所在目录。
-4. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
-5. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
+4. 可先用本地 [能力目录检索器](tools/capability_search.py) 查找已有开源工具：`python tools/capability_search.py "speech to text" --domain speech-processing`。它只检索本地目录，不联网、不安装依赖。
+5. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
+6. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
 
 其他入口：[选型资源地图](docs/04-resource-map.md) · [质量检查](docs/08-quality-gates.md) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
 
