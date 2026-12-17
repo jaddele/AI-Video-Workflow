@@ -138,8 +138,6 @@ class WorkflowMemoryTests(unittest.TestCase):
             memory.load_store(path, "project")
 
     def test_corrupt_project_store_does_not_hide_failure_matches(self):
-        memory.initialize(self.memory_dir)
-        (self.memory_dir / "projects.json").write_text("{broken", encoding="utf-8")
         memory.add_failure_memory(
             self.memory_dir,
             project="Audio",
@@ -150,6 +148,7 @@ class WorkflowMemoryTests(unittest.TestCase):
             tags=["subtitle", "audio", "timeline"],
             source="Test",
         )
+        (self.memory_dir / "projects.json").write_text("{broken", encoding="utf-8")
         result = memory.search_memories(self.memory_dir, "subtitle audio")
         self.assertIn("project:", result["memory_error"])
         self.assertEqual(len(result["failure_memory"]), 1)
@@ -158,6 +157,13 @@ class WorkflowMemoryTests(unittest.TestCase):
         result = memory.search_memories(self.memory_dir, "anything")
         self.assertEqual(result["project_memory"], [])
         self.assertEqual(result["failure_memory"], [])
+        self.assertIsNone(result["memory_error"])
+
+    def test_zero_limit_does_not_read_memory_files(self):
+        self.memory_dir.mkdir(parents=True)
+        (self.memory_dir / "projects.json").write_text("{broken", encoding="utf-8")
+        result = memory.search_memories(self.memory_dir, "anything", limit=0)
+        self.assertEqual(result["project_memory"], [])
         self.assertIsNone(result["memory_error"])
 
     def test_compact_results_clip_long_text(self):
