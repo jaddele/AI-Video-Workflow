@@ -245,6 +245,8 @@ def discover(
 ) -> dict[str, Any]:
     if limit < 1 or limit > MAX_LIMIT:
         raise ValueError(f"Limit must be between 1 and {MAX_LIMIT}.")
+    if memory_limit < 0 or memory_limit > 5:
+        raise ValueError("Memory limit must be between 0 and 5.")
     if ttl_hours < 1:
         raise ValueError("--ttl-hours must be at least 1.")
     if sort not in {"best-match", "stars", "updated"}:
