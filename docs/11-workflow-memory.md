@@ -69,7 +69,11 @@ python tools/workflow_memory.py record-project ^
 
 其中 `--capability` 使用“能力 -> 工具 -> 状态 -> 经验”格式；`candidate` 表示候选，`used` 表示已使用，`verified` 表示已在目标项目验证。不要把候选写成已验证。
 
-PowerShell 和 CMD 的续行符不同；也可以把命令写成一行。重复的决定不应多次保存，先搜索现有记录。
+PowerShell 和 CMD 的续行符不同；也可以把命令写成一行。重复的决定不应多次保存，先搜索现有记录。更新项目决定或追加能力时使用 `update-project <memory-id>`，例如：
+
+```bash
+python tools/workflow_memory.py update-project <memory-id> --capability "audio timeline -> Timeline Engine -> verified: 已在项目中通过"
+```
 
 ## 记录失败经验
 
@@ -95,7 +99,11 @@ python tools/workflow_memory.py record-failure ^
   --severity medium
 ```
 
-不要把“重试后暂时正常”写成已确认根因。未解决问题可以先以 `hypothesis` + `open` 保存，之后验证再更新本地记录。
+不要把“重试后暂时正常”写成已确认根因。未解决问题可以先以 `hypothesis` + `open` 保存。验证后用 `update-failure` 更新根因、修复和状态：
+
+```bash
+python tools/workflow_memory.py update-failure <memory-id> --cause "已复现并确认的根因" --resolution "已验证的修复步骤" --confidence confirmed --status resolved --last-confirmed 2026-12-17
+```
 
 ## 生命周期
 
