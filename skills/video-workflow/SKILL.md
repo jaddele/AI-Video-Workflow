@@ -25,4 +25,4 @@ description: Guide a creator and Codex through staged video production, from bri
 6. 制作具有代表性的样片，提交可检查的候选和具体问题，等待创作者确认后再扩展。全片预览和最终发布版分别提交审查，记录版本、问题及确认结果；确认只覆盖用户明确批准的范围。对于简短项目，同一候选可同时供多个阶段审查，但各项确认须明确。
 7. 经批准推进后复查受变更影响的内容、字幕、画面和音画同步；最终渲染和发布遵守单独授权。报告实际验证、未验证事项和下一步，不把技术检查当作创作者审美确认。
 
-仓库内可用 [阶段流程](../../docs/02-production-workflow.md)、[模板](../../templates/)、[成本规范](../../docs/05-cost-and-permission.md)、[观众互动与悬念设计](../../docs/12-audience-interaction-design.md)、[创作者口播风格档案](../../docs/13-creator-voice-profile.md)、[配乐分析与音效设计](../../docs/14-audio-direction-and-sound-design.md) 与 [质量检查](../../docs/08-quality-gates.md)。复制 Skill 到其他位置时，这些相对路径可能不再可用；按当前仓库定位对应文档。
+仓库内可用 [阶段流程](../../docs/02-production-workflow.md)、[模板](../../templates/)、[成本规范](../../docs/05-cost-and-permission.md)、[观众互动与悬念设计](../../docs/12-audience-interaction-design.md) 与 [配乐和音效设计](../../docs/13-sound-design.md)、[创作者口播风格档案](../../docs/13-creator-voice-profile.md)、[配乐分析与音效设计](../../docs/14-audio-direction-and-sound-design.md) 与 [质量检查](../../docs/08-quality-gates.md)。复制 Skill 到其他位置时，这些相对路径可能不再可用；按当前仓库定位对应文档。
