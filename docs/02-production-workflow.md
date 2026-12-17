@@ -11,7 +11,7 @@
 | 4 Voice | 真人录音，导出并校订 SRT | 创作者 + Codex | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
 | 5 Storyboard | 依据锁定音频拆镜头 | GPT + Codex | `storyboard.md` | 毫秒区间覆盖音频，字幕段、停顿及重要落点可追踪 |
 | 6 Tool Routing | 确定最小可行工具与范围 | Codex 提案，GPT 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
-| 7 Assets | 准备插画、图表、录屏、实拍、音效、字体 | Codex + 创作者 | `assets/`、`asset-manifest.csv` | 当前候选使用的素材来源、用途及许可可追踪 |
+| 7 Assets & Audio | 准备插画、图表、录屏、实拍、BGM、音效、字体，并依据锁定人声形成声音方案 | Codex 提案，创作者审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
 | 8A 样片 | 实现一个代表性片段并审片 | Codex + 创作者 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
 | 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Codex | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
 | 9 全片预览 | 检查叙事、重点画面、字幕、音画 | GPT + 创作者 + Codex | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
@@ -20,6 +20,8 @@
 | 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
 
 可选的创作者口播风格校准与私有档案见 [创作者口播风格档案](13-creator-voice-profile.md) 和 [档案模板](../templates/CREATOR_VOICE_PROFILE.md)。原始样本和已填写档案不得提交公开仓库。
+
+配乐候选分析、BGM 时间安排、SFX 事件表、混音与许可记录见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 和 [音频方案模板](../templates/AUDIO_PLAN.md)。
 
 文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
 
