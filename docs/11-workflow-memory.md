@@ -50,7 +50,7 @@ python tools/workflow_memory.py show <memory-id>
 
 ## 记录项目记忆
 
-只保存对后续工作有持续价值的项目事实，例如：已确认的视觉方向、输出限制、工具选择、被创作者批准的流程决定、已验证的复用方法。
+只保存对后续工作有持续价值的项目事实，例如：已确认的视觉方向、输出限制、工具选择、被创作者批准的流程决定、已验证的复用方法。能力条目使用“能力 -> 工具 -> 状态 -> 经验”格式，区分候选、已使用和已验证。
 
 \`\`\`bash
 python tools/workflow_memory.py record-project ^
@@ -59,6 +59,7 @@ python tools/workflow_memory.py record-project ^
   --summary "用一到两句话说明稳定背景和结论。" ^
   --tag "motion graphics" ^
   --tag "visual direction" ^
+  --capability "2D/2.5D parallax -> Motion Canvas -> verified: 记录使用结果" ^
   --decision "记录已确认的决定。" ^
   --known-good "记录已验证可复用的做法。" ^
   --constraint "记录仍然有效的限制。" ^
