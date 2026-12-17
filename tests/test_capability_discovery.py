@@ -11,6 +11,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import capability_discovery as discovery
+import workflow_memory as memory
 
 
 def repo_item(name="demo/tool", description="A demo animation tool"):
@@ -49,7 +50,8 @@ class FakeResponse:
 class CapabilityDiscoveryTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.cache_dir = Path(self.temp.name)
+        self.cache_dir = Path(self.temp.name) / "cache"
+        self.memory_dir = Path(self.temp.name) / "memory"
         self.records = []
 
     def tearDown(self):
@@ -63,6 +65,7 @@ class CapabilityDiscoveryTests(unittest.TestCase):
             "spatial motion graphics",
             self.records,
             cache_dir=self.cache_dir,
+            memory_dir=self.memory_dir,
             **kwargs,
         )
 
@@ -191,6 +194,71 @@ class CapabilityDiscoveryTests(unittest.TestCase):
             result = self.call_discover(refresh=True)
         self.assertEqual(request.call_count, 1)
         self.assertEqual(result["source"], "catalog+github_live")
+
+    def test_discovery_includes_private_memory_and_keeps_local_short_circuit(self):
+        self.records = [{
+            "id": "spatial-motion",
+            "name": "Spatial Motion",
+            "repository": "example/spatial-motion",
+            "resource_type": "library",
+            "domains": ["motion-graphics"],
+            "capabilities": ["spatial motion graphics"],
+            "search_terms": ["spatial motion graphics"],
+            "selection_hints": {},
+            "review": {"status": "reviewed"},
+            "license": {"status": "verified", "recorded_value": "MIT"},
+        }]
+        memory.add_project_memory(
+            self.memory_dir,
+            project="EP001",
+            title="Spatial motion direction",
+            summary="Use illustrated 2D and 2.5D layers with camera parallax.",
+            tags=["spatial motion graphics", "illustration"],
+            source="Approved visual brief",
+            confidence="confirmed",
+        )
+        memory.add_failure_memory(
+            self.memory_dir,
+            project="EP001",
+            title="Spatial motion preview overload",
+            symptom="Spatial motion graphics preview becomes slow with too many layers.",
+            cause="The preview contains more active layers than needed for review.",
+            resolution="Disable nonessential layers for preview and restore them for final output.",
+            tags=["spatial motion graphics", "preview", "render"],
+            source="Confirmed production note",
+            confidence="confirmed",
+        )
+        with mock.patch.object(discovery.urllib.request, "urlopen", side_effect=AssertionError("network call")) as request:
+            result = self.call_discover()
+        self.assertEqual(request.call_count, 0)
+        self.assertEqual(result["source"], "catalog")
+        self.assertEqual(result["project_memory"][0]["project"], "EP001")
+        self.assertEqual(result["failure_memory"][0]["project"], "EP001")
+        self.assertIsNone(result["memory_error"])
+
+    def test_corrupt_memory_does_not_block_catalog_search(self):
+        self.records = [{
+            "id": "spatial-motion",
+            "name": "Spatial Motion",
+            "repository": "example/spatial-motion",
+            "resource_type": "library",
+            "domains": ["motion-graphics"],
+            "capabilities": ["spatial motion graphics"],
+            "search_terms": ["spatial motion graphics"],
+            "selection_hints": {},
+            "review": {"status": "reviewed"},
+            "license": {"status": "verified", "recorded_value": "MIT"},
+        }]
+        self.memory_dir.mkdir(parents=True)
+        (self.memory_dir / "projects.json").write_text("{broken", encoding="utf-8")
+        with mock.patch.object(discovery.urllib.request, "urlopen", side_effect=AssertionError("network call")):
+            result = self.call_discover()
+        self.assertEqual(result["local_results"][0]["id"], "spatial-motion")
+        self.assertIn("project:", result["memory_error"])
+
+    def test_memory_limit_is_bounded(self):
+        with self.assertRaisesRegex(ValueError, "Memory limit"):
+            self.call_discover(memory_limit=6)
 
     def test_always_discover_queries_even_with_local_match(self):
         self.records = [{
