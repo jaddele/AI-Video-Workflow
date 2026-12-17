@@ -13,7 +13,7 @@
 | `docs/01-product-charter.md` | 依据设计包 v0.2 总纲改写，移除个人偏好及未实现能力的暗示 |
 | `docs/02-production-workflow.md` | 设计包 v0.2 生产流程 |
 | `docs/03-visual-language.md` | 依据设计包 v0.2 视觉语言改写为按期选择 |
-| `docs/04-resource-map.md` | 从设计包 v0.2 摘录官方链接和许可证记录；FFmpeg 链接及许可提示为本次补充。未复制第三方项目代码或素材 |
+| `docs/04-resource-map.md` | 原有候选资源地图；本次增加机器可读能力目录入口、Agent 检索流程、状态定义和许可/安全边界 |
 | `docs/05-cost-and-permission.md` | 设计包 v0.2 成本与权限规范 |
 | `docs/06-engine-routing.md` | 依据设计包 v0.2 工具选择原则重新编写，去除个人默认技术栈 |
 | `docs/07-repository-structure.md` | 根据本候选实际结构及设计包的单期目录原则重新编写 |
@@ -25,5 +25,7 @@
 | `skills/video-workflow/SKILL.md` | 本次依据工作流和用户要求新写；无第三方 Skill 副本 |
 | `examples/synthetic-timeline/generate.py`、`index.html`、`README.md` | 本次新写；合成正弦测试音、虚构字幕和简单浏览器演示 |
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
+| `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
+| `resources/capability-catalog.json` | 本次新增；从原资源地图转录 17 个候选项目，保留来源和未核验状态，不包含第三方代码或素材 |
 
-不复制依赖源码或二进制。FFmpeg 和 ffprobe 在运行时使用用户自行提供的本地版本；外部资源条款、版本及可用性需在实际采用前核对。
+不复制依赖源码或二进制。能力目录只记录外部项目的公开元数据和链接，不构成安装或使用许可。FFmpeg 和 ffprobe 在运行时使用用户自行提供的本地版本；外部资源条款、版本和许可需在实际采用前核对。
