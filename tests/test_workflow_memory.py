@@ -50,7 +50,7 @@ class WorkflowMemoryTests(unittest.TestCase):
             self.memory_dir,
             project="ROS 2 setup",
             title="rosdep initialization blocks dependency installation",
-            symptom="rosdep initialization did not complete, so dependency installation was blocked.",
+            symptom="rosdep 初始化未完成，依赖安装被阻塞 (dependency installation was blocked).",
             cause="The rosdep source initialization step had not completed.",
             resolution="Complete the initialization step successfully before running the dependency installer.",
             prevention="Verify initialization status before moving to the install stage.",
