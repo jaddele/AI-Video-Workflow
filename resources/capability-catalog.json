@@ -33,21 +33,36 @@
       },
       "license": {
         "recorded_value": "Apache-2.0",
-        "status": "unverified",
+        "status": "verified",
         "notes": [
-          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README describes HyperFrames as an open-source framework that deterministically renders HTML, CSS, JavaScript, media, and seekable animations to MP4; it also documents a separate hosted Studio product with free/paid plans.",
+          "The current root LICENSE file contains Apache License 2.0.",
+          "Use the local framework/CLI path when possible; hosted Studio credits and hosted model services are separate from the open-source framework."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-12-17T07:50:02Z",
+        "archived": false,
+        "latest_release_tag": "v0.10.46",
+        "latest_release_published_at": "2026-12-15T11:08:02Z",
+        "repo_license_spdx": "Apache-2.0",
+        "checked_at": "2026-12-17"
       }
     },
     {
@@ -81,21 +96,36 @@
       },
       "license": {
         "recorded_value": "MIT",
-        "status": "unverified",
+        "status": "verified",
         "notes": [
-          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README describes a TypeScript generator-based animation library plus a real-time preview editor, specialized for informative vector animation synchronized with voice-over.",
+          "The current root LICENSE file contains the MIT License.",
+          "The latest published GitHub release observed is v3.17.2 from 2024-12-14 while repository activity metadata shows a 2026-07-02 push; inspect package versions and release notes before adoption."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-07-02T20:01:32Z",
+        "archived": false,
+        "latest_release_tag": "v3.17.2",
+        "latest_release_published_at": "2024-12-14T20:26:49Z",
+        "repo_license_spdx": "MIT",
+        "checked_at": "2026-12-17"
       }
     },
     {
@@ -402,22 +432,37 @@
         ]
       },
       "license": {
-        "recorded_value": "MIT (Skill repository; runtime license separate)",
-        "status": "unverified",
+        "recorded_value": "MIT",
+        "status": "verified",
         "notes": [
-          "Skill 仓库和 GSAP 运行库的许可边界不同，需分别核验。"
+          "Skill 仓库和 GSAP 运行库的许可边界不同，需分别核验。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README identifies this as the official GSAP AI Skills repository and says the Agent Skills are usable with Codex and other agents; it covers core API, timelines, plugins, frameworks, and performance.",
+          "The current root LICENSE file contains the MIT License for this Skill repository; this is not by itself a license statement for every GSAP runtime distribution or third-party asset.",
+          "README recommends installing through the skills CLI; no installation was performed during this review."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-07-29T17:36:08Z",
+        "archived": false,
+        "latest_release_tag": null,
+        "latest_release_published_at": null,
+        "repo_license_spdx": "MIT",
+        "checked_at": "2026-12-17"
       }
     },
     {
@@ -450,21 +495,36 @@
       },
       "license": {
         "recorded_value": "MIT",
-        "status": "unverified",
+        "status": "verified",
         "notes": [
-          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。"
+          "许可证标签来自既有资源地图，尚未针对当前提交重新核验。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README describes a JavaScript 3D library with WebGL/WebGPU renderers and SVG/CSS3D renderer addons; it includes scene/camera animation examples.",
+          "The current root LICENSE file contains the MIT License.",
+          "README notes that cloning full history is about 2 GB; prefer the published package or a shallow clone when only the library is needed."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "dev",
+        "pushed_at": "2026-12-17T08:32:39Z",
+        "archived": false,
+        "latest_release_tag": "r187",
+        "latest_release_published_at": "2026-10-30T08:03:18Z",
+        "repo_license_spdx": "MIT",
+        "checked_at": "2026-12-17"
       }
     },
     {
@@ -727,22 +787,37 @@
         ]
       },
       "license": {
-        "recorded_value": "BSD-2-Clause (models and dependencies separate)",
-        "status": "unverified",
+        "recorded_value": "BSD-2-Clause",
+        "status": "verified",
         "notes": [
-          "主仓库许可证不自动覆盖模型、权重和依赖。"
+          "主仓库许可证不自动覆盖模型、权重和依赖。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README describes batched automatic speech recognition, word-level timestamps, and speaker diarization, using components including faster-whisper, wav2vec2 alignment, and pyannote-audio.",
+          "The current root LICENSE file contains the BSD 2-Clause License.",
+          "README documents optional CUDA 12.8 setup and a PyPI install path; model weights and dependencies have separate requirements and license terms. This is not a lightweight default dependency."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-11-21T12:32:21Z",
+        "archived": false,
+        "latest_release_tag": "v3.8.6",
+        "latest_release_published_at": "2026-05-25T12:35:47Z",
+        "repo_license_spdx": "BSD-2-Clause",
+        "checked_at": "2026-12-17"
       }
     },
     {
@@ -778,22 +853,37 @@
         ]
       },
       "license": {
-        "recorded_value": "LGPL-2.1-or-later (specific builds may include GPL components)",
-        "status": "unverified",
+        "recorded_value": "Main codebase LGPL-2.1-or-later; optional GPL components",
+        "status": "verified",
         "notes": [
-          "实际构建配置可能包含 GPL 组件；必须核对所使用二进制的构建选项和许可证。"
+          "实际构建配置可能包含 GPL 组件；必须核对所使用二进制的构建选项和许可证。",
+          "Upstream license file(s) were inspected on 2026-12-17; this review does not cover every bundled dependency, model, font, example asset, or locally built binary."
         ]
       },
       "review": {
-        "status": "candidate",
-        "last_reviewed": null,
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
         "tested_in_workflow": false,
-        "evidence": []
+        "evidence": [
+          "Reviewed upstream README and repository metadata on 2026-12-17.",
+          "README describes FFmpeg as libraries and CLI tools for audio, video, subtitles, and metadata processing; it states the codebase is mainly LGPL with optional GPL components.",
+          "Reviewed upstream COPYING.LGPLv2.1 and COPYING.GPLv2 files. GitHub repository metadata reports NOASSERTION, so inspect the exact source/build configuration rather than treating one SPDX label as universal.",
+          "A locally distributed FFmpeg binary may have different obligations depending on enabled components and build flags; inspect that specific build before redistribution."
+        ]
       },
       "source": {
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-16",
         "note": "从既有候选清单转录；未进行本轮功能、版本或许可证复核。"
+      },
+      "upstream": {
+        "default_branch": "master",
+        "pushed_at": "2026-12-17T06:22:20Z",
+        "archived": false,
+        "latest_release_tag": null,
+        "latest_release_published_at": null,
+        "repo_license_spdx": "NOASSERTION",
+        "checked_at": "2026-12-17"
       }
     }
   ]
