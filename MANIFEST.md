@@ -27,5 +27,7 @@
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
 | `resources/capability-catalog.json` | 本次新增；从原资源地图转录 17 个候选项目，保留来源和未核验状态，不包含第三方代码或素材 |
+| `tools/capability_search.py` | 本次新增的 Python 标准库离线关键词检索器；只读本地能力目录，不联网、不安装或执行候选项目 |
+| `tests/test_capability_search.py` | 本次新增的能力检索器单元测试，使用临时合成目录和仓库目录样例 |
 
 不复制依赖源码或二进制。能力目录只记录外部项目的公开元数据和链接，不构成安装或使用许可。FFmpeg 和 ffprobe 在运行时使用用户自行提供的本地版本；外部资源条款、版本和许可需在实际采用前核对。
