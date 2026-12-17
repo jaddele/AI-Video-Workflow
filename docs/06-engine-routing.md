@@ -31,7 +31,7 @@ python tools/capability_discovery.py "spatial motion graphics"
 
 旧的 `tools/capability_search.py` 保留为纯离线检索器。需要本地匹配但禁止任何网络访问时，可直接使用它，或给发现器加 `--offline`。
 
-项目记忆的初始化、记录、检索和归档见 [项目记忆与失败经验](11-workflow-memory.md)。
+项目记忆还可记录“能力 -> 工具 -> 状态 -> 经验”的项目级映射。初始化、记录、检索和归档见 [项目记忆与失败经验](11-workflow-memory.md)。
 
 ## 评估边界
 
