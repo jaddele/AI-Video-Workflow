@@ -408,7 +408,7 @@ def add_failure_memory(
         "resolution": _validate_text(resolution, "resolution"),
         "prevention": _validate_text(prevention, "prevention", required=False),
         "related_capability": _validate_text(related_capability, "related_capability", required=False),
-        "tags": [_validate_text(x, "tag") for x in tags],
+        "tags": list(dict.fromkeys(_validate_text(x, "tag") for x in tags)),
         "search_terms": [],
         "confidence": confidence,
         "status": status,
