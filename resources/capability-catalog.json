@@ -903,6 +903,204 @@
         "repo_license_spdx": "NOASSERTION",
         "checked_at": "2026-12-17"
       }
+    },
+    {
+      "id": "librosa",
+      "name": "librosa",
+      "repository": "librosa/librosa",
+      "url": "https://github.com/librosa/librosa",
+      "resource_type": "library",
+      "domains": [
+        "audio",
+        "music-analysis"
+      ],
+      "capabilities": [
+        "audio-feature-extraction",
+        "onset-detection",
+        "tempo-and-beat-tracking",
+        "spectral-analysis",
+        "music-information-retrieval"
+      ],
+      "search_terms": [
+        "music audio analysis",
+        "onset detection",
+        "beat tracking",
+        "audio features",
+        "spectral analysis"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要提取节拍、onset、频谱或其他音乐信号特征，辅助定位配乐落点时。"
+        ],
+        "not_for": [
+          "不要把底层信号分析当作音乐审美判断、叙事适配或自动混音方案。"
+        ]
+      },
+      "license": {
+        "recorded_value": "ISC",
+        "status": "verified",
+        "notes": [
+          "上游 LICENSE.md 已检查。"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
+        "tested_in_workflow": false,
+        "evidence": [
+          "README.md inspected: https://github.com/librosa/librosa/blob/main/README.md; describes a Python library for audio and music signal processing.",
+          "LICENSE.md inspected: https://github.com/librosa/librosa/blob/main/LICENSE.md; ISC License.",
+          "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-12-17T02:39:32Z; latest release 1.1.0 published 2026-12-14.",
+          "Reviewed upstream README, license, and release metadata only; no workflow installation or test."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-17",
+        "note": "本轮针对 BGM/SFX 自动化需求定向复核 README、许可文本和仓库元数据；未安装或在本工作流实测。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-12-17T02:39:32Z",
+        "archived": false,
+        "latest_release_tag": "1.1.0",
+        "latest_release_published_at": "2026-12-14T15:21:36Z",
+        "repo_license_spdx": "ISC",
+        "checked_at": "2026-12-17"
+      }
+    },
+    {
+      "id": "all-in-one-music-structure",
+      "name": "All-In-One Music Structure Analyzer",
+      "repository": "mir-aidj/all-in-one",
+      "url": "https://github.com/mir-aidj/all-in-one",
+      "resource_type": "library",
+      "domains": [
+        "audio",
+        "music-analysis"
+      ],
+      "capabilities": [
+        "bpm-estimation",
+        "beat-and-downbeat-tracking",
+        "music-section-segmentation",
+        "functional-section-labels"
+      ],
+      "search_terms": [
+        "music structure analysis",
+        "downbeat tracking",
+        "intro verse chorus segmentation",
+        "music section labels"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要估计 BPM、downbeat 和 intro/verse/chorus 等音乐段落边界时，且可接受较重的模型依赖。"
+        ],
+        "not_for": [
+          "不要作为默认依赖；不适合只需要响度、峰值或简单节拍线索的任务。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "verified",
+        "notes": [
+          "LICENSE 和 pyproject.toml 已检查；依赖 PyTorch、NATTEN、Demucs、Hydra 等。"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
+        "tested_in_workflow": false,
+        "evidence": [
+          "README.md inspected: https://github.com/mir-aidj/all-in-one/blob/main/README.md; provides CLI and Python API returning BPM, beats, downbeats, segment boundaries and labels.",
+          "LICENSE inspected: https://github.com/mir-aidj/all-in-one/blob/main/LICENSE; MIT License.",
+          "pyproject.toml inspected: runtime dependencies include numpy, librosa, NATTEN, Demucs, hydra-core, omegaconf, huggingface_hub and matplotlib.",
+          "GitHub repository metadata checked 2026-12-17: archived=false, pushed_at=2024-05-09T02:43:02Z; no latest GitHub release returned; latest commit observed 2023-10-10.",
+          "Reviewed only; not installed or tested in the target workflow."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-17",
+        "note": "本轮针对 BGM/SFX 自动化需求定向复核 README、许可文本和仓库元数据；未安装或在本工作流实测。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2024-05-09T02:43:02Z",
+        "archived": false,
+        "latest_release_tag": null,
+        "latest_release_published_at": null,
+        "repo_license_spdx": "MIT",
+        "checked_at": "2026-12-17"
+      }
+    },
+    {
+      "id": "foley-sfx-workflow",
+      "name": "foley",
+      "repository": "reeleehq/foley",
+      "url": "https://github.com/reeleehq/foley",
+      "resource_type": "toolkit",
+      "domains": [
+        "audio",
+        "sound-design",
+        "agent-workflows"
+      ],
+      "capabilities": [
+        "narrative-context-sfx-retrieval",
+        "local-sound-library-indexing",
+        "sound-effect-selection",
+        "sfx-timeline-planning",
+        "audio-weaving",
+        "license-provenance"
+      ],
+      "search_terms": [
+        "sound effect retrieval",
+        "narrative sound design",
+        "semantic audio search",
+        "SFX library indexing",
+        "audio foley MCP"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究按口播/镜头语境检索、筛选和编排现有音效，并愿意先做隔离验证时。"
+        ],
+        "not_for": [
+          "不要直接接入生产；项目仍处早期，包含可选重型模型、外部 API 和生成后端；本工作流默认禁用生成与付费调用。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "verified",
+        "notes": [
+          "LICENSE 和 pyproject.toml 已检查；核心依赖与音频、CLAP、索引、Freesound、生成、MCP 等可选 extras 分离。"
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-17",
+        "tested_in_workflow": false,
+        "evidence": [
+          "README.md inspected: https://github.com/reeleehq/foley/blob/main/README.md; describes source, index, select and weave stages, editable sound-design plans, credits and an MCP/CLI surface.",
+          "LICENSE inspected: https://github.com/reeleehq/foley/blob/main/LICENSE; MIT License.",
+          "pyproject.toml inspected: version 0.0.173; core dependencies include dol, ocracy, cw, ps and lacing; optional extras include audio/librosa, CLAP/torch, vector indexes, Freesound and generation backends.",
+          "GitHub repository metadata checked 2026-12-17: archived=false, pushed_at=2026-12-14T15:44:53Z; no latest GitHub release returned; observed 3 stars at review time.",
+          "README states the project is at v1, but its package version is 0.0.173 and public adoption is still small; treat as an early candidate, not a production recommendation.",
+          "Reviewed only; no installation, model download, API call or workflow test."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-17",
+        "note": "本轮针对 BGM/SFX 自动化需求定向复核 README、许可文本和仓库元数据；未安装或在本工作流实测。"
+      },
+      "upstream": {
+        "default_branch": "main",
+        "pushed_at": "2026-12-14T15:44:53Z",
+        "archived": false,
+        "latest_release_tag": null,
+        "latest_release_published_at": null,
+        "repo_license_spdx": "MIT",
+        "checked_at": "2026-12-17"
+      }
     }
   ]
 }
