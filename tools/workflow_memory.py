@@ -57,8 +57,9 @@ def _validate_text(value: Any, field: str, *, required: bool = True) -> str:
     cleaned = value.strip()
     if required and not cleaned:
         raise MemoryError(f"'{field}' cannot be empty.")
-    if len(cleaned) > MAX_TEXT_LENGTH:
-        raise MemoryError(f"'{field}' exceeds {MAX_TEXT_LENGTH} characters; store a concise summary.")
+    field_limit = {"project": 200, "title": 200, "source": 500, "tag": 100}.get(field, MAX_TEXT_LENGTH)
+    if len(cleaned) > field_limit:
+        raise MemoryError(f"'{field}' exceeds {field_limit} characters; store a concise summary.")
     return cleaned
 
 
@@ -352,7 +353,7 @@ def add_project_memory(
         "project": _validate_text(project, "project"),
         "title": _validate_text(title, "title"),
         "summary": _validate_text(summary, "summary"),
-        "tags": [_validate_text(x, "tag") for x in tags],
+        "tags": list(dict.fromkeys(_validate_text(x, "tag") for x in tags)),
         "search_terms": [],
         "decisions": _clean_text_list(decisions, "decision"),
         "capabilities": _clean_text_list(capabilities, "capability"),
