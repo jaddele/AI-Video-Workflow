@@ -125,6 +125,10 @@ class CapabilitySearchTests(unittest.TestCase):
         self.assertFalse(item["review"]["tested_in_workflow"])
         self.assertEqual(item["license"]["status"], "verified")
         self.assertEqual(item["upstream"]["latest_release_tag"], "v0.10.46")
+        results = search.search_catalog(records, "HyperFrames")
+        self.assertEqual(results[0]["reviewed_at"], "2026-12-17")
+        self.assertEqual(results[0]["latest_release_tag"], "v0.10.46")
+        self.assertFalse(results[0]["tested_in_workflow"])
 
     def test_cli_json_output(self):
         with tempfile.TemporaryDirectory() as directory:
