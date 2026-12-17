@@ -21,7 +21,7 @@
 | `docs/09-license-and-attribution.md` | 设计包 v0.2 许可规范，移除私人项目名称 |
 | `docs/10-voice-and-timeline.md` | 设计包 v0.2 音频时间轴规范，补充现有引擎输入限制 |
 | `docs/11-workflow-memory.md` | 私有项目记忆与失败经验的格式、检索、隐私和生命周期规范 |
-| `docs/12-audience-interaction-design.md` | 以信息缺口、预测、预期反转和叙事回收为核心的短视频观众互动与悬念设计规范 |\n| `docs/13-sound-design.md` | BGM/SFX 分析、口播与分镜匹配、声音事件表、开源工具选型和人工听审规范 |
+| `docs/12-audience-interaction-design.md` | 以信息缺口、预测、预期反转和叙事回收为核心的短视频观众互动与悬念设计规范 |
 | `templates/VIDEO_BRIEF.md`、`SCRIPT.md`、`STYLE_GUIDE.md`、`STORYBOARD.md`、`REVIEW.md` | 设计包 v0.2 的选题、口播、美术、分镜和审片模板 |
 | `templates/CREATOR_VOICE_PROFILE.md` | 通用创作者口播风格档案空白模板；实际填写的个人档案保存在本机私有目录，不提交公开仓库 |
 | `docs/13-creator-voice-profile.md` | 可选的创作者写作样本分析、风格校准、复用与隐私规范；复用 GPT/Codex 现有文本分析能力，不新增分析器或依赖 |
