@@ -417,6 +417,69 @@ def add_failure_memory(
     return _add_record(memory_dir, "failure", record)
 
 
+def update_memory(
+    memory_dir: Path,
+    record_id: str,
+    *,
+    updates: dict[str, Any],
+    append_values: dict[str, list[str]] | None = None,
+) -> bool:
+    """Update one record deliberately; list values are appended without duplicates."""
+    append_values = append_values or {}
+    if not any(value is not None for value in updates.values()) and not any(append_values.values()):
+        raise MemoryError("Provide at least one field to update.")
+    for record_type in ("project", "failure"):
+        path = store_path(memory_dir, record_type)
+        data = load_store(path, record_type)
+        for record in data["records"]:
+            if record["id"] != record_id:
+                continue
+            allowed = (
+                {"summary", "confidence", "last_confirmed"}
+                if record_type == "project"
+                else {"symptom", "cause", "resolution", "prevention", "related_capability", "confidence", "status", "severity", "last_confirmed"}
+            )
+            for field, value in updates.items():
+                if value is None:
+                    continue
+                if field not in allowed:
+                    raise MemoryError(f"Field '{field}' cannot be updated on a {record_type} record.")
+                if field == "confidence":
+                    choices = {"observed", "confirmed", "inferred"} if record_type == "project" else {"hypothesis", "observed", "confirmed"}
+                    if value not in choices:
+                        raise MemoryError(f"Invalid confidence for {record_type} memory.")
+                elif field == "status":
+                    if value not in {"open", "resolved", "obsolete"}:
+                        raise MemoryError("Invalid failure status.")
+                elif field == "severity":
+                    if value not in {"low", "medium", "high"}:
+                        raise MemoryError("Invalid failure severity.")
+                elif field == "last_confirmed":
+                    _validate_date(value, field, optional=True)
+                else:
+                    _validate_text(value, field, required=(field not in {"prevention", "related_capability"}))
+                record[field] = value
+            allowed_lists = (
+                {"decisions", "capabilities", "known_good", "constraints", "avoid", "tags"}
+                if record_type == "project"
+                else {"tags"}
+            )
+            for field, values in append_values.items():
+                if field not in allowed_lists:
+                    raise MemoryError(f"List field '{field}' cannot be updated on a {record_type} record.")
+                cleaned = _clean_text_list(values, field)
+                current = record.setdefault(field, [])
+                for value in cleaned:
+                    if value not in current:
+                        current.append(value)
+            record["updated_at"] = today()
+            data["updated_at"] = today()
+            write_store(path, data)
+            load_store(path, record_type)
+            return True
+    return False
+
+
 def find_memory(memory_dir: Path, record_id: str) -> dict[str, Any] | None:
     for record_type in ("project", "failure"):
         data = load_store(store_path(memory_dir, record_type), record_type)
@@ -482,6 +545,31 @@ def build_parser() -> argparse.ArgumentParser:
     failure.add_argument("--status", choices=("open", "resolved", "obsolete"), default="resolved")
     failure.add_argument("--severity", choices=("low", "medium", "high"), default="medium")
     failure.add_argument("--last-confirmed")
+
+    update_project = sub.add_parser("update-project", help="Update a project decision or capability by id.")
+    update_project.add_argument("id")
+    update_project.add_argument("--summary")
+    update_project.add_argument("--confidence", choices=("observed", "confirmed", "inferred"))
+    update_project.add_argument("--last-confirmed")
+    update_project.add_argument("--tag", action="append", default=[])
+    update_project.add_argument("--decision", action="append", default=[])
+    update_project.add_argument("--capability", action="append", default=[])
+    update_project.add_argument("--known-good", action="append", default=[])
+    update_project.add_argument("--constraint", action="append", default=[])
+    update_project.add_argument("--avoid", action="append", default=[])
+
+    update_failure = sub.add_parser("update-failure", help="Update a failure after further diagnosis or verification.")
+    update_failure.add_argument("id")
+    update_failure.add_argument("--symptom")
+    update_failure.add_argument("--cause")
+    update_failure.add_argument("--resolution")
+    update_failure.add_argument("--prevention")
+    update_failure.add_argument("--related-capability")
+    update_failure.add_argument("--confidence", choices=("hypothesis", "observed", "confirmed"))
+    update_failure.add_argument("--status", choices=("open", "resolved", "obsolete"))
+    update_failure.add_argument("--severity", choices=("low", "medium", "high"))
+    update_failure.add_argument("--last-confirmed")
+    update_failure.add_argument("--tag", action="append", default=[])
 
     show = sub.add_parser("show", help="Show one full memory record by id.")
     show.add_argument("id")
@@ -553,6 +641,47 @@ def main(argv: list[str] | None = None) -> int:
                 last_confirmed=args.last_confirmed,
             )
             print(f"Recorded failure memory: {record_id}")
+            return 0
+        if args.command == "update-project":
+            changed = update_memory(
+                args.memory_dir,
+                args.id,
+                updates={"summary": args.summary, "confidence": args.confidence, "last_confirmed": args.last_confirmed},
+                append_values={
+                    "tags": args.tag,
+                    "decisions": args.decision,
+                    "capabilities": args.capability,
+                    "known_good": args.known_good,
+                    "constraints": args.constraint,
+                    "avoid": args.avoid,
+                },
+            )
+            if not changed:
+                print(f"Memory id not found: {args.id}", file=sys.stderr)
+                return 1
+            print(f"Updated project memory: {args.id}")
+            return 0
+        if args.command == "update-failure":
+            changed = update_memory(
+                args.memory_dir,
+                args.id,
+                updates={
+                    "symptom": args.symptom,
+                    "cause": args.cause,
+                    "resolution": args.resolution,
+                    "prevention": args.prevention,
+                    "related_capability": args.related_capability,
+                    "confidence": args.confidence,
+                    "status": args.status,
+                    "severity": args.severity,
+                    "last_confirmed": args.last_confirmed,
+                },
+                append_values={"tags": args.tag},
+            )
+            if not changed:
+                print(f"Memory id not found: {args.id}", file=sys.stderr)
+                return 1
+            print(f"Updated failure memory: {args.id}")
             return 0
         if args.command == "show":
             record = find_memory(args.memory_dir, args.id)
