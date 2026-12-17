@@ -21,6 +21,7 @@
           "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
           "search_terms": {"type": "array", "items": {"type": "string"}, "default": []},
           "decisions": {"type": "array", "items": {"type": "string"}, "default": []},
+          "capabilities": {"type": "array", "items": {"type": "string"}, "default": []},
           "known_good": {"type": "array", "items": {"type": "string"}, "default": []},
           "constraints": {"type": "array", "items": {"type": "string"}, "default": []},
           "avoid": {"type": "array", "items": {"type": "string"}, "default": []},
