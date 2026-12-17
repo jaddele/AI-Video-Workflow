@@ -153,6 +153,11 @@ def search_catalog(
                 "review_status": review_status or "unknown",
                 "license_status": record.get("license", {}).get("status", "unknown"),
                 "license_recorded_value": record.get("license", {}).get("recorded_value", "not recorded"),
+                "reviewed_at": record.get("review", {}).get("last_reviewed"),
+                "tested_in_workflow": bool(record.get("review", {}).get("tested_in_workflow", False)),
+                "upstream_checked_at": record.get("upstream", {}).get("checked_at"),
+                "upstream_pushed_at": record.get("upstream", {}).get("pushed_at"),
+                "latest_release_tag": record.get("upstream", {}).get("latest_release_tag"),
                 "score": round(score, 2),
                 "matched_fields": matched_fields,
                 "matched_tokens": sorted(matched_tokens),
@@ -234,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f'   Type/domains: {item["resource_type"]} / {", ".join(item["domains"])}')
         print(f'   Capabilities: {", ".join(item["capabilities"])}')
         print(
-            f'   Review: {item["review_status"]} | '
+            f'   Review: {item["review_status"]} ({item["reviewed_at"] or "not reviewed"}) | '
             f'License: {item["license_status"]} ({item["license_recorded_value"]})'
         )
         print(f'   Matched: {", ".join(item["matched_fields"])}')
