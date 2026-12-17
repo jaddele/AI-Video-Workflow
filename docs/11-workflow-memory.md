@@ -83,6 +83,8 @@ python tools/workflow_memory.py update-project <memory-id> --capability "audio t
 - `observed`：故障现象可复现，但原因或修复尚未完全验证。
 - `confirmed`：原因与解决方法已经验证。
 
+`status=resolved` 必须同时使用 `confidence=confirmed`；否则应保持 `status=open`，避免把临时缓解误记成已解决。
+
 ```bash
 python tools/workflow_memory.py record-failure ^
   --project "EP001" ^
