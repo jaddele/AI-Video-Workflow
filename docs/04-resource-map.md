@@ -6,11 +6,24 @@
 
 能力目录用于减少 Agent 每次从零搜索、筛选和重复评估的成本。它是候选资源索引，不是安装清单、可信名单或自动执行许可。目录中的记录可能过期；检索结果必须结合当前任务重新判断。
 
-首版目录从本页原有候选项目转录而来，保留来源说明。**本版没有逐一重新核验项目功能、维护状态、版本或许可证**，因此相关记录均标记为候选，许可证状态为未核验或自定义条款。不得把记录中的旧许可证标签当作法律结论。
+首版目录从本页原有候选项目转录而来，保留来源说明。2026-12-17 已对其中 6 个核心项目复核上游 README、许可证文件和仓库元数据；其余 11 个仍为候选。**复核只代表完成资料审阅，不代表已经安装或在本工作流中实测。** 不得把仓库许可证等同于其全部依赖、模型、字体或素材的许可证。
 
-## 本地检索器
+## 本地检索与 GitHub 发现
 
-仓库提供一个无第三方依赖的离线关键词检索器：
+仓库提供两个无第三方依赖的入口。日常优先使用一体化发现器：
+
+```bash
+python tools/capability_discovery.py "spatial motion graphics"
+python tools/capability_discovery.py "audio transcription" --language Python --limit 5
+python tools/capability_discovery.py "motion graphics" --offline
+python tools/capability_discovery.py "motion graphics" --refresh --always-discover
+```
+
+发现器先检索本地目录：有匹配时默认直接返回，不发起网络请求；无匹配时才调用一次 GitHub Repository Search API。远端结果缓存到用户本机（默认 7 天），不写入仓库；缓存过期后才重新请求。网络失败时优先返回已有的过期缓存。`--offline` 只读缓存，`--refresh` 强制刷新，`--always-discover` 用于确实需要将本地结果与 GitHub 新结果对比的情况。可通过 `AI_VIDEO_WORKFLOW_CACHE_DIR` 指定缓存位置。
+
+发现器只读取 GitHub 搜索结果中的仓库元数据，不逐个抓取 README，不下载代码，不安装或执行候选项目。可选使用环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 额度；令牌不会写入缓存。
+
+旧的离线检索器仍可单独使用：
 
 ```bash
 python tools/capability_search.py "speech to text" --domain speech-processing
@@ -21,14 +34,14 @@ python tools/capability_search.py "video rendering" --json
 - 默认读取仓库内的 `resources/capability-catalog.json`；可用 `--catalog` 指定其他目录文件。
 - 支持 `--domain`、`--type`、`--status`、`--limit` 和 `--json`。
 - 当前使用确定性的关键词匹配，要求查询词全部出现在同一条资源记录中；它不是语义向量检索，不联网，也不会安装或执行项目。
-- 没有结果时，再开展有针对性的 GitHub 搜索。Agent 应先提炼 2–5 个具体能力关键词，而不是把整段任务描述原样塞进检索器。
+- 本地检索器要求查询词全部出现在同一条资源记录中；它不是语义向量检索。Agent 应先提炼 2–5 个具体能力关键词，而不是把整段任务描述原样塞进检索器。
 
 ## Agent 检索流程
 
-1. **先查本地目录**：优先运行 `python tools/capability_search.py "<concise task keywords>"`，再结合 `domains`、`capabilities` 和 `search_terms` 理解结果。
-2. **检查适配性**：阅读候选项目当前 README、文档、发布记录、依赖和运行条件；确认它解决的是当前任务，而不是仅名称相似。
-3. **检查许可与风险**：核对当前提交中的 LICENSE、第三方素材/模型/字体条款、数据处理方式和安装脚本。没有明确许可证的代码不得默认可自由复用。
-4. **必要时再搜索 GitHub**：本地目录没有合适候选、信息过期或需求有变化时，才进行有针对性的仓库搜索。记录查询词和检索日期，避免无目标地重复搜索。
+1. **只运行一次入口命令**：从任务提炼 2–5 个能力关键词，运行 `python tools/capability_discovery.py "<concise task keywords>"`。该命令已经包含本地检索和必要时的 GitHub 搜索；不要随后再用浏览器或其他 GitHub 搜索重复查询。
+2. **先看短结果**：默认最多返回 5 个仓库摘要。只根据用途、语言、Stars、最近推送、许可证声明和主题标签做初筛，不要把搜索结果当成质量排名。
+3. **只深读前 1–3 个**：打开入选仓库 README、LICENSE 和必要的安装/依赖文档。若没有明显候选，先调整关键词，不要扫描整个仓库或逐个抓取全部文件。
+4. **检查许可与风险**：区分仓库许可证与第三方素材/模型/字体条款。没有明确许可证的代码不得默认可自由复用。
 5. **小范围试验**：在隔离或项目局部环境中验证安装、运行、输出质量、性能和兼容性。未验证前不得把候选标记为推荐。
 6. **更新目录**：只有在有证据时才更新状态、版本、许可证核验日期、测试结果和替代关系。
 
@@ -78,6 +91,6 @@ python tools/capability_search.py "video rendering" --json
 
 ## 当前首批候选
 
-首批 17 项来自本页此前整理的候选列表。它们全部仍是 `candidate`，不是经过本轮测试的推荐名单。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
+首批 17 项来自本页此前整理的候选列表，其中 6 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
 
 后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
