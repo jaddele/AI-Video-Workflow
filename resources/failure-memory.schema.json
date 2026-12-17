@@ -22,7 +22,7 @@
           "resolution": {"type": "string", "minLength": 1, "maxLength": 5000},
           "prevention": {"type": "string", "default": ""},
           "related_capability": {"type": "string", "default": ""},
-          "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
           "search_terms": {"type": "array", "items": {"type": "string"}, "default": []},
           "confidence": {"enum": ["hypothesis", "observed", "confirmed"]},
           "status": {"enum": ["open", "resolved", "obsolete"]},
@@ -32,6 +32,12 @@
           "last_confirmed": {"type": ["string", "null"], "format": "date"},
           "source": {"type": "string", "minLength": 1, "maxLength": 500}
         },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "resolved"}}, "required": ["status"]},
+            "then": {"properties": {"confidence": {"const": "confirmed"}}}
+          }
+        ],
         "additionalProperties": false
       }
     }
