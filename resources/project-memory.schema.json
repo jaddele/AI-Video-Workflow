@@ -18,7 +18,7 @@
           "project": {"type": "string", "minLength": 1, "maxLength": 200},
           "title": {"type": "string", "minLength": 1, "maxLength": 200},
           "summary": {"type": "string", "minLength": 1, "maxLength": 5000},
-          "tags": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+          "tags": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
           "search_terms": {"type": "array", "items": {"type": "string"}, "default": []},
           "decisions": {"type": "array", "items": {"type": "string"}, "default": []},
           "capabilities": {"type": "array", "items": {"type": "string"}, "default": []},
