@@ -19,6 +19,11 @@
 | 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + GPT + Codex | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
 | 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
 
+## 交接完整性门（跨 Agent、目录或设备传递时适用）
+
+当交接包含多个文件、压缩包、锁定音频/字幕或可继续制作的工程时，按 [交接包完整性与锁定来源校验](15-handoff-integrity.md) 执行。交接前生成 HANDOFF_MANIFEST.csv；接收方在新目录完成 ZIP 结构、必需文件、文件大小、SHA-256 和 lock_id 交叉核验后，才能将状态标记为 HANDOFF VERIFIED。任一必需文件缺失、哈希不符或锁定来源不一致，状态为 HANDOFF BLOCKED，停止依赖该包的后续制作。简单的单文件交接可在交接说明中直接注明文件版本与哈希，无需为了形式增加 ZIP。
+
+
 可选的创作者口播风格校准与私有档案见 [创作者口播风格档案](13-creator-voice-profile.md) 和 [档案模板](../templates/CREATOR_VOICE_PROFILE.md)。原始样本和已填写档案不得提交公开仓库。
 
 配乐候选分析、BGM 时间安排、SFX 事件表、混音与许可记录见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 和 [音频方案模板](../templates/AUDIO_PLAN.md)。
