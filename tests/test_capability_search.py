@@ -70,6 +70,24 @@ class CapabilitySearchTests(unittest.TestCase):
         )
         self.assertEqual([item["id"] for item in results], ["whisperx"])
 
+    def test_reference_collection_type_filter(self):
+        item = resource(
+            "awesome-code-video", "Awesome Code Video", "imjszhang/awesome-code-video",
+            resource_type="reference-collection",
+            domains=["motion-graphics"],
+            capabilities=["kinetic typography", "animated charts"],
+            search_terms=["motion graphics examples"],
+        )
+        results = search.search_catalog(
+            [item], "kinetic typography", resource_type="reference-collection"
+        )
+        self.assertEqual([result["id"] for result in results], ["awesome-code-video"])
+
+    def test_curated_motion_index_is_discoverable_from_project_catalog(self):
+        records = search.load_catalog(ROOT / "resources" / "capability-catalog.json")
+        results = search.search_catalog(records, "motion graphics examples")
+        self.assertIn("awesome-code-video", [result["id"] for result in results])
+
     def test_status_filter(self):
         results = search.search_catalog(self.records, "video rendering", status="deprecated")
         self.assertEqual([item["id"] for item in results], ["old-renderer"])
