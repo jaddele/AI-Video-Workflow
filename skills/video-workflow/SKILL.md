@@ -13,10 +13,10 @@ description: Guide a creator and Codex through staged video production, from bri
 
 当本期被识别为科普/技术知识分享时，动效设计不得只靠 Agent 自由发挥：
 
-- 先从具体任务提炼 2–5 个词（例如 `kinetic typography`、`animated chart`、`diagram motion`、`paper parallax`），运行一次能力发现器。
+- 先检查本项目已确认、已复用且适合当前知识节点的动效模式；能复用就直接用，不重复搜索。只有缺少合适模式或需要新动作时，才提炼 2–5 个词（例如 `kinetic typography`、`animated chart`、`diagram motion`、`paper parallax`），运行一次能力发现器。
 - 若本地目录命中 `awesome-code-video`，将其作为精选案例索引；按当前知识表达需求找 1–3 个案例，再打开原始仓库。不要对同一关键词再进行一轮泛化 GitHub/网页搜索。
 - 优先研究与现有 HyperFrames/GSAP/HTML/SVG 栈相同的例子。记录具体借鉴的动效模式，不照搬整条视频、整套风格或不兼容的生产流程。
-- 深读最多 1–3 个新候选的 README、LICENSE、NOTICE、示例源文件和必要依赖说明。CC0/Apache/MIT 的索引或仓库许可证不自动覆盖被链接素材、字体、媒体和模板。
+- 深读最多 1–3 个新候选的 README、LICENSE、NOTICE、示例源文件和必要依赖说明。`reviewed` 只表示资料已读，不代表在当前环境测试通过或已获创作者采用。CC0/Apache/MIT 的索引或仓库许可证不自动覆盖被链接素材、字体、媒体和模板。
 - 没有适合案例时，才用现有工具做最小自定义实现；新渲染器、大型依赖、批量生图或高成本拆层均按权限规则另行申请。发现案例不等于安装或复制授权。
 
 
