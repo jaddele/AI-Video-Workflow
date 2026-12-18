@@ -11,7 +11,8 @@
 | `timeline-engine/timeline_engine.py`、`README.md`、`tests/test_timeline_engine.py` | 以独立 Timeline Engine 为基础，仅增加默认拒绝覆盖、`--force`、路径说明和相关测试；测试输入合成 |
 | `timeline-engine/config.example.json`、`.gitignore` | 从独立 Timeline Engine 原样复制 |
 | `docs/01-product-charter.md` | 依据设计包 v0.2 总纲改写，移除个人偏好及未实现能力的暗示 |
-| `docs/02-production-workflow.md` | 设计包 v0.2 生产流程 |
+| `docs/02-production-workflow.md` | 设计包 v0.2 生产流程，并链接多 Agent 职责边界 |
+| `docs/DIRECTOR_READ_FIRST.md` | 多 Agent 导演入口与职责契约：区分创意/审美决策和技术执行，定义动效设计与动画实现边界、开源参考分工和交接规则 |
 | `docs/03-visual-language.md` | 依据设计包 v0.2 视觉语言改写为按期选择 |
 | `docs/04-resource-map.md` | 资源地图、机器可读能力目录、上游复核证据、低 token 本地优先检索和 GitHub 缓存流程 |
 | `docs/05-cost-and-permission.md` | 设计包 v0.2 成本与权限规范 |
