@@ -1,0 +1,3 @@
+path,required,role,lock_id,size_bytes,sha256,notes
+# Replace this comment row with actual files; paths are relative to the handoff root.
+# Do not list this manifest itself. Use true/false, exact byte counts, and lowercase SHA-256.
