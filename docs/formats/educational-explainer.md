@@ -274,10 +274,10 @@ Agent 按以下顺序工作，不要先设计画面再反推内容：
 
 ### 首选检索路径
 
-1. 从当前镜头需求提炼 2–5 个关键词，例如 `kinetic typography`、`animated chart`、`diagram motion`、`paper parallax`。
-2. 运行一次仓库的 `python tools/capability_discovery.py "<keywords>"`，先查本地能力目录和缓存。
+1. 先检查本项目已有、创作者已认可且适用于当前知识节点的动效模式；符合就直接复用，不为形式重复搜索。
+2. 只有现有模式不适用或确实需要新动作时，才从当前需求提炼 2–5 个关键词，例如 `kinetic typography`、`animated chart`、`diagram motion`、`paper parallax`，运行一次仓库的 `python tools/capability_discovery.py "<keywords>"`，先查本地能力目录和缓存。
 3. 若命中 [Awesome Code Video](https://github.com/imjszhang/awesome-code-video)，优先把它当作精选案例索引，按用途找 1–3 个候选；不要同时再用浏览器和 GitHub 对相同关键词做重复搜索。
-4. 只深读最相关的 1–3 个原始项目：README、LICENSE、模板/示例源文件和必要依赖说明。
+4. 只深读最相关的 1–3 个原始项目：README、LICENSE、模板/示例源文件和必要依赖说明。资料复核（reviewed）只说明读过资料，不代表模板已经在当前环境测试或获准直接复用。
 5. 记录“借鉴了什么动作 / 为什么适合 / 原始来源 / 许可 / 是否与当前环境兼容”。如果没有明确合适的案例，再用现有工具独立设计，不为了使用开源项目而使用开源项目。
 
 Awesome Code Video 仓库本身采用 CC0-1.0，但它是索引和整理项目；**CC0 不会自动改变每个被链接项目的代码、字体、图片、音乐、视频和模板许可**。始终回到原始来源逐项核验。不得把预览图、视频或第三方素材从索引仓库直接复制到本项目。
