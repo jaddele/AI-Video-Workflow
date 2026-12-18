@@ -26,7 +26,8 @@
 | `templates/CREATOR_VOICE_PROFILE.md` | 通用创作者口播风格档案空白模板；实际填写的个人档案保存在本机私有目录，不提交公开仓库 |
 | `docs/13-creator-voice-profile.md` | 可选的创作者写作样本分析、风格校准、复用与隐私规范；复用 GPT/Codex 现有文本分析能力，不新增分析器或依赖 |
 | `docs/14-audio-direction-and-sound-design.md` | 基于现有素材的 BGM 分析、叙事配乐结构、SFX 事件匹配、混音和许可流程；明确轻量工具路线及开源候选边界 |
-| `docs/15-handoff-integrity.md` | 跨 Agent/目录交接的文件清单、ZIP 结构、SHA-256、锁定来源核验规范；首轮复用系统工具，不新增验证器 |\n| `docs/formats/educational-explainer.md` | 科普知识型短视频格式档案：观众价值、口播优先、文字/图表主体、背景辅助、节奏与 EP003 验证；不作为全局默认风格 |
+| `docs/15-handoff-integrity.md` | 跨 Agent/目录交接的文件清单、ZIP 结构、SHA-256、锁定来源核验规范；首轮复用系统工具，不新增验证器 |
+| `docs/formats/educational-explainer.md` | 科普知识型短视频格式档案：观众价值、口播优先、文字/图表主体、背景辅助、节奏与 EP003 验证；不作为全局默认风格 |
 | `docs/FUTURE_DEVELOPMENT_BACKLOG.md` | 公开的、脱敏后的延后开发方向、风险约束、验证指标和重启条件；不代表已实现能力，不承载私人开发者记忆 |
 | `templates/AUDIO_PLAN.md` | 每期配乐候选、时间安排、音效事件、混音、素材权利和审听记录模板 |
 | `templates/TIMELINE_LOCK.md`、`TOOL_PLAN.md`、`ASSET_MANIFEST.csv`、`DEPENDENCY_MANIFEST.csv` | 设计包 v0.2 的锁定、工具和权利登记模板 |
