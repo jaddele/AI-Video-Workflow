@@ -88,6 +88,16 @@ class CapabilitySearchTests(unittest.TestCase):
         results = search.search_catalog(records, "motion graphics examples")
         self.assertIn("awesome-code-video", [result["id"] for result in results])
 
+    def test_catalog_resource_types_match_schema(self):
+        records = search.load_catalog(ROOT / "resources" / "capability-catalog.json")
+        schema = json.loads(
+            (ROOT / "resources" / "capability-catalog.schema.json").read_text(encoding="utf-8")
+        )
+        allowed_types = set(schema["$defs"]["resource"]["properties"]["resource_type"]["enum"])
+        self.assertIn("reference-collection", allowed_types)
+        for record in records:
+            self.assertIn(record["resource_type"], allowed_types, record["id"])
+
     def test_status_filter(self):
         results = search.search_catalog(self.records, "video rendering", status="deprecated")
         self.assertEqual([item["id"] for item in results], ["old-renderer"])
