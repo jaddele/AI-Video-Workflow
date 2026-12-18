@@ -6,10 +6,11 @@
 
 1. 导演 Agent 先阅读 [Director Agent — Read First](docs/DIRECTOR_READ_FIRST.md)，再阅读 [生产流程与阶段门](docs/02-production-workflow.md)，按需复制 [模板](templates/) 到独立单期工作目录。
 2. 制作执行 Agent 按需使用 [Video Workflow Skill](skills/video-workflow/SKILL.md)。若当前使用 Codex，将该目录放入所用 Codex 环境的技能目录，或提供文件路径；其加载方式以当前环境为准。该 Skill 负责执行，不授予执行 Agent 创意导演权。
-3. 使用 [Timeline Engine](timeline-engine/README.md) 将已锁定的音频和 SRT 转为音频片段、字幕、JavaScript 和报告。需要 Python 3.10+、本机 FFmpeg 与 ffprobe，无额外 Python 包。默认拒绝覆盖已有输出；明确允许覆盖时使用 `--force`。`--config` 相对启动目录，配置文件内部的相对路径相对配置文件所在目录。
-4. 首次使用时可运行 `python tools/workflow_memory.py init` 初始化本机私有记忆；随后 [能力发现器](tools/capability_discovery.py) 一条命令同时检索项目记忆、失败经验和能力目录：`python tools/capability_discovery.py "spatial motion graphics"`。本地命中时不联网；无能力目录命中时才搜索 GitHub，并将结果缓存 7 天。
-5. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
-6. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
+3. 开始制作、跨 Agent 交接或调用新工具前，先按 [制作前预检](docs/16-production-preflight.md) 填写单期 [预检记录模板](templates/PREFLIGHT_REPORT.md)。
+4. 使用 [Timeline Engine](timeline-engine/README.md) 将已锁定的音频和 SRT 转为音频片段、字幕、JavaScript 和报告。需要 Python 3.10+、本机 FFmpeg 与 ffprobe，无额外 Python 包。默认拒绝覆盖已有输出；明确允许覆盖时使用 `--force`。`--config` 相对启动目录，配置文件内部的相对路径相对配置文件所在目录。
+5. 首次使用时可运行 `python tools/workflow_memory.py init` 初始化本机私有记忆；随后 [能力发现器](tools/capability_discovery.py) 一条命令同时检索项目记忆、失败经验和能力目录：`python tools/capability_discovery.py "spatial motion graphics"`。本地命中时不联网；无能力目录命中时才搜索 GitHub，并将结果缓存 7 天。
+6. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
+7. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
 
 其他入口：[导演 Agent 阅读入口](docs/DIRECTOR_READ_FIRST.md) · [科普知识型短视频格式档案](docs/formats/educational-explainer.md) · [公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
 
