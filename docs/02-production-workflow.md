@@ -2,22 +2,24 @@
 
 每阶段先交付可检查文件，再由创作者对该阶段的具体版本确认。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
 
-| 阶段 | 工作内容 | 主要负责人 | 交付物 | 提交确认时应具备 |
+角色边界见 [Director Agent — Read First](DIRECTOR_READ_FIRST.md)：导演 Agent 负责创意、审美和观众体验决策；制作执行 Agent 负责工具、工程、动画编码、音频处理、渲染和技术 QA。尤其是动效，导演决定表达目的、视觉语法、焦点和节奏，执行方落实技术实现；执行方不得因为当前 Skill 在其环境中运行，就自行接管美术或动效导演工作。
+
+| 阶段 | 工作内容 | 主要负责人 / 分工 | 交付物 | 提交确认时应具备 |
 |---|---|---|---|---|
-| 0 Brief | 选题、受众、内容类型、平台、时长、目标 | GPT + 创作者 | `brief.md` | 方向、画幅、目标输出与预算已明确 |
-| 1 Research | 事实核验、来源、争议点 | GPT | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
-| 2 Script | 口播结构、钩子、节奏、互动点 | GPT + 创作者 | `script.md` | 有版本号的定稿可供录音 |
-| 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | GPT + 创作者 | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
-| 4 Voice | 真人录音，导出并校订 SRT | 创作者 + Codex | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
-| 5 Storyboard | 依据锁定音频拆镜头 | GPT + Codex | `storyboard.md` | 毫秒区间覆盖音频，字幕段、停顿及重要落点可追踪 |
-| 6 Tool Routing | 确定最小可行工具与范围 | Codex 提案，GPT 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
-| 7 Assets & Audio | 准备插画、图表、录屏、实拍、BGM、音效、字体，并依据锁定人声形成声音方案 | Codex 提案，创作者审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
-| 8A 样片 | 实现一个代表性片段并审片 | Codex + 创作者 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
-| 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Codex | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
-| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | GPT + 创作者 + Codex | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
-| 10 Render | 最终规格渲染、转码、混音 | Codex | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
-| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + GPT + Codex | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
-| 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
+| 0 Brief | 选题、受众、内容类型、平台、时长、目标 | Director Agent + 创作者 | `brief.md` | 方向、画幅、目标输出与预算已明确 |
+| 1 Research | 事实核验、来源、争议点 | Director Agent | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
+| 2 Script | 口播结构、钩子、节奏、互动点 | Director Agent + 创作者 | `script.md` | 有版本号的定稿可供录音 |
+| 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | Director Agent + 创作者 | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
+| 4 Voice | 真人录音，导出并校订 SRT | 创作者 + Production Executor | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
+| 5 Storyboard | 依据锁定音频拆镜头 | Director Agent 主导；Executor 支持时间轴映射和技术可行性 | `storyboard.md` | 毫秒区间覆盖音频，字幕段、停顿及重要落点可追踪 |
+| 6 Tool Routing | 确定最小可行工具与范围 | Executor 提案；Director 审查；创作者批准成本与范围 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
+| 7 Assets & Audio | 按批准的视觉/声音方向准备插画、图表、录屏、实拍、BGM、音效、字体 | Director 定方向；Executor 检索/处理；创作者审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
+| 8A 样片 | 按导演方案实现代表性片段并审片 | Executor 实现；Director 审美复核；创作者确认 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
+| 8B 全片制作 | 按已批准的导演方案扩展场景、动画、镜头和音画同步 | Production Executor | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
+| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director + 创作者审查；Executor 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
+| 10 Render | 最终规格渲染、转码、混音 | Production Executor | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
+| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + Director + Executor | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
+| 12 Retrospective | 记录时间、成本、问题和可复用组件 | Director + Executor | `retrospective.md` | 审片和授权记录已归档 |
 
 ## 内容类型档案（按需加载）
 
