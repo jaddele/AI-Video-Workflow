@@ -2,24 +2,45 @@
 
 每阶段先交付可检查文件，再由创作者对该阶段的具体版本确认。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
 
-| 阶段 | 工作内容 | 主要负责人 | 交付物 | 提交确认时应具备 |
-|---|---|---|---|---|
-| 0 Brief | 选题、受众、平台、时长、目标 | GPT + 创作者 | `brief.md` | 方向、画幅、目标输出与预算已明确 |
-| 1 Research | 事实核验、来源、争议点 | GPT | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
-| 2 Script | 口播结构、钩子、节奏、互动点 | GPT + 创作者 | `script.md` | 有版本号的定稿可供录音 |
-| 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | GPT + 创作者 | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
-| 4 Voice | 真人录音，导出并校订 SRT | 创作者 + Codex | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
-| 5 Storyboard | 依据锁定音频拆镜头 | GPT + Codex | `storyboard.md` | 毫秒区间覆盖音频，字幕段、停顿及重要落点可追踪 |
-| 6 Tool Routing | 确定最小可行工具与范围 | Codex 提案，GPT 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
-| 7 Assets | 准备插画、图表、录屏、实拍、音效、字体 | Codex + 创作者 | `assets/`、`asset-manifest.csv` | 当前候选使用的素材来源、用途及许可可追踪 |
-| 8A 样片 | 实现一个代表性片段并审片 | Codex + 创作者 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
-| 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Codex | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
-| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | GPT + 创作者 + Codex | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
-| 10 Render | 最终规格渲染、转码、混音 | Codex | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
-| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + GPT + Codex | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
-| 12 Retrospective | 记录时间、成本、问题和可复用组件 | GPT + Codex | `retrospective.md` | 审片和授权记录已归档 |
+角色边界见 [Director Agent — Read First](DIRECTOR_READ_FIRST.md)：导演 Agent 负责创意、审美和观众体验决策；制作执行 Agent 负责工具、工程、动画编码、音频处理、渲染和技术 QA。尤其是动效，导演决定表达目的、视觉语法、焦点和节奏，执行方落实技术实现；执行方不得因为当前 Skill 在其环境中运行，就自行接管美术或动效导演工作。
 
-文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。
+每期开始、跨 Agent/设备交接、首次调用新工具、扩大制作范围或开始新一轮渲染前，先执行 [制作前预检](16-production-preflight.md)，并在单期目录保存预检记录。预检状态、必需项和停止条件见该文件。
+
+| 阶段 | 工作内容 | 主要负责人 / 分工 | 交付物 | 提交确认时应具备 |
+|---|---|---|---|---|
+| 0 Brief | 选题、受众、内容类型、平台、时长、目标 | Director Agent + 创作者 | `brief.md` | 方向、画幅、目标输出与预算已明确 |
+| 1 Research | 事实核验、来源、争议点 | Director Agent | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
+| 2 Script | 口播结构、钩子、节奏、互动点 | Director Agent + 创作者 | `script.md` | 有版本号的定稿可供录音 |
+| 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | Director Agent + 创作者 | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
+| 4 Voice | 真人录音，导出并校订 SRT | 创作者 + Production Executor | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
+| 5 Storyboard | 依据锁定音频拆镜头 | Director Agent 主导；Executor 支持时间轴映射和技术可行性 | `storyboard.md` | 毫秒区间覆盖音频，字幕段、停顿及重要落点可追踪 |
+| 6 Tool Routing | 确定最小可行工具与范围 | Executor 提案；Director 审查；创作者批准成本与范围 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
+| 7 Assets & Audio | 按批准的视觉/声音方向准备插画、图表、录屏、实拍、BGM、音效、字体 | Director 定方向；Executor 检索/处理；创作者审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
+| 8A 样片 | 按导演方案实现代表性片段并审片 | Executor 实现；Director 审美复核；创作者确认 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
+| 8B 全片制作 | 按已批准的导演方案扩展场景、动画、镜头和音画同步 | Production Executor | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
+| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director + 创作者审查；Executor 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 通过全片预览门，且最终渲染所需授权已记录 |
+| 10 Render | 最终规格渲染、转码、混音 | Production Executor | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
+| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | 创作者 + Director + Executor | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 通过最终发布版门，发布动作另行确认 |
+| 12 Retrospective | 记录时间、成本、问题和可复用组件 | Director + Executor | `retrospective.md` | 审片和授权记录已归档 |
+
+## 内容类型档案（按需加载）
+
+本仓库不规定所有视频使用同一种视觉或叙事方式。Brief 阶段先识别本期内容类型，再读取对应格式档案；没有匹配档案时使用通用流程，不要强行套用其他类型。
+
+当前首个类型档案是 [科普知识型短视频](formats/educational-explainer.md)。它以观众获得实际知识价值为先，默认口播和信息结构为主体，屏幕文字、图表和简洁示意承担主要视觉表达，背景视觉与复杂动画按需使用。该档案固定当前低饱和插画/油画/水彩的科普视觉基线，并要求关键知识节点先形成精简动效计划，再通过本地能力目录与精选社区案例检索 1–3 个参考，优先复用现有工具；动效以 L0/L1 承载理解，L2/L3 稀缺。该档案以创作者对早期上位机/下位机视频的反馈为初始方向，由 EP003 验证；它不是全仓库默认风格。
+
+未来只有出现真实制作需求并证明有复用价值时，才增加其他类型档案。不要为了目录完整预先创建类型。
+
+## 交接完整性门（跨 Agent、目录或设备传递时适用）
+
+当交接包含多个文件、压缩包、锁定音频/字幕或可继续制作的工程时，按 [交接包完整性与锁定来源校验](15-handoff-integrity.md) 执行。交接前生成 HANDOFF_MANIFEST.csv；接收方在新目录完成 ZIP 结构、必需文件、文件大小、SHA-256 和 lock_id 交叉核验后，才能将状态标记为 HANDOFF VERIFIED。任一必需文件缺失、哈希不符或锁定来源不一致，状态为 HANDOFF BLOCKED，停止依赖该包的后续制作。简单的单文件交接可在交接说明中直接注明文件版本与哈希，无需为了形式增加 ZIP。
+
+
+可选的创作者口播风格校准与私有档案见 [创作者口播风格档案](13-creator-voice-profile.md) 和 [档案模板](../templates/CREATOR_VOICE_PROFILE.md)。原始样本和已填写档案不得提交公开仓库。
+
+配乐候选分析、BGM 时间安排、SFX 事件表、混音与许可记录见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 和 [音频方案模板](../templates/AUDIO_PLAN.md)。
+
+单期文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
 
 ## 三个审片确认点
 
@@ -34,4 +55,5 @@
 ## 关键规则
 
 - **先脚本，再录音，再最终分镜。** 用锁定真人录音的时长和 SRT 定镜头。较简短的视频可将低成本预览同时提交为样片和全片预览，仍分别确认两组验收项。
+- **脚本阶段检查观众互动。** 默认寻找一个与知识内容自然结合的预测、判断、选择或具体评论问题，并设计揭晓/反馈；不适合时允许不加，不为互动而互动。已完成并确认的脚本不因新增规范而自动返工。
 - **先复用本地环境。** 先在低成本预览中检查构图、镜头、节奏和性能。新增工具按 `tool-plan.md` 申报用途、替代方案、成本、许可与回滚方式。
