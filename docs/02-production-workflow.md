@@ -4,6 +4,8 @@
 
 角色边界见 [Director Agent — Read First](DIRECTOR_READ_FIRST.md)：导演 Agent 负责创意、审美和观众体验决策；制作执行 Agent 负责工具、工程、动画编码、音频处理、渲染和技术 QA。尤其是动效，导演决定表达目的、视觉语法、焦点和节奏，执行方落实技术实现；执行方不得因为当前 Skill 在其环境中运行，就自行接管美术或动效导演工作。
 
+每期开始、跨 Agent/设备交接、首次调用新工具、扩大制作范围或开始新一轮渲染前，先执行 [制作前预检](16-production-preflight.md)，并在单期目录保存预检记录。预检状态、必需项和停止条件见该文件。
+
 | 阶段 | 工作内容 | 主要负责人 / 分工 | 交付物 | 提交确认时应具备 |
 |---|---|---|---|---|
 | 0 Brief | 选题、受众、内容类型、平台、时长、目标 | Director Agent + 创作者 | `brief.md` | 方向、画幅、目标输出与预算已明确 |
@@ -38,7 +40,7 @@
 
 配乐候选分析、BGM 时间安排、SFX 事件表、混音与许可记录见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 和 [音频方案模板](../templates/AUDIO_PLAN.md)。
 
-文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
+单期文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
 
 ## 三个审片确认点
 
