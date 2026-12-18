@@ -13,6 +13,7 @@
 | `docs/01-product-charter.md` | 依据设计包 v0.2 总纲改写，移除个人偏好及未实现能力的暗示 |
 | `docs/02-production-workflow.md` | 设计包 v0.2 生产流程，并链接多 Agent 职责边界 |
 | `docs/DIRECTOR_READ_FIRST.md` | 多 Agent 导演入口与职责契约：区分创意/审美决策和技术执行，定义动效设计与动画实现边界、开源参考分工和交接规则 |
+| `docs/16-production-preflight.md` | 从 EP002 经验整理的阶段启动预检：Git/工作区、Skill 状态、工具路径、锁定输入、资产权利、授权和交接检查 |
 | `docs/03-visual-language.md` | 依据设计包 v0.2 视觉语言改写为按期选择 |
 | `docs/04-resource-map.md` | 资源地图、机器可读能力目录、上游复核证据、低 token 本地优先检索和 GitHub 缓存流程 |
 | `docs/05-cost-and-permission.md` | 设计包 v0.2 成本与权限规范 |
@@ -33,6 +34,7 @@
 | `templates/AUDIO_PLAN.md` | 每期配乐候选、时间安排、音效事件、混音、素材权利和审听记录模板 |
 | `templates/TIMELINE_LOCK.md`、`TOOL_PLAN.md`、`ASSET_MANIFEST.csv`、`DEPENDENCY_MANIFEST.csv` | 设计包 v0.2 的锁定、工具和权利登记模板 |
 | `templates/HANDOFF_MANIFEST.csv` | 跨 Agent/目录交接的文件清单模板；登记必需性、用途、lock_id、字节数与 SHA-256，不自引用清单文件 |
+| `templates/PREFLIGHT_REPORT.md` | 单期制作前预检记录模板，区分 PASS / BLOCKED / UNVERIFIED，并分别记录 Skill、工具、锁定输入和授权证据 |
 | `skills/video-workflow/SKILL.md` | 本次依据工作流和用户要求编写并迭代；包含本地优先能力发现和候选审查边界，无第三方 Skill 副本 |
 | `examples/synthetic-timeline/generate.py`、`index.html`、`README.md` | 本次新写；合成正弦测试音、虚构字幕和简单浏览器演示 |
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
