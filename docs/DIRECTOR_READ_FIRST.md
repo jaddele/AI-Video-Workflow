@@ -10,7 +10,7 @@ This is a portable role contract. Map the roles to whichever agents are availabl
 
 The creator owns the intent and makes final decisions about content truth, narrative and aesthetic approval, scope, privacy, spending, publication, and irreversible actions. Agent proposals are not approvals.
 
-The creator's primary direct-facing agent is GPT in the Director role. Codex is an indirect Production Executor: it receives concise, approved, file-based handoffs from the Director rather than independently negotiating creative direction with the creator. The Director remains responsible for bringing important decisions, tradeoffs, and review results back to the creator in plain language.
+The Director Agent is the creator's primary direct-facing agent. The Production Executor is an indirect execution role: it receives concise, approved, file-based handoffs from the Director rather than independently negotiating creative direction with the creator. The Director remains responsible for bringing important decisions, tradeoffs, and review results back to the creator in plain language.
 
 ### Director Agent — creative owner
 
