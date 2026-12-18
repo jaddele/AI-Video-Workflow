@@ -1,0 +1,99 @@
+# Future Development Backlog
+
+> Status: deferred / discovery only. This file records candidate directions, not implementation commitments.
+> Priority rule: continue validating the current video-production workflow with real projects before adding infrastructure.
+
+## FDB-001 — Agent-native human/agent collaboration
+
+**Status:** Proposed; do not implement during the current EP002 production validation.
+
+**Problem statement**
+
+The repository should be easy for a creator to orient themselves in, while remaining precise and economical for agents to execute. Creators should not need to read every technical document. Agents should not need to repeatedly infer the workflow, search for tools, or choose among already-approved local tools.
+
+**Candidate direction**
+
+Develop a thin, portable collaboration layer for the currently used GPT + Codex pairing, without making either product a hard dependency.
+
+- **Creator interface:** a short start-here path explaining required inputs, decision points, approvals, and where results appear.
+- **Agent execution contract:** concise, machine-readable instructions for task routing, required inputs, outputs, tool selection, stop conditions, and handoff.
+- **Default role split:** GPT commonly leads creative direction and review; Codex commonly leads repository work, local execution, rendering, and technical QA. These are defaults, not capability restrictions; either agent may perform work it can reliably do in its current environment.
+- **Creator authority:** the human remains the authority for content truth, aesthetic approval, scope, privacy, spending, and publication.
+- **Compact handoff:** agents exchange only the task, confirmed decisions, required inputs, constraints/permissions, output references, and unresolved questions—not full internal work logs.
+
+**Tool reuse rule**
+
+Prefer existing interfaces and standards before building adapters:
+
+1. Reuse the repository's current Skills, CLI tools, capability catalog/discovery, workflow memory, and existing agent tool integrations.
+2. Use MCP only when it solves a real cross-agent or cross-environment tool-access problem that cannot be handled more simply by an existing CLI or native integration.
+3. Do not wrap every CLI in MCP, create a second tool registry that duplicates the capability catalog, or build a custom agent framework merely to coordinate two agents.
+4. Any adapter must be thin and provide a concrete benefit: stable invocation, input/output validation, permission checks, or compatibility across environments.
+
+**Candidate capability contract**
+
+If real workflow tests demonstrate a need for a common registry, each capability record should describe:
+
+- capability identifier and purpose;
+- existing implementation/tool and supported invocation;
+- required inputs and produced outputs;
+- version/environment requirements;
+- runtime availability check (installed does not automatically mean callable by this agent);
+- permission class and cost/risk;
+- timeout/resource limits where relevant;
+- fallback or safe stop condition;
+- evidence/status: candidate, used, or verified.
+
+Do not hard-code GPT or Codex model names into the core workflow. Keep agent-specific configuration as replaceable profiles around portable task contracts.
+
+**Risks and design constraints**
+
+| Risk | Guardrail |
+|---|---|
+| Overengineering and extra latency/token use | Keep the adapter layer optional and thin; compare it against direct CLI/native tool use before retaining it. |
+| Lock-in to today's GPT/Codex products | Define portable roles and task contracts; treat product-specific instructions as adapters. |
+| Duplicated registries and stale tool metadata | Extend the existing capability catalog where possible; establish one source of truth. |
+| Assuming an agent can call a tool because it is documented | Check actual runtime availability, permissions, and invocation schema before execution. |
+| Excessive agent-to-agent context transfer | Use a compact, versioned handoff artifact; link to files instead of copying long logs. |
+| Agent autonomy exceeding creator approval | Preserve the current cost/permission policy; discovery never grants installation, upload, paid use, overwrite, or publication authority. |
+| Documentation optimized only for agents or only for humans | Maintain a short human entry point and concise agent-executable contracts, with detailed references loaded only when needed. |
+
+**Validation plan — only after current production validation**
+
+1. Run a creator onboarding/readability test: can a creator understand how to start and where approval is needed without reading the whole repository?
+2. Run an agent retrieval test: can GPT and Codex independently locate the correct instructions and project state without broad repository scans?
+3. Run a tool-routing test on recurring tasks (capability discovery, audio analysis, local rendering): measure unnecessary tool calls, repeated searches, setup time, and failures against the current direct workflow.
+4. Run a handoff test: have one agent prepare a compact creative/production brief and the other execute it; measure missing decisions, repeated questions, and context transferred.
+5. Retain an adapter or new format only if it measurably reduces time, token use, or errors without lowering creative/technical quality.
+
+**Success measures**
+
+- first-pass agent task completion and correct file/tool selection;
+- redundant searches, document reads, and tool calls;
+- setup and handoff time;
+- human clarification/approval burden;
+- token and execution cost where measurable;
+- failure/rework rate;
+- creator-reported usability;
+- output quality remains at least as good as the baseline.
+
+**Dependencies / sequencing**
+
+- Do not interrupt EP002 or change its approved tool plan.
+- First collect EP002 execution evidence and identify repeated friction.
+- Reuse the current Skill, capability discovery, memory, and CLI interfaces as the baseline.
+- Reassess existing standards and integrations (including Agent Skills and MCP) before proposing custom code.
+- Start with documentation and a small invocation contract; implement code only when a measured gap remains.
+
+**Not in scope yet**
+
+- A new multi-agent orchestration framework.
+- A universal adapter for every agent or tool.
+- Mandatory MCP servers for local commands.
+- Automatic cross-agent memory synchronization.
+- Model-specific hard-coded behavior or assumptions.
+- Autonomous permission escalation.
+
+**Review trigger**
+
+Reopen this item after EP002 sample validation, using actual Codex execution logs and creator feedback. Until then, keep it as a deferred design note.
