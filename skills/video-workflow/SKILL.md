@@ -7,9 +7,15 @@ description: Guide a creator and a production executor through staged video prod
 
 以用户目标和现有授权为准，先检查当前项目状态与已有决定，确定从哪个阶段继续。询问无法推断且影响方向的信息；先完成不依赖答案的准备工作。不要固定画面样式、镜头顺序或媒介，不把样片当作通用模板。优先复用成熟开源项目，不为已有能力重复造轮子。
 
+## 仓库定位与制作前预检
+
+本 Skill 可能位于仓库的 skills/video-workflow/，也可能安装在 .agents/skills/video-workflow/。先定位仓库根目录（优先使用 git rev-parse --show-toplevel；若当前副本没有 Git 元数据，则向上查找同时包含 README.md、docs/ 和 templates/ 的目录）。**所有仓库文档路径均相对于仓库根目录解析，不得相对于 Skill 文件所在目录拼接。** 无法确认根目录时，停止依赖仓库文档的正式制作并报告。
+
+正式制作前按 docs/16-production-preflight.md 执行当前阶段预检，并将结果保存为单期 preflight.md。多文件 Director → Executor 交接按 docs/15-handoff-integrity.md 验证。
+
 ## 协作角色与执行边界
 
-本 Skill 是**制作执行入口**，不是导演入口。执行 Agent 调用本 Skill，不代表它取得了创意或审美决策权。涉及创意规划、视觉方案或审美审查时，先阅读 [Director Agent — Read First](../../docs/DIRECTOR_READ_FIRST.md)。
+本 Skill 是**制作执行入口**，不是导演入口。执行 Agent 调用本 Skill，不代表它取得了创意或审美决策权。涉及创意规划、视觉方案或审美审查时，先阅读仓库根目录下的 docs/DIRECTOR_READ_FIRST.md。
 
 - **Director Agent** 负责内容研究与叙事、美术方向、视觉语言、构图、镜头与动效意图、分镜、声音审美方向，以及预览的创意审查。
 - **Production Executor Agent** 负责工具与能力发现、技术可行性、依批准方案进行素材处理、动画编码、时间轴、音频处理、渲染和技术 QA。
@@ -41,12 +47,12 @@ description: Guide a creator and a production executor through staged video prod
 
 记忆规则：优先复用命中的短摘要；当前用户指令始终高于旧记忆。只在项目决定已确认、做法可复用或故障原因/修复已验证时记录；项目能力按“能力 -> 工具 -> 状态 -> 经验”记录；未确认原因必须标记为假设。不要保存密钥、个人身份信息、完整聊天记录或私人素材。个人偏好和可能影响未来选择的长期信息，未经明确授权不得保存。维护方式见 `docs/11-workflow-memory.md`。
 
-1. 由 Director Agent 主导整理选题、受众、目标、时长、平台、预算和创意限制；先识别视频内容类型，再按需加载对应格式档案。Production Executor 可协助事实核验、已有素材/工具盘点和技术限制确认，但不得擅自替换选题或创意方向。当前仓库提供 [科普知识型短视频格式档案](../../docs/formats/educational-explainer.md)：只有本期确属科普/技术知识分享时才采用；其他题材继续使用通用流程，不得把该格式设为所有视频的默认样式。给出可审阅的 brief。可选启用创作者口播风格档案：只读取创作者提供或明确授权的样本，生成并校准一页左右的私有档案；后续项目只在创作者选择启用时加载档案，不重复读取全部原文。未经授权不得扫描私人资料。需要事实支撑时记录来源、时间、争议和未核验内容。
+1. 由 Director Agent 主导整理选题、受众、目标、时长、平台、预算和创意限制；先识别视频内容类型，再按需加载对应格式档案。Production Executor 可协助事实核验、已有素材/工具盘点和技术限制确认，但不得擅自替换选题或创意方向。当前仓库提供 docs/formats/educational-explainer.md：只有本期确属科普/技术知识分享时才采用；其他题材继续使用通用流程，不得把该格式设为所有视频的默认样式。给出可审阅的 brief。可选启用创作者口播风格档案：只读取创作者提供或明确授权的样本，生成并校准一页左右的私有档案；后续项目只在创作者选择启用时加载档案，不重复读取全部原文。未经授权不得扫描私人资料。需要事实支撑时记录来源、时间、争议和未核验内容。
 2. 由导演 Agent 主导脚本候选和美术方向，创作者确认；执行 Agent 只提供事实/技术可行性支持，不代替导演决定审美。若使用科普知识型格式，导演先定义观众痛点与具体价值，再决定口播、主视觉和动效意图；执行方按批准方案核验现有工具与社区实现案例。不得先从零搭建完整世界观或为炫技设计复杂镜头。使用 `templates/SCRIPT.md` 时，明确填写观众互动与悬念设计字段；若主题不适合，标记“不适合”并说明原因，不要为了填表硬造悬念。适合时设计一个具体的信息缺口：先铺垫，再暂时保留关键一块，通过口播和画面给线索，最后回收；本期价值交付后可选留一个自然的下一期尾巴。互动也可以只发生在观众脑中，不必每次都要求评论。避免空洞吊胃口。让创作者确认选题/脚本及美术方向后，再进行依赖这些决定的正式制作；已有明确确认无需重复询问。
 3. 根据本期需要安排录音和字幕，核实版本、时间基准和权利。导演 Agent 主导视觉分镜和动效方案；执行 Agent 将已批准的镜头意图映射到锁定录音与 SRT，核对时间轴和技术可行性。使用 `templates/STORYBOARD.md` 记录知识目标、主视觉、动效模式/强度、阅读停留、参考来源和成本。若适用，可使用仓库的 Timeline Engine，并先核对输入格式及限制。
-4. 在锁定人声后，先读取创作者提供或明确授权的 BGM/SFX 素材位置，不扫描整个磁盘；检查现有 FFmpeg/ffprobe 是否可用。用现有工具完成媒体信息、响度、静音、波形、裁切、ducking 和混音等基础工作。BPM、beat、onset 等节奏分析，只有在本机已有 librosa/aubio 等工具，或创作者批准安装后才能执行；工具不可用时，不得声称已测得节拍或自动识别段落，应给出人工试听时间码并标记未测项，不得擅自安装依赖。由导演 Agent 决定声音气质和音乐候选的审美排序；执行 Agent 提供本地可用性、许可、响度、静音和技术分析。由 Director Agent 定义克制的 SFX cue 意图及其与画面动作的关系；Executor 核验指定素材库中的素材来源/许可并完成技术摆放。只有找到且许可已核验的素材，才继续实际摆放。没有合适素材时只交付 cue 表，不虚构素材或已完成的 stems。实际导出 voice/BGM/SFX stems 前，检查工具、路径、格式和授权。默认使用已有素材，不生成音乐、不调用付费后端。按 [配乐分析与音效设计](../../docs/14-audio-direction-and-sound-design.md) 执行；只有基础工具不足以解决具体问题时才评估额外音频项目。
+4. 在锁定人声后，先读取创作者提供或明确授权的 BGM/SFX 素材位置，不扫描整个磁盘；检查现有 FFmpeg/ffprobe 是否可用。用现有工具完成媒体信息、响度、静音、波形、裁切、ducking 和混音等基础工作。BPM、beat、onset 等节奏分析，只有在本机已有 librosa/aubio 等工具，或创作者批准安装后才能执行；工具不可用时，不得声称已测得节拍或自动识别段落，应给出人工试听时间码并标记未测项，不得擅自安装依赖。由导演 Agent 决定声音气质和音乐候选的审美排序；执行 Agent 提供本地可用性、许可、响度、静音和技术分析。由 Director Agent 定义克制的 SFX cue 意图及其与画面动作的关系；Executor 核验指定素材库中的素材来源/许可并完成技术摆放。只有找到且许可已核验的素材，才继续实际摆放。没有合适素材时只交付 cue 表，不虚构素材或已完成的 stems。实际导出 voice/BGM/SFX stems 前，检查工具、路径、格式和授权。默认使用已有素材，不生成音乐、不调用付费后端。按 docs/14-audio-direction-and-sound-design.md 执行；只有基础工具不足以解决具体问题时才评估额外音频项目。
 5. 在制作前说明拟用工具、已有环境、输出规格、预览范围、预计成本和素材许可。按用户和环境的授权边界处理安装、下载、付费、上传、覆盖和发布；未经必要授权不要执行。
 6. 执行 Agent 按已批准的导演方案制作代表性样片，提交可检查的候选和技术问题；导演 Agent 负责审美与叙事审查，创作者确认后再扩展。全片预览和最终发布版分别提交审查，记录版本、问题及确认结果；确认只覆盖用户明确批准的范围。对于简短项目，同一候选可同时供多个阶段审查，但各项确认须明确。
 7. 经批准推进后复查受变更影响的内容、字幕、画面和音画同步；最终渲染和发布遵守单独授权。报告实际验证、未验证事项和下一步，不把技术检查当作创作者审美确认。
 
-仓库内可用 [阶段流程](../../docs/02-production-workflow.md)、[模板](../../templates/)、[成本规范](../../docs/05-cost-and-permission.md)、[观众互动与悬念设计](../../docs/12-audience-interaction-design.md)、[创作者口播风格档案](../../docs/13-creator-voice-profile.md)、[配乐分析与音效设计](../../docs/14-audio-direction-and-sound-design.md) 与 [质量检查](../../docs/08-quality-gates.md)。复制 Skill 到其他位置时，这些相对路径可能不再可用；按当前仓库定位对应文档。
+仓库内可用的文档与模板均从仓库根目录定位：docs/02-production-workflow.md、docs/05-cost-and-permission.md、docs/08-quality-gates.md、docs/12-audience-interaction-design.md、docs/13-creator-voice-profile.md、docs/14-audio-direction-and-sound-design.md、docs/15-handoff-integrity.md、docs/16-production-preflight.md、docs/formats/educational-explainer.md 和 templates/。不要根据 Skill 安装副本的位置猜测这些文档的相对路径。
