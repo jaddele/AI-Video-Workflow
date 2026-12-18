@@ -105,8 +105,21 @@ Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；
 
 本工作流当前采用轻量路线：FFmpeg/ffprobe 负责媒体、响度、峰值、裁切与混音；需要节拍/频谱特征时再引入 librosa；需要语义化音效检索时再对 foley 做隔离验证。不要为了“自动化”一次安装全部工具。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。
 
+## 科普动效参考集合（2026-12-18）
+
+以下资源已加入机器可读能力目录，供 Agent 通过本地检索发现。它们是参考来源，不是自动安装清单，也不代表已经在当前工作流中实测。
+
+| 资源 | 适合检索什么 | 当前边界 |
+|---|---|---|
+| [Awesome Code Video](https://github.com/imjszhang/awesome-code-video) | 精选的 video-as-code 案例、模板、镜头配方和风格参考 | 仓库索引为 CC0-1.0；每个被链接项目仍需单独核验许可证、字体和媒体条款。优先用它缩小候选范围。 |
+| [html-video](https://github.com/nexu-io/html-video) | HyperFrames HTML/CSS/GSAP 的 kinetic type、暖纸纹理、编辑式图表和决策树模板 | 根仓库 Apache-2.0；查看 `templates/NOTICE.md` 和每个模板 YAML。部分模板声明的 HyperFrames 版本与本机环境兼容性未验证。 |
+| [Motion Graphic Style Library](https://github.com/TheRollerBlader/motion-graphic-style-library) | 风格 tokens、命名动效片段、palette/type/shape/motion 规则 | MIT；只借鉴风格描述与片段命名的组织方式，不安装其 Python 依赖，不扩充当前科普风格库。 |
+| [Paper Cut](https://github.com/HeiGeAi/Paper-Cut) | 已批准插画拆层、纸片组装/分离/碰撞/重组和视差 | MIT；需要图像生成和掩码拆层，属于中高成本的可选参考，不是默认每镜头流程。 |
+
+Agent 使用时先运行 `capability_discovery.py`，再从索引中选择 1–3 个最相关例子，回到原始仓库检查 README、LICENSE、NOTICE、示例源码和依赖。不得将索引仓库许可证当作所有链接资源的许可，不得因发现参考项目就安装新引擎。
+
 ## 当前首批候选
 
-目前目录共 20 项，其中 9 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
+目前目录共 24 项，其中 13 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
 
 后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
