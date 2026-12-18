@@ -1,6 +1,8 @@
 # Future Development Backlog
 
-> Status: deferred / discovery only. This file records candidate directions, not implementation commitments.
+> Visibility: PUBLIC. This file is a sanitized product roadmap for repository contributors and users; it is not a private developer memory.
+> Status: deferred / discovery only. Entries are candidate directions, not implementation commitments.
+> Privacy rule: do not add the creator's personal identity, private preferences, full conversation summaries, private project details, credentials, or developer-only instructions here. Keep those in the local ignored `.workflow-memory/` directory.
 > Priority rule: continue validating the current video-production workflow with real projects before adding infrastructure.
 
 ## FDB-001 — Agent-native human/agent collaboration
@@ -10,6 +12,8 @@
 **Problem statement**
 
 The repository should be easy for a creator to orient themselves in, while remaining precise and economical for agents to execute. Creators should not need to read every technical document. Agents should not need to repeatedly infer the workflow, search for tools, or choose among already-approved local tools.
+
+This public entry describes only the product-level direction. The maintainer's detailed working principles, collaboration preferences, personal context, private project notes, and agent-specific operating instructions belong in local developer memory and must not be copied into public user-facing instructions.
 
 **Candidate direction**
 
