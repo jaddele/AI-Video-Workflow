@@ -101,3 +101,76 @@ Do not hard-code GPT or Codex model names into the core workflow. Keep agent-spe
 **Review trigger**
 
 Reopen this item after EP002 sample validation, using actual Codex execution logs and creator feedback. Until then, keep it as a deferred design note.
+
+## FDB-002 — Post-production retention and safe workspace cleanup
+
+**Status:** Proposed; validate on completed production projects before automating deletion.
+
+**Problem statement**
+
+Each video project can accumulate large amounts of regenerable data: browser/render caches, temporary audio, frame captures, chunked renders, intermediate previews, and scratch files. If these remain indefinitely, project folders and disks grow without improving the final deliverable. At the same time, cleanup must not destroy final outputs, source materials, reproducibility evidence, or the production history.
+
+**Candidate direction**
+
+Add a post-production finalization and cleanup phase. Once the creator explicitly marks a project complete, the workflow should:
+
+1. Inventory project files and classify them before deletion.
+2. Verify that final deliverables exist, decode/play correctly, and match their expected technical specifications.
+3. Preserve a compact but complete production record: decisions/approvals, tool and version information, input/output hashes where appropriate, timeline/configuration references, QA reports, attribution/licensing, execution milestones, failures/retries, and final artifact locations.
+4. Generate a retention manifest listing what will be kept, what is eligible for cleanup, and why.
+5. Remove only explicitly classified, reproducible caches and temporary intermediates after verification.
+6. Report reclaimed disk space and the exact cleanup actions.
+
+**Retention classes**
+
+| Class | Examples | Default action |
+|---|---|---|
+| Final deliverables | Approved final video, final captions/subtitles, agreed audio stems, cover/artwork, delivery package | Keep |
+| Production/audit record | Final brief and approved script/storyboard references, decision/approval record, tool/version record, QA reports, attribution, relevant execution log | Keep |
+| Source and editable project | Original voice/audio, source media, project configuration, timeline/source code, reusable assets, licenses | Keep; not cache |
+| Reproducible intermediates | Temporary WAVs, frame captures, chunked render files, intermediate previews, generated proxy files | Eligible only after final-output verification and only if reproducible |
+| Runtime caches and scratch | Browser cache created for the project, temporary render cache, scratch directories, disposable temp files | Eligible for cleanup after process shutdown and path verification |
+| Unknown or ambiguous files | Unclassified files, files with unclear provenance, unique generated assets | Keep and request review |
+
+**Safety constraints**
+
+- Cleanup is a separate, explicit finalization action; finishing a render does not itself authorize deletion.
+- Never use broad wildcard deletion or infer that a file is disposable from its extension or name alone.
+- Never delete original inputs, editable project sources, licenses, attribution records, final outputs, QA evidence, or the required production log.
+- Do not delete an intermediate if the final output depends on it for future editing or if it cannot be regenerated from retained sources.
+- Verify output integrity and retention manifest before deletion; use hashes and media probes where applicable.
+- Prefer moving eligible files to a quarantine/trash location first when practical; permanently delete only under the approved cleanup policy.
+- If classification or verification is uncertain, stop and retain the file.
+- Cleanup must remain within the authorized project workspace; shared/global caches require separate review because they may serve other projects.
+- Respect project-specific approval boundaries. A sample-render authorization does not authorize full-project cleanup.
+
+**Validation plan**
+
+1. Use a completed sample project to inventory actual cache/intermediate categories and measure their disk footprint.
+2. Confirm which artifacts can be regenerated from retained source files and locked inputs.
+3. Draft a retention manifest and have the creator review it before any deletion.
+4. Perform a dry-run cleanup report; compare proposed deletions against the manifest.
+5. Only after successful review, clean a narrowly scoped set of known disposable files.
+6. Verify retained deliverables/logs and report reclaimed space.
+7. Repeat across multiple projects before defining default automated cleanup behavior.
+
+**Success measures**
+
+- Disk space reclaimed per completed project.
+- No loss of final deliverables, source/editable assets, licenses, or required logs.
+- Ability to reconstruct the production history and identify tool/input versions.
+- False-positive deletion rate: zero.
+- Time required for finalization and cleanup.
+- Percentage of disposable files classified automatically with high confidence.
+
+**Not in scope yet**
+
+- Automatic deletion during active production.
+- Global cleanup of shared browser/tool caches.
+- Deleting all files not explicitly marked as final.
+- Keeping every verbose debug dump indefinitely.
+- A new cache manager or database unless existing project tooling proves insufficient.
+
+**Review trigger**
+
+Reopen after a real project reaches creator-approved completion. Use actual disk usage and a dry-run retention report to define the first safe cleanup rules.
