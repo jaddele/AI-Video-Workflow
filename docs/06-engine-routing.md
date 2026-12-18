@@ -33,6 +33,18 @@ python tools/capability_discovery.py "spatial motion graphics"
 
 项目记忆还可记录“能力 -> 工具 -> 状态 -> 经验”的项目级映射。初始化、记录、检索和归档见 [项目记忆与失败经验](11-workflow-memory.md)。
 
+## 科普动效案例检索
+
+当任务需要为科普视频选择文字动效、图表、流程图、转场或插画视差时：
+
+1. 使用一体化发现器运行一次本地优先检索，例如 `python tools/capability_discovery.py "kinetic typography animated chart"`。
+2. 若命中 `awesome-code-video`，先用其索引查找 1–3 个案例，再回到原始项目检查源文件和许可；不要对相同关键词重复搜索。
+3. 优先选择与当前 HTML/CSS/SVG/GSAP/HyperFrames 工具链接近的示例。
+4. 只借鉴解决当前信息表达问题所需的动作，不照搬整套视觉风格或生产管线。
+5. 记录采用的模式、原始来源、许可证、兼容性、是否实测和创作者是否认可。未实测的条目保持 `reviewed`，不得标记 `tested` 或 `recommended`。
+
+若索引无匹配，再用同一发现器做一次有针对性的 GitHub 搜索；不要并行打开多个泛化搜索入口。Agent 只深读最相关的 1–3 个新候选。
+
 ## 评估边界
 
 对入选工具记录用途、版本、许可、安装和运行条件、隐私、费用、预览及退出方案。候选项目的 README、发布记录、LICENSE、依赖和安装脚本需要按实际任务复核；模型、字体、示例素材和托管服务可能有独立条款。没有明确许可证的代码不得默认可自由复用。
