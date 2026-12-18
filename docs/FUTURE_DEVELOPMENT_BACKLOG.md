@@ -174,3 +174,45 @@ Add a post-production finalization and cleanup phase. Once the creator explicitl
 **Review trigger**
 
 Reopen after a real project reaches creator-approved completion. Use actual disk usage and a dry-run retention report to define the first safe cleanup rules.
+
+
+## FDB-003 — Evidence-based QA reuse and diagnostic classification
+
+**Status:** Proposed; investigate after the handoff-integrity workflow is exercised on a real project.
+
+**Evidence from EP002 retrospective**
+
+The creator reported repeated verification of some artifacts, a HyperFrames strict-check false positive, and additional work caused by missing handoff files and a timeline-lock hash mismatch. The retrospective does not include the raw logs, exact warning text, affected file paths, or per-check timings. Treat the false-positive diagnosis and any proposed cache key as unverified until those records are inspected.
+
+**Problem statement**
+
+Repeated checks can waste time and agent tokens, while overly broad caching can reuse stale results. Strict validation may also conflate actionable errors with warnings or known compatibility limitations.
+
+**Candidate direction**
+
+- Define a check-result record with check name/version, exact input hashes, relevant tool/runtime versions, scope, timestamp, status, diagnostics, and output references.
+- Reuse a prior PASS only when all declared inputs and check implementation/version are unchanged and the check is deterministic for those inputs.
+- Never cache subjective creator approval, visual/audio review, remote service state, or checks with undeclared external dependencies.
+- Separate error, warning, informational notice, and known limitation; do not suppress a warning merely because it was previously seen.
+- Keep a clear invalidation rule when source files, configs, scripts, tool versions, or check scope change.
+- Measure repeated checks, cache hits, invalidations, false reuse, elapsed time, and agent/tool calls before and after.
+
+**Validation plan**
+
+1. Collect EP002 raw QA reports/logs and identify the exact repeated checks and HyperFrames warning.
+2. Determine whether the strict-check result was truly a false positive, a documented warning, or a test/configuration mismatch.
+3. Inspect existing CI, Timeline Engine checks, and available upstream validation features before adding code.
+4. Write deterministic synthetic fixtures for unchanged inputs, changed input hashes, changed tool versions, missing outputs, and warning/error cases.
+5. Prototype documentation or a small result manifest first; do not add a general cache service unless evidence requires it.
+
+**Guardrails**
+
+- No reuse based only on filename, timestamp, or a manually asserted "unchanged" label.
+- A cached PASS must be traceable to the exact inputs and checker version.
+- Technical PASS never replaces creator review.
+- If provenance is incomplete, rerun the check or mark it unverified.
+- Do not suppress strict validation failures to make CI green.
+
+**Success measures**
+
+Fewer redundant checks and lower elapsed/token cost without stale PASS reuse, missed defects, or reduced final quality.
