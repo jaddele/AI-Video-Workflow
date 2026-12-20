@@ -1,6 +1,6 @@
 {
   "catalog_version": "0.1.0",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-20",
   "records": [
     {
       "id": "hyperframes",
@@ -1339,6 +1339,67 @@
         "document": "docs/04-resource-map.md",
         "recorded_at": "2026-12-18",
         "note": "Added as an optional high-cost visual reference; not a default production path."
+      }
+    },
+    {
+      "id": "sy-style-100",
+      "name": "StyleReel / sy-style-100 (pinned sy-styles-20)",
+      "repository": "xiaoxiong20xx-code/sy-style-100",
+      "url": "https://github.com/xiaoxiong20xx-code/sy-style-100",
+      "resource_type": "toolkit",
+      "domains": [
+        "motion-graphics",
+        "video-workflow",
+        "audio"
+      ],
+      "capabilities": [
+        "continuous-portal-zoom",
+        "layered-parallax",
+        "css-3d-camera",
+        "exploded-view",
+        "deterministic-scene-seek",
+        "subframe-motion-blur",
+        "action-linked-sfx"
+      ],
+      "search_terms": [
+        "infinite zoom",
+        "portal transition",
+        "spatial motion graphics",
+        "UI depth",
+        "exploded diagram",
+        "procedural sound",
+        "motion blur"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "Consider extracting proven scene techniques before implementing a new motion component.",
+          "Use synthetic local-time A/B experiments before adopting a candidate."
+        ],
+        "not_for": [
+          "Do not import a second authoritative timeline or assume landscape scenes fit portrait.",
+          "Do not assume full-engine compatibility, performance, or production readiness."
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT",
+        "status": "verified",
+        "notes": [
+          "Pinned LICENSE inspected; copyright (c) 2026 肖雄 XIAOXIONG. Retain applicable notice when copying substantial portions. Fonts/assets/dependencies require separate review."
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-20",
+        "tested_in_workflow": false,
+        "evidence": [
+          "Static source inspection at 987786f9972697cf75f988755ff6032794af0e32: https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/lib/core.js ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/styles/03-flat/index.html ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/styles/16-pagecam/index.html ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/styles/20-blueprint/index.html ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/render.js ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/audio/synth.py ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/LICENSE ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/package.json ; https://github.com/xiaoxiong20xx-code/sy-style-100/blob/987786f9972697cf75f988755ff6032794af0e32/requirements.txt",
+          "Core uses fixed landscape dimensions, seek and cues; renderer samples subframes and supports frameKey; Playwright and numpy/scipy are declared. No execution or compatibility tests performed."
+        ]
+      },
+      "source": {
+        "document": "docs/16-code-motion-reuse-experiment.md",
+        "recorded_at": "2026-12-20",
+        "note": "User-supplied upstream reference; pinned source inspected, experimental integration only."
       }
     }
   ]
