@@ -8,7 +8,7 @@ Before performing any video-production task, Codex MUST:
 
 1. Read this `AGENTS.md`.
 2. Read the latest `CODEX_MEMORY_RECOVERY.md` from the creator's private Memory Vault:
-   - Repository: `jaddele/AI-Video-Workflow-Memory-Vault`
+   - Resolve the creator-authorized private Memory Vault repository from the local workspace navigation index.
    - Branch: `main`
    - Entry file: `CODEX_MEMORY_RECOVERY.md`
 3. Verify and record the actual Memory Vault Commit SHA.
@@ -22,7 +22,7 @@ The detailed source map, role split, trigger table, handoff schema and failure r
 
 ### Known workspace fallback
 
-The current creator workspace is `D:\Codex_works\视频制作`; its local navigation index is `.workflow-memory/README.md`. If needed, inspect that exact workspace-root file to confirm the configured remote and access route. Do not scan the drive or search unrelated directories. The currently configured remote is the repository named above.
+The local navigation index is `<workspace-root>/.workflow-memory/README.md` (if the production repository is nested one level below the workspace root, check `../.workflow-memory/README.md`). Read only this exact index to resolve the creator-authorized remote and access route. Do not scan the drive or search unrelated directories. If the index does not identify a remote, mark recovery `BLOCKED` rather than guessing.
 
 If the private repository cannot be accessed, mark recovery `BLOCKED`, report the exact access failure and stop dependent production work. Do not pretend that memory was restored and do not ask the creator to repeat the whole history.
 
