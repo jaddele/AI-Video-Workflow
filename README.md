@@ -12,6 +12,8 @@
 6. 使用 [合成演示](examples/synthetic-timeline/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。
 7. 依据 [成本与权限](docs/05-cost-and-permission.md)、[许可与署名](docs/09-license-and-attribution.md) 管理实际工具与素材。
 
+按需使用 [Video Reverse Analysis Skill](skills/video-reverse-analysis/SKILL.md)，对获准的视频提取口播或可见提示词、分析镜头与声画设计，或评估原理迁移。Codex 已发现该 Skill 时，可用 `$video-reverse-analysis` 调用；否则可提供 `SKILL.md` 路径，或按 Codex 的仓库级发现规则将整个 Skill 目录（含 `references/`）放入获准的 `.agents/skills/`。报告使用[统一格式](skills/video-reverse-analysis/references/report-format.md)。
+
 其他入口：[Codex 自动记忆恢复入口](AGENTS.md) · [公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
 
 ## 当前边界

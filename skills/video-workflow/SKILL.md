@@ -9,6 +9,12 @@ description: Guide a creator and Codex through staged video production, from bri
 
 开始前以仓库根目录为基准，按 [制作前预检](../../docs/16-production-preflight.md) 核对阶段、当前输入和权限。从安装副本运行时也按仓库根目录解析 `docs/` 和 `templates/`。Director 从 [Director Read First](../../docs/DIRECTOR_READ_FIRST.md) 进入。Director 决定叙事、音乐与视觉，Creator 审核并授权，Executor 核验输入并落实已批准方案。
 
+## Research：按需逆向分析
+
+用户要求视频逆向分析、提取口播或可见提示词、解释某个镜头或动效为何有效、或迁移参考视频的设计原理时，按需调用 [Video Reverse Analysis](../video-reverse-analysis/SKILL.md)。交接源版本、授权范围、问题、目标镜头、成本上限和报告位置。按任务选 `QUICK`、`TARGETED` 或 `FULL`；提取或单镜问题通常用 `TARGETED`，普通内容摘要不自动调用，也不自动升级为 `FULL`。
+
+交付 `reverse-analysis.md` 和必要附件；按当前阶段把设计判断、镜头调整、验证方案、复验记录或经验分别引用到已有的 `style-guide.md`、`storyboard.md`、`tool-plan.md`、`review.md` 或 `retrospective.md`。Codex 交证据，Director 独立判断迁移价值，Creator 决定采用。C01–C12 不新增生产阶段，不改变原有阶段门、审批或记忆恢复规则，不自动修改已批准内容。
+
 ## 开源能力发现
 
 在选择第三方工具、Skill 或素材处理项目时，先定位仓库根目录并运行一次 `python tools/capability_discovery.py "<2-5 concise capability keywords>"`。它先检索本机私有项目记忆和失败经验（每类最多 2 条摘要），再检索本地能力目录；本地目录有匹配时不联网，无匹配时才进行一次 GitHub 仓库搜索，并将精简结果缓存 7 天。默认最多返回 5 个候选。不要再用其他搜索入口重复查询同一组关键词，也不要为了了解背景而读取完整记忆文件。
