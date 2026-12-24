@@ -126,9 +126,47 @@ class CapabilitySearchTests(unittest.TestCase):
         self.assertEqual(item["license"]["status"], "verified")
         self.assertEqual(item["upstream"]["latest_release_tag"], "v0.10.46")
         results = search.search_catalog(records, "HyperFrames")
-        self.assertEqual(results[0]["reviewed_at"], "2026-12-17")
-        self.assertEqual(results[0]["latest_release_tag"], "v0.10.46")
-        self.assertFalse(results[0]["tested_in_workflow"])
+        hyperframes = next((result for result in results if result["id"] == "hyperframes"), None)
+        self.assertIsNotNone(hyperframes)
+        self.assertEqual(hyperframes["reviewed_at"], "2026-12-17")
+        self.assertEqual(hyperframes["latest_release_tag"], "v0.10.46")
+        self.assertFalse(hyperframes["tested_in_workflow"])
+
+    def test_reference_collection_type_filter(self):
+        records = search.load_catalog(search.DEFAULT_CATALOG)
+        results = search.search_catalog(
+            records, "motion graphics examples", resource_type="reference-collection"
+        )
+        self.assertEqual([result["id"] for result in results], ["awesome-code-video"])
+        self.assertEqual(
+            search.search_catalog(records, "awesome-code-video", resource_type="framework"), []
+        )
+
+    def test_curated_motion_references_are_discoverable_and_not_tested(self):
+        records = search.load_catalog(search.DEFAULT_CATALOG)
+        queries = {
+            "awesome-code-video": "motion graphics examples",
+            "html-video-templates": "hyperframes templates",
+            "motion-graphic-style-library": "motion style system",
+            "paper-cut-hyperframes-skill": "paper collage motion",
+        }
+        for resource_id, query in queries.items():
+            with self.subTest(resource_id=resource_id):
+                results = search.search_catalog(records, query)
+                result = next((item for item in results if item["id"] == resource_id), None)
+                self.assertIsNotNone(result)
+                self.assertEqual(result["review_status"], "reviewed")
+                self.assertFalse(result["tested_in_workflow"])
+
+    def test_catalog_resource_types_match_schema(self):
+        records = search.load_catalog(search.DEFAULT_CATALOG)
+        schema = json.loads(
+            (ROOT / "resources" / "capability-catalog.schema.json").read_text(encoding="utf-8")
+        )
+        allowed_types = schema["$defs"]["resource"]["properties"]["resource_type"]["enum"]
+        self.assertIn("reference-collection", allowed_types)
+        for record in records:
+            self.assertIn(record["resource_type"], allowed_types, record["id"])
 
     def test_cli_json_output(self):
         with tempfile.TemporaryDirectory() as directory:

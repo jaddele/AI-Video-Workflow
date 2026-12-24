@@ -1,6 +1,6 @@
 {
   "catalog_version": "0.1.0",
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-24",
   "records": [
     {
       "id": "hyperframes",
@@ -1100,6 +1100,245 @@
         "latest_release_published_at": null,
         "repo_license_spdx": "MIT",
         "checked_at": "2026-12-17"
+      }
+    },
+    {
+      "id": "awesome-code-video",
+      "name": "Awesome Code Video",
+      "repository": "imjszhang/awesome-code-video",
+      "url": "https://github.com/imjszhang/awesome-code-video",
+      "resource_type": "reference-collection",
+      "domains": [
+        "video-workflow",
+        "motion-graphics",
+        "educational-explainer",
+        "visual-reference"
+      ],
+      "capabilities": [
+        "curated-motion-example-discovery",
+        "explainer-video-recipes",
+        "hyperframes-gsap-template-discovery",
+        "visual-style-reference",
+        "license-aware-resource-index"
+      ],
+      "search_terms": [
+        "motion graphics examples",
+        "kinetic typography",
+        "animated chart",
+        "explainer video template",
+        "paper collage parallax",
+        "hyperframes gsap examples",
+        "motion design reference",
+        "科普视频动效参考",
+        "文字动效",
+        "图表动画"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要从已整理的公开案例中寻找科普视频、文字动效、数据图表、转场、插画/纸艺视差等参考；优先用它缩小候选范围，再访问原始仓库。"
+        ],
+        "not_for": [
+          "它是资源索引，不是渲染器或安装目标。仓库 CC0 只覆盖该索引中权利人可授权的内容，不自动覆盖任何被链接项目的代码、字体、图片、音乐、视频或模板。每个原始来源都必须单独核验。"
+        ]
+      },
+      "license": {
+        "recorded_value": "CC0-1.0 (curated index only)",
+        "status": "verified",
+        "notes": [
+          "Inspected root LICENSE: CC0 1.0 applies to the repository's own contributed index/content where the contributor owns rights.",
+          "README describes a curated collection of examples, templates, shot recipes and styles; linked resources retain their own source licenses and reuse conditions."
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-18",
+        "tested_in_workflow": false,
+        "evidence": [
+          "README and root LICENSE inspected on 2026-12-18; the index distinguishes projects, presets, recipes and styles, and explicitly says inclusion does not imply installation or render testing.",
+          "Selected references inspected: HyperFrames kinetic-type/warm-grain/NYT-graph/decision-tree examples; nexu-io/html-video template notices; HeiGeAi/Paper-Cut five-layer example; no code or media copied and no project installed.",
+          "This review covers the curated index and selected entries only, not all linked resources."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-18",
+        "note": "Added as the curated discovery index for motion-design and explainer references; individual upstream resources require separate review."
+      }
+    },
+    {
+      "id": "html-video-templates",
+      "name": "html-video (HyperFrames template collection)",
+      "repository": "nexu-io/html-video",
+      "url": "https://github.com/nexu-io/html-video",
+      "resource_type": "toolkit",
+      "domains": [
+        "motion-graphics",
+        "video-workflow",
+        "educational-explainer",
+        "hyperframes"
+      ],
+      "capabilities": [
+        "hyperframes-html-template-examples",
+        "kinetic-typography",
+        "editorial-data-visualization",
+        "warm-grain-background",
+        "decision-tree-diagrams"
+      ],
+      "search_terms": [
+        "hyperframes templates",
+        "kinetic type",
+        "warm grain",
+        "nyt data chart",
+        "pentagram stat",
+        "decision tree animation",
+        "html css gsap video"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "当前 HyperFrames 工作流需要可检查的 HTML/CSS/GSAP 文字动效、编辑式数据图表、暖纸纹理或决策树示例；优先挑选单个模板作为设计参考。"
+        ],
+        "not_for": [
+          "不要整体替换本仓库工作流或安装它的完整 Agent Studio。模板元数据声明的 engine_version ^0.4.0 尚未验证与当前本机 HyperFrames 版本兼容；部分上游示例使用 CDN 字体/GSAP，必须改为本地可用资源并验证离线渲染。逐个检查 templates/NOTICE.md 与模板 YAML 的来源和许可。"
+        ]
+      },
+      "license": {
+        "recorded_value": "Apache-2.0 (repository; per-template provenance applies)",
+        "status": "verified",
+        "notes": [
+          "Inspected root LICENSE and templates/NOTICE.md.",
+          "NOTICE distinguishes direct HyperFrames forks from original html-video templates; each template YAML declares its source and license. Third-party assets and fonts may have separate terms."
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-18",
+        "tested_in_workflow": false,
+        "evidence": [
+          "Inspected README, root LICENSE, templates/NOTICE.md, and selected template metadata for frame-kinetic-type, frame-warm-grain, frame-data-chart-nyt and frame-pentagram-stat.",
+          "Selected templates provide relevant patterns: staggered typography, paper/grain background, editorial charts and large-stat/bar reveal.",
+          "No template was installed or rendered in the current workflow; declared engine_version ^0.4.0 compatibility with local HyperFrames 0.10.46 is unverified."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-18",
+        "note": "Selected as a same-stack reference collection, not as a replacement production tool."
+      }
+    },
+    {
+      "id": "motion-graphic-style-library",
+      "name": "Motion Graphic Style Library",
+      "repository": "TheRollerBlader/motion-graphic-style-library",
+      "url": "https://github.com/TheRollerBlader/motion-graphic-style-library",
+      "resource_type": "library",
+      "domains": [
+        "motion-graphics",
+        "educational-explainer",
+        "visual-reference"
+      ],
+      "capabilities": [
+        "named-motion-clip-specifications",
+        "style-token-definition",
+        "palette-type-shape-motion-rules",
+        "renderer-independent-style-description"
+      ],
+      "search_terms": [
+        "motion style system",
+        "named animation clips",
+        "editorial swiss",
+        "paper cut style",
+        "warm documentary",
+        "data signal chart animation",
+        "style specification"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "需要研究如何把视觉规范拆成颜色、字体、形状、动效片段和 Do/Don't 规则，并让 Agent 按命名片段复用。"
+        ],
+        "not_for": [
+          "当前只借鉴风格说明与命名动效的组织方式；不要安装整套 Python 库或引入其渲染/预览依赖。不要直接采用其 14 种风格作为本项目的新风格库。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT (repository code/docs)",
+        "status": "verified",
+        "notes": [
+          "Inspected root LICENSE (MIT).",
+          "Do not assume the license covers every font, preview image, or third-party asset; inspect asset provenance before reuse."
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-18",
+        "tested_in_workflow": false,
+        "evidence": [
+          "Inspected README, LICENSE and style descriptions. The project separates style tokens/named motion clips from the renderer and exports Markdown/JSON/CSS/TypeScript descriptions.",
+          "Relevant conceptual examples include Editorial Swiss, Kinetic Type, Data Signal and Paper Cut; no code/assets copied, no dependencies installed, no local tests performed."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-18",
+        "note": "Added as a design-system reference only; not selected as a runtime dependency."
+      }
+    },
+    {
+      "id": "paper-cut-hyperframes-skill",
+      "name": "Paper Cut",
+      "repository": "HeiGeAi/Paper-Cut",
+      "url": "https://github.com/HeiGeAi/Paper-Cut",
+      "resource_type": "skill-collection",
+      "domains": [
+        "motion-graphics",
+        "educational-explainer",
+        "illustration",
+        "hyperframes"
+      ],
+      "capabilities": [
+        "image-led-paper-collage",
+        "layer-extraction",
+        "parallax-motion",
+        "hyperframes-gsap-scene-animation",
+        "layer-assembly-and-recomposition"
+      ],
+      "search_terms": [
+        "paper collage motion",
+        "layered illustration parallax",
+        "five layer animation",
+        "paper cut explainer",
+        "hyperframes gsap parallax",
+        "illustration layer extraction"
+      ],
+      "selection_hints": {
+        "consider_when": [
+          "单张已批准插画本身具有可拆分的纸片、箭头、模块或物体层级，且拆层后的组装/分离/碰撞能帮助解释空间关系。"
+        ],
+        "not_for": [
+          "不是默认科普视频流程。其示例依赖图像模型先制作完整静帧，再人工/脚本拆层并校正掩码，可能增加素材生成和遮罩时间；不要为每个镜头都拆层。只在单个关键镜头能明显提升理解或冲击时考虑。"
+        ]
+      },
+      "license": {
+        "recorded_value": "MIT (repository code/docs)",
+        "status": "verified",
+        "notes": [
+          "Inspected root LICENSE (MIT).",
+          "Demo images, generated assets, external models/fonts or other third-party materials must be reviewed separately before reuse."
+        ]
+      },
+      "review": {
+        "status": "reviewed",
+        "last_reviewed": "2026-12-18",
+        "tested_in_workflow": false,
+        "evidence": [
+          "Inspected README, root LICENSE, five-layer example README and source HTML.",
+          "Example demonstrates five derived layers assembled, separated, collided, recomposed and parallax-moved in HyperFrames/GSAP; mask coordinates are tied to the supplied hero image and require adjustment for new artwork.",
+          "No installation, image generation, code reuse or render test performed."
+        ]
+      },
+      "source": {
+        "document": "docs/04-resource-map.md",
+        "recorded_at": "2026-12-18",
+        "note": "Added as an optional high-cost visual reference; not a default production path."
       }
     }
   ]

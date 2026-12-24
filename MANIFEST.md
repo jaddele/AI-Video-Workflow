@@ -36,7 +36,7 @@
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
 | `resources/project-memory.schema.json`、`resources/failure-memory.schema.json` | 本机私有项目记忆与失败经验的 JSON Schema；实际记录不进入仓库 |
-| `resources/capability-catalog.json` | 包含 20 个项目；9 项含 2026-12-17 上游复核记录，11 项保持候选状态；不包含第三方代码或素材 |
+| `resources/capability-catalog.json` | 包含 24 个项目；13 项有上游资料复核记录，11 项保持候选状态；新增 4 项来自 PR #2 的参考元数据，不包含第三方代码或素材 |
 | `tools/capability_search.py` | Python 标准库离线关键词检索器；只读本地能力目录，不联网、不安装或执行候选项目 |
 | `tests/test_capability_search.py` | 能力检索器单元测试，使用临时合成目录和仓库目录样例 |
 | `tools/capability_discovery.py` | Python 标准库本地优先发现器；整合本机项目/失败记忆、能力目录、单次 GitHub 搜索和用户本机 7 天缓存，不安装或执行候选项目 |
@@ -46,6 +46,11 @@
 | `.github/workflows/python-tests.yml` | 在推送和面向 main 的 Pull Request 上运行 Timeline Engine 与能力发现单元测试；仅使用 Python 标准库 |
 
 `.workflow-memory/` 是运行时私有目录，不属于本仓库发布内容；其实际 JSON 记录不应提交。
+
+## 可选科普档案与复盘入口来源
+
+- PR #1（`7eb9251fb219b99ff0f97b0386cc0b62bc1bd65f`）：在 [单期目录](docs/07-repository-structure.md) 纳入单期复盘位置与滚动维护提示，沿用当前完整复盘模板。
+- PR #2（`3a913d4594608d8c99fad4745ac66c44a3535879`）：选入并改写 [可选科普档案](docs/formats/educational-explainer.md)，补资源与路由说明、单期模板映射、QA 证据判定、分镜及风格提示。目录新增四份已复核参考元数据，Schema 与检索测试同步覆盖 `reference-collection`。无生产实测结论。
 
 ## EP005 启动前补丁来源
 
