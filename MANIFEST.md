@@ -34,6 +34,8 @@
 | `templates/TIMELINE_LOCK.md`、`TOOL_PLAN.md`、`ASSET_MANIFEST.csv`、`DEPENDENCY_MANIFEST.csv` | 设计包 v0.2 的锁定、工具和权利登记模板 |
 | `templates/HANDOFF_MANIFEST.csv` | 跨 Agent/目录交接的文件清单模板；登记必需性、用途、lock_id、字节数与 SHA-256，不自引用清单文件 |
 | `skills/video-workflow/SKILL.md` | 本次依据工作流和用户要求编写并迭代；包含本地优先能力发现和候选审查边界，无第三方 Skill 副本 |
+| `skills/video-reverse-analysis/SKILL.md`、`skills/video-reverse-analysis/references/report-format.md` | 依据 Director 批准的 C01–C12 与 E2-B 范围原创编写；独立分析、按需生产调用和统一报告，示例为合成文字 |
+| `tests/test_video_reverse_analysis.py` | E2-B Skill 与报告的结构及证据边界检查，仅用合成示例，不代表真实视频验收 |
 | `examples/synthetic-timeline/generate.py`、`index.html`、`README.md` | 本次新写；合成正弦测试音、虚构字幕和简单浏览器演示 |
 | `examples/synthetic-timeline/generated/` | 运行演示时才生成，已由根 `.gitignore` 忽略；本轮已清除，不属于候选源文件 |
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
@@ -45,7 +47,7 @@
 | `tools/workflow_memory.py` | Python 标准库私有记忆管理器；本机初始化、检索、记录、查看和归档，无网络访问 |
 | `tests/test_capability_discovery.py` | 发现器单元测试，使用模拟 HTTP 响应、临时缓存和临时私有记忆，不访问真实网络 |
 | `tests/test_workflow_memory.py` | 项目/失败记忆初始化、检索、置信度、归档和 CLI 单元测试，使用临时目录 |
-| `.github/workflows/python-tests.yml` | 在推送和面向 main 的 Pull Request 上运行 Timeline Engine 与能力发现单元测试；仅使用 Python 标准库 |
+| `.github/workflows/python-tests.yml` | 在推送 main 及面向 main 或 E2-A 基线的 Pull Request 上运行现有 Python 测试；E2-B 复用同一作业，不新增依赖 |
 
 `.workflow-memory/` 是运行时私有目录，不属于本仓库发布内容；其实际 JSON 记录不应提交。
 
