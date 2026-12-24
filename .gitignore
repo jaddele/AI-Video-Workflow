@@ -5,3 +5,7 @@ examples/synthetic-timeline/generated/
 *.temp
 *.log
 .pytest_cache/
+.cache/
+
+# Private local project and failure memory (never commit)
+.workflow-memory/
