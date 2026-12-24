@@ -23,3 +23,5 @@ Director 在扩展前核查首帧有效性、主题明确、口播直击痛点�
 ## Knowledge persistence
 
 At closeout, verify the approved public documentation on the remote branch and record its commit and content hashes. Store confidential records only in an explicitly authorized private remote location and verify retrieval. Track unresolved persistence separately. Local memory is a working cache. Review local cleanup candidates only after remote verification, preserving unique assets and uncommitted work. New projects read the current Director entry and linked standards.
+
+结项复盘时同时筛选可通用的方法；版本发布前集中审查是否应迁移到公共核心，优先复用已有能力，不机械复制私人记忆。执行和证据要求见 [公共核心与知识演进治理](18-knowledge-evolution-governance.md#3-公共方法的持续提炼与社区维护)。
