@@ -14,12 +14,14 @@
 
 其他入口：[Codex 自动记忆恢复入口](AGENTS.md) · [公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
 
+制作科普或技术解说短片时，可选用 [科普知识型短视频档案](docs/formats/educational-explainer.md)，按本期内容选择适用做法。
+
 ## 当前边界
 
 Timeline Engine 的测试使用合成数据。已有样片使用历史配置和 JavaScript 接口，不能直接视为与新引擎兼容；兼容适配不在本仓库候选的当前范围。本仓库不包含私人样片或第三方项目代码、素材，不提供 Asset Manager 或 Motion Engine。
 
 ## 许可证
 
-创作者已选择 [MIT License](LICENSE) 授权本仓库自有内容。版权署名为 `Copyright (c) 2026 Jared`。Python、FFmpeg/ffprobe 和仅链接的候选工具保留各自的许可证；详见 [第三方声明](THIRD_PARTY_NOTICES.md)。能力目录中 9 个项目已复核上游 README/许可证，另 11 个仍为候选；复核不代表已经在本工作流中实测。
+创作者已选择 [MIT License](LICENSE) 授权本仓库自有内容。版权署名为 `Copyright (c) 2026 Jared`。Python、FFmpeg/ffprobe 和仅链接的候选工具保留各自的许可证；详见 [第三方声明](THIRD_PARTY_NOTICES.md)。能力目录中 13 个项目已复核上游资料，另 11 个仍为候选；复核不代表已经在本工作流中实测。
 
 浏览器视觉验收和 Skill 官方校验仍未完成，详见 [最终发布报告](FINAL_RELEASE_REPORT.md)。

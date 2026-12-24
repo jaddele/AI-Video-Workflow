@@ -6,7 +6,7 @@
 
 能力目录用于减少 Agent 每次从零搜索、筛选和重复评估的成本。它是候选资源索引，不是安装清单、可信名单或自动执行许可。目录中的记录可能过期；检索结果必须结合当前任务重新判断。
 
-首版目录从本页原有候选项目转录而来，保留来源说明。2026-12-17 已对其中 6 个核心项目复核上游 README、许可证文件和仓库元数据；其余 11 个仍为候选。**复核只代表完成资料审阅，不代表已经安装或在本工作流中实测。** 不得把仓库许可证等同于其全部依赖、模型、字体或素材的许可证。
+首版目录从本页原有候选项目转录而来，保留来源说明。2026-12-17 复核了核心工具与音频候选，2026-12-18 补充了四份科普动效参考的资料复核。**复核只代表完成资料审阅，不代表已经安装或在本工作流中实测。** 不得把仓库许可证等同于其全部依赖、模型、字体或素材的许可证。
 
 ## 本地检索与 GitHub 发现
 
@@ -105,8 +105,19 @@ Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；
 
 本工作流当前采用轻量路线：FFmpeg/ffprobe 负责媒体、响度、峰值、裁切与混音；需要节拍/频谱特征时再引入 librosa；需要语义化音效检索时再对 foley 做隔离验证。不要为了“自动化”一次安装全部工具。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。
 
-## 当前首批候选
+## 科普动效参考集合（2026-12-18 资料复核）
 
-目前目录共 20 项，其中 9 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
+| 参考来源 | 可查阅的内容 | 使用边界 |
+|---|---|---|
+| [Awesome Code Video](https://github.com/imjszhang/awesome-code-video) | 分类索引：文字、图表、镜头和转场案例 | `reference-collection`。CC0-1.0 只覆盖索引自身可授权的内容，链接项目及其素材须另查。 |
+| [html-video](https://github.com/nexu-io/html-video) | 文字动效、纸纹、编辑式图表和流程图模板 | 根许可证为 Apache-2.0；另查 `templates/NOTICE.md`、单模板 YAML、字体和 CDN 依赖。声明的 `engine_version: ^0.4.0` 与本地 `0.10.46` 的兼容性未验证。 |
+| [Motion Graphic Style Library](https://github.com/TheRollerBlader/motion-graphic-style-library) | 色彩、字体、形状与命名动效片段的组织方式 | 仓库为 MIT；字体、预览素材及依赖另查。可借鉴规范组织，无需安装其运行时。 |
+| [Paper Cut](https://github.com/HeiGeAi/Paper-Cut) | 插画拆层、纸片组装与视差 | 仓库为 MIT；示例素材和模型另查。遮罩绑定原图，素材生成与拆层成本须单独评估。 |
+
+四项均为 `reviewed`，尚未在本工作流中安装或实测。按 [本地优先检索](06-engine-routing.md#科普动效案例检索) 缩小范围，采用前复核原始来源、版本、许可和依赖。
+
+## 当前目录状态
+
+目前目录共 24 项，其中 13 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
 
 后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
