@@ -1,0 +1,22 @@
+{
+  "ledger_version": "1.0.0",
+  "project_id": "UNKNOWN",
+  "project_title": "UNKNOWN",
+  "start_date": "UNKNOWN",
+  "end_date": "UNKNOWN",
+  "final_duration": "UNKNOWN",
+  "resolution": "UNKNOWN",
+  "ai_usage": [],
+  "phase_time": [],
+  "rework": [],
+  "production_resources": [],
+  "plus_quota": [],
+  "final_quality": {
+    "content": "UNKNOWN",
+    "visual": "UNKNOWN",
+    "audio": "UNKNOWN",
+    "technical": "UNKNOWN",
+    "creator_acceptance": "UNKNOWN",
+    "evidence_reference": "UNKNOWN"
+  }
+}

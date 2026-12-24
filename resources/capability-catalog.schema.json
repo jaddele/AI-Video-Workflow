@@ -1,0 +1,258 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaddele/AI-Video-Workflow/blob/main/resources/capability-catalog.schema.json",
+  "title": "AI Video Workflow Capability Catalog",
+  "type": "object",
+  "required": [
+    "catalog_version",
+    "updated_at",
+    "records"
+  ],
+  "properties": {
+    "catalog_version": {
+      "type": "string"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "repository",
+        "url",
+        "resource_type",
+        "domains",
+        "capabilities",
+        "search_terms",
+        "selection_hints",
+        "license",
+        "review",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repository": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "resource_type": {
+          "enum": [
+            "framework",
+            "library",
+            "cli-tool",
+            "workflow",
+            "skill-collection",
+            "toolkit",
+            "unknown"
+          ]
+        },
+        "domains": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "search_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "selection_hints": {
+          "type": "object",
+          "required": [
+            "consider_when",
+            "not_for"
+          ],
+          "properties": {
+            "consider_when": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "not_for": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "license": {
+          "type": "object",
+          "required": [
+            "recorded_value",
+            "status",
+            "notes"
+          ],
+          "properties": {
+            "recorded_value": {
+              "type": "string"
+            },
+            "status": {
+              "enum": [
+                "unverified",
+                "verified",
+                "custom",
+                "unknown"
+              ]
+            },
+            "notes": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "review": {
+          "type": "object",
+          "required": [
+            "status",
+            "last_reviewed",
+            "tested_in_workflow",
+            "evidence"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "candidate",
+                "reviewed",
+                "tested",
+                "recommended",
+                "deprecated",
+                "rejected"
+              ]
+            },
+            "last_reviewed": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "tested_in_workflow": {
+              "type": "boolean"
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "document",
+            "recorded_at",
+            "note"
+          ],
+          "properties": {
+            "document": {
+              "type": "string"
+            },
+            "recorded_at": {
+              "type": "string",
+              "format": "date"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "upstream": {
+          "type": "object",
+          "description": "Public upstream metadata observed during a dated review; informational and time-sensitive.",
+          "required": [
+            "default_branch",
+            "pushed_at",
+            "archived",
+            "latest_release_tag",
+            "latest_release_published_at",
+            "repo_license_spdx",
+            "checked_at"
+          ],
+          "properties": {
+            "default_branch": {
+              "type": "string"
+            },
+            "pushed_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "archived": {
+              "type": "boolean"
+            },
+            "latest_release_tag": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "latest_release_published_at": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            },
+            "repo_license_spdx": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "checked_at": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
