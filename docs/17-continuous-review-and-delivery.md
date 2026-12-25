@@ -2,7 +2,7 @@
 
 ## 全片转场专项
 
-Director 在扩展前审阅覆盖开场、解释、证据和结尾的代表性连续镜头。Executor 按项目帧记录每处转场的前后镜头、类型、叙事目的、背景与前景变化。相邻镜头反复使用同一模板时标记时间码，交 Director 决定是否调整。将连续 1× 全片审片结果与静态联系表分别登记，未完成连续审片不得标记视觉节奏通过。单个样片通过不代表全片通过。
+Director 在扩展前审阅覆盖开场、解释、证据和结尾的代表性连续镜头。Producer 按项目帧记录每处转场的前后镜头、类型、叙事目的、背景与前景变化。相邻镜头反复使用同一模板时标记时间码，交 Director 决定是否调整。将连续 1× 全片审片结果与静态联系表分别登记，未完成连续审片不得标记视觉节奏通过。单个样片通过不代表全片通过。
 
 ## 交付与兼容性
 
@@ -10,7 +10,7 @@ Director 在扩展前审阅覆盖开场、解释、证据和结尾的代表性�
 
 ## 职责与证据
 
-Director 决定视觉叙事和转场意图，Executor 实现并提交帧号、时间码与技术 QA。创作者决定接受瑕疵或返工。保留版本、锁定文件和审核证据，清理仅针对明确授权且逐项确认安全的文件。
+Director 决定视觉叙事和转场意图，Producer 实现并提交帧号、时间码与技术 QA。创作者决定接受瑕疵或返工。保留版本、锁定文件和审核证据，清理仅针对明确授权且逐项确认安全的文件。
 
 ## 创作者反馈与全片节奏门禁
 
@@ -22,4 +22,11 @@ Director 在扩展前核查首帧有效性、主题明确、口播直击痛点�
 
 ## Knowledge persistence
 
-At closeout, verify the approved public documentation on the remote branch and record its commit and content hashes. Store confidential records only in an explicitly authorized private remote location and verify retrieval. Track unresolved persistence separately. Local memory is a working cache. Review local cleanup candidates only after remote verification, preserving unique assets and uncommitted work. New projects read the current Director entry and linked standards.
+1. Producer 在授权位置记录获批交付物、版本、验收证据和未解决项。新项目从当前导演入口和关联规范开始。机密材料只存放在明确授权的私有位置。
+2. 仅在单独获批公开发布时核对指定远端分支、提交和内容哈希。Portable 用户没有私人复盘或私人远端核验义务，远端验证不构成默认结项条件。
+3. 仅对已按[接入契约](19-personal-memory-integration.md)启用且另获相应操作授权的用户或维护者，按约定做私人复盘、备份及读取验证。本地缓存不能证明已备份。失败记录为未解决，不能改填 N/A。
+4. 所有适用的持久化检查完成，或明确记录不适用项及其 N/A 原因后，再独立审查本地清理候选。保护原件、唯一成果、未提交工作及证据；任何清理另行授权。
+
+## 生产验证、复盘与公共方法回馈
+
+使用公共推荐版本验证方法。结项时可筛选通用经验，优先复用现有能力，发布前集中复查。获授权的维护者可从私人复盘提炼候选；不得直接搬运私人内容或自动同步。去重、脱敏、验证、贡献与发布条件见[知识演进治理](18-knowledge-evolution-governance.md)。
