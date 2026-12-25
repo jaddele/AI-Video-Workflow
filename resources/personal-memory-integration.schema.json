@@ -21,7 +21,7 @@
         "recovery_entrypoint": {
           "type": "string",
           "description": "Literal repository-relative blob path with slash-separated segments.",
-          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f\\\\:%?#])(?![~/])(?!(?:\\.{1,2})(?:/|$))(?!.*\\/\\.{1,2}(?:/|$))[^/\\s]+(?:/[^/\\s]+)*(?![\\s\\S])"
+          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\\\:%?#])(?![~/])(?!(?:\\.{1,2})(?:/|$))(?!.*\\/\\.{1,2}(?:/|$))[^/\\s]+(?:/[^/\\s]+)*(?![\\s\\S])"
         },
         "recovery_authority": {
           "type": "string",

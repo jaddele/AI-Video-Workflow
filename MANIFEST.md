@@ -4,7 +4,7 @@
 
 | 文件 | 来源与处理 |
 |---|---|
-| `README.md`、`.gitignore` | 本次新写的入口和忽略规则；`.gitignore` 排除本机私有 `.workflow-memory/` |
+| `README.md`、`.gitignore`、`.gitattributes` | 入口及忽略规则；排除本机私有 `.workflow-memory/`，仅为历史账本 Schema 固定 LF 换行以保留原始哈希 |
 | `AGENTS.md` | 公共默认模式、可选个人恢复、角色分工与生产授权边界；入口见 `README.md` 和 `docs/02-production-workflow.md` |
 | `LICENSE` | 标准 MIT License 全文；版权署名 Copyright (c) 2026 Jared |
 | `THIRD_PARTY_NOTICES.md` | 必需外部工具与仅链接候选的许可边界 |
@@ -67,7 +67,7 @@
 | `templates/STORYBOARD.md` | 基于生产模板及 V0.2 工作树的视觉作用范围做法，补重要节点的 Visual Rhythm Map。 |
 | `templates/REVIEW.md` | 在生产模板补真实手机扬声器实听与改版复验。 |
 | `docs/05-cost-and-permission.md` | 采用 V0.2 工作树的单期账本段落，额度阈值由项目私有目标决定。 |
-| `resources/production-cost-ledger.schema.json`、`templates/production-cost-ledger.template.json` | 基于 Stage 06B 账本，2.0.0 同步四角色枚举，迁移说明见 `docs/05-cost-and-permission.md`。 |
+| `resources/production-cost-ledger-v1.schema.json`、`resources/production-cost-ledger.schema.json`、`templates/production-cost-ledger.template.json` | 原样保留 1.0.0 供历史校验；当前 Schema 和模板为 2.0.0，版本选择及迁移说明见 `docs/05-cost-and-permission.md`。 |
 | `templates/RETROSPECTIVE.md` | 采用 V0.2 工作树的复盘模板，未知数据记 `UNKNOWN`，成本明细引用既有账本。 |
 
 安装副本需单独核对来源和版本。填好的账本及私有预检证据仅保留在本机。

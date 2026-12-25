@@ -1,5 +1,6 @@
 """Synthetic, offline contract tests. No private repository or credential is used."""
 import copy
+import hashlib
 import io
 import json
 import os
@@ -96,6 +97,13 @@ class ManifestTests(unittest.TestCase):
                 with self.assertRaisesRegex(api.InvalidManifest, "recovery_entrypoint"):
                     api.validate_manifest(self.data)
 
+    def test_entrypoint_rejects_all_c1_controls(self):
+        for code in range(0x80, 0xA0):
+            with self.subTest(code=f"U+{code:04X}"):
+                self.data["integration"]["recovery_entrypoint"] = f"文档/导{chr(code)}读.md"
+                with self.assertRaisesRegex(api.InvalidManifest, "recovery_entrypoint"):
+                    api.validate_manifest(self.data)
+
     def test_invalid_documents_do_not_fall_back(self):
         for raw in (b"", b"\xff", b"---\n" + ENABLED, ENABLED + b"\nschema_version: 1",
                     ENABLED.replace(b"enabled: true", b"enabled: true\n  enabled: false"),
@@ -125,13 +133,29 @@ class ConnectionTests(unittest.TestCase):
             with patch.dict(os.environ, {"AI_VIDEO_WORKFLOW_MEMORY_DIR": str(cache)}), \
                     patch.object(Path, "open", side_effect=AssertionError("local read")), \
                     patch.object(Path, "glob", side_effect=AssertionError("scan")):
-                for status in (api.connect(), api.connect(self.remote), api.connect(authorized=True),
+                for status in (api.connect(), api.connect(self.remote),
                                api.connect(self.remote, authorized="true")):
-                    self.assertEqual(status.context, "PORTABLE")
+                    self.assertEqual(status, api.Status("PORTABLE", "NO_OPT_IN"))
                     self.assertTrue(status.can_proceed(requires_personal=False))
                     self.assertFalse(status.can_proceed(requires_personal=True))
             self.assertEqual(sorted(p.name for p in cache.iterdir()), ["README.md", "projects.json"])
         self.assertEqual(self.remote.mock_calls, [])
+
+    def test_explicit_denial_never_calls_remote(self):
+        status = api.connect(self.remote, authorized=False, recover=self.handler)
+        self.assertEqual(status, api.Status("PORTABLE", "NO_OPT_IN"))
+        self.assertEqual(self.remote.mock_calls, [])
+        self.handler.assert_not_called()
+
+    def test_authorized_missing_remote_blocks_only_personal_work(self):
+        with patch.object(Path, "open", side_effect=AssertionError("local read")), \
+                patch.object(Path, "glob", side_effect=AssertionError("scan")), \
+                patch.object(os, "scandir", side_effect=AssertionError("directory lookup")):
+            status = api.connect(remote=None, authorized=True, recover=self.handler)
+        self.assertEqual(status, api.Status("BLOCKED", "REMOTE_UNAVAILABLE"))
+        self.assertTrue(status.can_proceed(requires_personal=False))
+        self.assertFalse(status.can_proceed(requires_personal=True))
+        self.handler.assert_not_called()
 
     def test_missing_or_disabled_reads_only_manifest(self):
         for blob, reason in [(None, "NO_MANIFEST"), (EXAMPLE, "DISABLED")]:
@@ -209,6 +233,61 @@ class ConnectionTests(unittest.TestCase):
 
 
 class RoleTests(unittest.TestCase):
+    def test_legacy_ledger_preserves_original_contract(self):
+        raw = (ROOT / "resources/production-cost-ledger-v1.schema.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(),
+                         "0453dd962967292356327b9a5be581a94219b5ea7abb5c01476f3f49c0b4991f")
+        schema = json.loads(raw)
+        self.assertEqual(schema["properties"]["ledger_version"], {"const": "1.0.0"})
+        legacy = ["DIRECTOR", "EXECUTOR"]
+        self.assertEqual(schema["$defs"]["aiUsage"]["properties"]["role"]["enum"], legacy)
+        self.assertEqual(schema["$defs"]["phaseTime"]["properties"]["role"]["enum"], legacy + ["CREATOR"])
+
+    def test_ledger_versions_are_mutually_exclusive(self):
+        for suffix, expected in (("-v1", "1.0.0"), ("", "2.0.0")):
+            schema = json.loads((ROOT / f"resources/production-cost-ledger{suffix}.schema.json").read_bytes())
+            self.assertIn("ledger_version", schema["required"])
+            for version in ("1.0.0", "2.0.0", "3.0.0"):
+                with self.subTest(schema=expected, version=version):
+                    self.assertEqual(schema["properties"]["ledger_version"]["const"] == version,
+                                     version == expected)
+            for field, record in (("ai_usage", "aiUsage"), ("phase_time", "phaseTime")):
+                self.assertEqual(schema["properties"][field]["items"]["$ref"], f"#/$defs/{record}")
+                self.assertIn("role", schema["$defs"][record]["required"])
+                roles = schema["$defs"][record]["properties"]["role"]["enum"]
+                self.assertEqual("PRODUCER" in roles, expected == "2.0.0")
+                self.assertEqual("EXECUTOR" in roles, expected == "1.0.0")
+
+    def test_blank_ledger_matches_v2_structure(self):
+        schema = json.loads((ROOT / "resources/production-cost-ledger.schema.json").read_bytes())
+        template = json.loads((ROOT / "templates/production-cost-ledger.template.json").read_bytes())
+        self.assertEqual(template["ledger_version"], "2.0.0")
+        for rule, obj in ((schema, template), (schema["properties"]["final_quality"], template["final_quality"])):
+            self.assertIsInstance(obj, dict)
+            self.assertEqual(set(obj), set(rule["required"]))
+            self.assertFalse(rule["additionalProperties"])
+            for field, value in obj.items():
+                spec = rule["properties"][field]
+                if "$ref" in spec:
+                    spec = schema["$defs"][spec["$ref"].split("/")[-1]]
+                with self.subTest(field=field):
+                    if "const" in spec:
+                        self.assertEqual(value, spec["const"])
+                    elif "enum" in spec:
+                        self.assertIn(value, spec["enum"])
+                    elif "anyOf" in spec:
+                        self.assertIn({"const": value}, spec["anyOf"])
+                    elif spec["type"] == "array":
+                        self.assertEqual(value, [])
+                    elif spec["type"] == "object":
+                        self.assertIsInstance(value, dict)
+                    else:
+                        self.assertEqual(spec["type"], "string")
+                        self.assertIsInstance(value, str)
+                        self.assertGreaterEqual(len(value), spec.get("minLength", 0))
+                        if "pattern" in spec:
+                            self.assertRegex(value, spec["pattern"])
+
     def test_ledger_and_template_share_role_contract(self):
         schema = json.loads((ROOT / "resources/production-cost-ledger.schema.json").read_text(encoding="utf-8"))
         template = json.loads((ROOT / "templates/production-cost-ledger.template.json").read_text(encoding="utf-8"))
