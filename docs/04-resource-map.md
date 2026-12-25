@@ -10,18 +10,22 @@
 
 ## 本地检索与 GitHub 发现
 
-能力发现器也会同时检索仓库外的本机私有项目记忆和失败经验；默认每类最多返回 2 条匹配摘要。记忆格式、隐私边界和维护方式见 [项目记忆与失败经验](11-workflow-memory.md)。记忆目录不会提交到公开仓库。
+能力发现器默认不查私人记忆。个人制作如显式授权检索本机 JSON 摘要，可按 [项目记忆与失败经验](11-workflow-memory.md) 指定目录；每类最多返回少量匹配。不要提交记忆目录。
 
-仓库提供两个无第三方依赖的入口。日常优先使用一体化发现器：
+日常从无第三方依赖的离线发现入口开始：
 
 ```bash
-python tools/capability_discovery.py "spatial motion graphics"
-python tools/capability_discovery.py "audio transcription" --language Python --limit 5
 python tools/capability_discovery.py "motion graphics" --offline
+python tools/capability_discovery.py "speech to text" --limit 5 --offline
+```
+
+获准联网后，如需对照最新结果：
+
+```bash
 python tools/capability_discovery.py "motion graphics" --refresh --always-discover
 ```
 
-发现器先检索本地目录：有匹配时默认直接返回，不发起网络请求；无匹配时才调用一次 GitHub Repository Search API。远端结果缓存到用户本机（默认 7 天），不写入仓库；缓存过期后才重新请求。网络失败时优先返回已有的过期缓存。`--offline` 只读缓存，`--refresh` 强制刷新，`--always-discover` 用于确实需要将本地结果与 GitHub 新结果对比的情况。可通过 `AI_VIDEO_WORKFLOW_CACHE_DIR` 指定缓存位置。
+发现器先检索本地目录：有匹配时默认直接返回；无匹配时，联网获准才调用一次 GitHub Repository Search API，查询范围限公开仓库。远端结果缓存到用户本机（默认 7 天），不写入仓库；缓存过期后才重新请求。网络失败时优先返回已有的过期缓存。`--offline` 使用本地目录和缓存，不联网；`--refresh` 强制刷新，`--always-discover` 用于确实需要将本地结果与 GitHub 新结果对比的情况。可通过 `AI_VIDEO_WORKFLOW_CACHE_DIR` 指定缓存位置。
 
 发现器只读取 GitHub 搜索结果中的仓库元数据，不逐个抓取 README，不下载代码，不安装或执行候选项目。可选使用环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 额度；令牌不会写入缓存。
 
@@ -68,7 +72,7 @@ python tools/capability_search.py "video rendering" --json
 |---|---|---|
 | HyperFrames | Apache-2.0；观察到发布版 v0.10.46 | 开源框架与托管 Studio/生成服务是不同层；优先按本地 CLI/框架需求评估 |
 | Motion Canvas | MIT；观察到发布版 v3.17.2 | 发布版日期较早，但仓库有后续提交；采用前核对 npm 包版本和变更记录 |
-| GSAP AI Skills | Skill 仓库 MIT；README 明确列出 Codex 支持 | Skill 仓库许可不等于运行库、插件或素材的全部许可 |
+| GSAP AI Skills | Skill 仓库 MIT；README 说明适用于多种 Agent | Skill 仓库许可不等于运行库、插件或素材的全部许可 |
 | FFmpeg | README 说明主体 LGPL、可选组件 GPL；检查了 LGPLv2.1 与 GPLv2 文本 | 具体二进制的许可义务取决于构建选项；GitHub API 的 SPDX 字段为 NOASSERTION |
 | WhisperX | BSD-2-Clause；观察到发布版 v3.8.6 | 依赖、模型和 CUDA 环境较重，不应作为轻量默认依赖 |
 | Three.js | MIT；观察到发布版 r187 | 完整历史仓库较大；只需要运行库时优先评估 npm 包，不要默认克隆完整历史 |

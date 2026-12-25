@@ -454,7 +454,7 @@
           "LICENSE inspected: https://github.com/greensock/gsap-skills/blob/main/LICENSE (blob fa2fe218371ee47b741db9d0fa7cf17cddc03eb8).",
           "GitHub repository metadata checked 2026-12-17: default branch main, archived=false, pushed_at=2026-07-29T17:36:08Z; no latest release was returned.",
           "Reviewed upstream README and repository metadata on 2026-12-17.",
-          "README identifies this as the official GSAP AI Skills repository and says the Agent Skills are usable with Codex and other agents; it covers core API, timelines, plugins, frameworks, and performance.",
+          "README identifies this as the official GSAP AI Skills repository and says the Agent Skills are usable with multiple agents; it covers core API, timelines, plugins, frameworks, and performance.",
           "The current root LICENSE file contains the MIT License for this Skill repository; this is not by itself a license statement for every GSAP runtime distribution or third-party asset.",
           "README recommends installing through the skills CLI; no installation was performed during this review."
         ]

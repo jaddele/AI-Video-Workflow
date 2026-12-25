@@ -6,14 +6,24 @@
 
 记忆是检索提示，不是自动执行授权，也不能替代当前版本检查。只返回与当前关键词匹配的少量记录，不把整份记忆文件塞进上下文。
 
+## Portable Mode
+
+默认按公开规范、模板、当前项目文件和授权素材工作。无需初始化缓存、访问私人仓库或创建启用标记。独立分析直接使用对应 Skill。
+
+## Personal Mode
+
+只有用户授权的私人 Git 远端可以声明启用；接入契约、状态和失败隔离见[远端接入](19-personal-memory-integration.md)。具体恢复入口及其规则由私人仓库维护。制片仅在授权范围内向导演交接证据。私人上下文不可用时，独立公共任务照常开展。
+
+以下工具只管理本机项目和失败记录缓存。两种模式都可以单独授权使用。目录存在、查询成功或本地写入均不证明远端启用、备份、同步或跨会话恢复。
+
 ## 隐私与存储位置
 
-默认存储在仓库根目录的 `.workflow-memory/`：
+显式使用本地 JSON 记忆工具时，默认存储在仓库根目录的 `.workflow-memory/`：
 
 - `projects.json`：项目背景、稳定决定、约束、已验证做法。
 - `failures.json`：故障症状、原因、解决方法和预防措施。
 
-该目录已加入根 `.gitignore`，不会随本仓库提交或推送。它是本机私有工作数据，不是云端同步或备份服务。需要在多个仓库间共享本机记忆时，可设置环境变量 `AI_VIDEO_WORKFLOW_MEMORY_DIR` 指向仓库外的私有目录，或使用 `--memory-dir` 指定位置。
+根 `.gitignore` 排除该目录；忽略规则不保护已跟踪或强制添加的文件。可将实际项目数据放在仓库外授权目录，显式设置 `AI_VIDEO_WORKFLOW_MEMORY_DIR` 或 `--memory-dir`。这些 JSON 文件是可选本机摘要，不提供云端同步，也不代替远端清单。未经授权不要初始化、写入或迁移记忆；不要将实际记录提交公开仓库。
 
 首次使用：
 
@@ -27,16 +37,16 @@ python tools/workflow_memory.py init
 
 ## 一次检索，包含记忆
 
-日常仍然只需要运行一个入口：
+公开能力检索只需一个入口；默认跳过私人摘要。未获联网授权时保持 `--offline`：
 
 ```bash
-python tools/capability_discovery.py "spatial motion graphics"
+python tools/capability_discovery.py "motion graphics" --offline
 ```
 
-该命令现在同时检索：
+发现器的检索范围由参数决定：
 
-1. 私有项目记忆，默认最多 2 条。
-2. 私有失败记忆，默认最多 2 条。
+1. 显式授权的私有项目摘要（启用后默认最多 2 条）。
+2. 显式授权的私有失败摘要（启用后默认最多 2 条）。
 3. 公开能力目录；有合适本地资源时不访问 GitHub。
 4. 本地目录无匹配时，才按既有规则查询 GitHub 并使用 7 天缓存。
 
@@ -46,7 +56,7 @@ python tools/capability_discovery.py "spatial motion graphics"
 python tools/workflow_memory.py show <memory-id>
 ```
 
-可用 `--memory-limit 0` 关闭记忆结果，或用 `--memory-dir` 指向其他私有目录。
+如另获准检索私有 JSON 摘要，可用 `--memory-dir "<授权的本机摘要目录>" --memory-limit 2`；`--memory-limit 0` 即使给出路径也不会读取记忆。发现器不会隐式使用环境变量指定的摘要目录。联网检索只使用公开能力关键词，不将私人摘要、文件名或项目记录拼入查询。
 
 ## 记录项目记忆
 
@@ -117,5 +127,5 @@ python tools/workflow_memory.py archive <memory-id>
 
 - 机器可读格式：`resources/project-memory.schema.json`、`resources/failure-memory.schema.json`。
 - 本地实现：`tools/workflow_memory.py`。
-- 自动检索：`tools/capability_discovery.py`。
+- 按需检索：`tools/capability_discovery.py`。
 - 自动化测试：`tests/test_workflow_memory.py` 和 `tests/test_capability_discovery.py`。

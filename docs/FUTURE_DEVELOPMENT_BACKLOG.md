@@ -2,7 +2,7 @@
 
 > Visibility: PUBLIC. This file is a sanitized product roadmap for repository contributors and users; it is not a private developer memory.
 > Status: deferred / discovery only. Entries are candidate directions, not implementation commitments.
-> Privacy rule: do not add the creator's personal identity, private preferences, full conversation summaries, private project details, credentials, or developer-only instructions here. Keep those in the local ignored `.workflow-memory/` directory.
+> Privacy rule: do not add the creator's personal identity, private preferences, full conversation summaries, private project details, credentials, or developer-only instructions here. Use authorized private storage for permitted records; never store credentials here.
 > Priority rule: continue validating the current video-production workflow with real projects before adding infrastructure.
 
 ## FDB-001 — Agent-native human/agent collaboration
@@ -17,11 +17,11 @@ This public entry describes only the product-level direction. The maintainer's d
 
 **Candidate direction**
 
-Develop a thin, portable collaboration layer for the currently used GPT + Codex pairing, without making either product a hard dependency.
+Evaluate a portable handoff between people and agents.
 
 - **Creator interface:** a short start-here path explaining required inputs, decision points, approvals, and where results appear.
 - **Agent execution contract:** concise, machine-readable instructions for task routing, required inputs, outputs, tool selection, stop conditions, and handoff.
-- **Default role split:** GPT commonly leads creative direction and review; Codex commonly leads repository work, local execution, rendering, and technical QA. These are defaults, not capability restrictions; either agent may perform work it can reliably do in its current environment.
+- **Default role split:** The Director leads creative direction. The Producer coordinates project resources, implementation and technical QA. The Reviewer independently checks the evidence and risks.
 - **Creator authority:** the human remains the authority for content truth, aesthetic approval, scope, privacy, spending, and publication.
 - **Compact handoff:** agents exchange only the task, confirmed decisions, required inputs, constraints/permissions, output references, and unresolved questions—not full internal work logs.
 
@@ -48,14 +48,14 @@ If real workflow tests demonstrate a need for a common registry, each capability
 - fallback or safe stop condition;
 - evidence/status: candidate, used, or verified.
 
-Do not hard-code GPT or Codex model names into the core workflow. Keep agent-specific configuration as replaceable profiles around portable task contracts.
+Do not hard-code model names into the core workflow. Keep agent-specific configuration as replaceable profiles around portable task contracts.
 
 **Risks and design constraints**
 
 | Risk | Guardrail |
 |---|---|
 | Overengineering and extra latency/token use | Keep the adapter layer optional and thin; compare it against direct CLI/native tool use before retaining it. |
-| Lock-in to today's GPT/Codex products | Define portable roles and task contracts; treat product-specific instructions as adapters. |
+| Lock-in to a single provider | Define portable roles and task contracts; treat product-specific instructions as adapters. |
 | Duplicated registries and stale tool metadata | Extend the existing capability catalog where possible; establish one source of truth. |
 | Assuming an agent can call a tool because it is documented | Check actual runtime availability, permissions, and invocation schema before execution. |
 | Excessive agent-to-agent context transfer | Use a compact, versioned handoff artifact; link to files instead of copying long logs. |
@@ -65,7 +65,7 @@ Do not hard-code GPT or Codex model names into the core workflow. Keep agent-spe
 **Validation plan — only after current production validation**
 
 1. Run a creator onboarding/readability test: can a creator understand how to start and where approval is needed without reading the whole repository?
-2. Run an agent retrieval test: can GPT and Codex independently locate the correct instructions and project state without broad repository scans?
+2. Run an agent retrieval test: can the Director and Producer independently locate the correct instructions and project state without broad repository scans?
 3. Run a tool-routing test on recurring tasks (capability discovery, audio analysis, local rendering): measure unnecessary tool calls, repeated searches, setup time, and failures against the current direct workflow.
 4. Run a handoff test: have one agent prepare a compact creative/production brief and the other execute it; measure missing decisions, repeated questions, and context transferred.
 5. Retain an adapter or new format only if it measurably reduces time, token use, or errors without lowering creative/technical quality.
@@ -100,7 +100,7 @@ Do not hard-code GPT or Codex model names into the core workflow. Keep agent-spe
 
 **Review trigger**
 
-Reopen this item after EP002 sample validation, using actual Codex execution logs and creator feedback. Until then, keep it as a deferred design note.
+Reopen this item after EP002 sample validation, using authorized technical evidence and creator feedback. Until then, keep it as a deferred design note.
 
 ## FDB-002 — Post-production retention and safe workspace cleanup
 
