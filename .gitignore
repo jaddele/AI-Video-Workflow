@@ -9,3 +9,5 @@ examples/synthetic-timeline/generated/
 
 # Private local project and failure memory (never commit)
 .workflow-memory/
+# The live integration belongs to a separately authorized private repository.
+/integrations/ai-video-workflow.yaml

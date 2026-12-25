@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Private, local-first project and failure memory for AI Video Workflow.
+"""Local project and failure cache. Never enables or synchronizes Personal Mode.
 
 Memory stays in an ignored local directory by default. Search returns compact
 matches only; it never reads chat logs, uploads data, or contacts the network.

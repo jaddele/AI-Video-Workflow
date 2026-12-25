@@ -1,0 +1,366 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jaddele/AI-Video-Workflow/blob/main/resources/production-cost-ledger-v1.schema.json",
+  "title": "Private Production Cost Ledger",
+  "description": "One private ledger per production. UNKNOWN represents unavailable information; zero is an observed quantity.",
+  "type": "object",
+  "required": [
+    "ledger_version",
+    "project_id",
+    "project_title",
+    "start_date",
+    "end_date",
+    "final_duration",
+    "resolution",
+    "ai_usage",
+    "phase_time",
+    "rework",
+    "production_resources",
+    "plus_quota",
+    "final_quality"
+  ],
+  "properties": {
+    "ledger_version": {"const": "1.0.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "project_title": {"type": "string", "minLength": 1},
+    "start_date": {"$ref": "#/$defs/dateOrUnknown"},
+    "end_date": {"$ref": "#/$defs/dateOrUnknown"},
+    "final_duration": {
+      "$ref": "#/$defs/amountOrUnknown",
+      "description": "Final delivered video duration, in seconds."
+    },
+    "resolution": {"type": "string", "pattern": "^(UNKNOWN|[1-9][0-9]*x[1-9][0-9]*)$"},
+    "ai_usage": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/aiUsage"}
+    },
+    "phase_time": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/phaseTime"}
+    },
+    "rework": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/rework"}
+    },
+    "production_resources": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/productionResource"}
+    },
+    "plus_quota": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/plusQuota"}
+    },
+    "final_quality": {
+      "type": "object",
+      "required": [
+        "content",
+        "visual",
+        "audio",
+        "technical",
+        "creator_acceptance",
+        "evidence_reference"
+      ],
+      "properties": {
+        "content": {"$ref": "#/$defs/qualityStatus"},
+        "visual": {"$ref": "#/$defs/qualityStatus"},
+        "audio": {"$ref": "#/$defs/qualityStatus"},
+        "technical": {"$ref": "#/$defs/qualityStatus"},
+        "creator_acceptance": {"$ref": "#/$defs/qualityStatus"},
+        "evidence_reference": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "dateOrUnknown": {
+      "anyOf": [
+        {"type": "string", "format": "date"},
+        {"const": "UNKNOWN"}
+      ]
+    },
+    "timestampOrUnknown": {
+      "anyOf": [
+        {"type": "string", "format": "date-time", "pattern": "(?:[Zz]|[+-][0-9]{2}:[0-9]{2})$"},
+        {"const": "UNKNOWN"}
+      ]
+    },
+    "countOrUnknown": {
+      "anyOf": [
+        {"type": "integer", "minimum": 0},
+        {"const": "UNKNOWN"}
+      ]
+    },
+    "amountOrUnknown": {
+      "anyOf": [
+        {"type": "number", "minimum": 0},
+        {"const": "UNKNOWN"}
+      ]
+    },
+    "confidence": {"enum": ["VERIFIED", "RECONSTRUCTED", "INFERRED", "UNKNOWN"]},
+    "qualityStatus": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+    "aiUsage": {
+      "type": "object",
+      "required": [
+        "phase_id",
+        "role",
+        "model",
+        "thinking_effort",
+        "request_count",
+        "input_tokens",
+        "output_tokens",
+        "cached_tokens",
+        "usage_source",
+        "confidence"
+      ],
+      "properties": {
+        "phase_id": {"type": "string", "minLength": 1},
+        "role": {"enum": ["DIRECTOR", "EXECUTOR"]},
+        "model": {"type": "string", "minLength": 1},
+        "thinking_effort": {"type": "string", "minLength": 1},
+        "request_count": {"$ref": "#/$defs/countOrUnknown"},
+        "input_tokens": {"$ref": "#/$defs/countOrUnknown"},
+        "output_tokens": {"$ref": "#/$defs/countOrUnknown"},
+        "cached_tokens": {"$ref": "#/$defs/countOrUnknown"},
+        "usage_source": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      },
+      "additionalProperties": false
+    },
+    "phaseTime": {
+      "type": "object",
+      "required": [
+        "phase_id",
+        "role",
+        "start_time",
+        "end_time",
+        "active_minutes",
+        "time_source",
+        "machine_execution_seconds",
+        "waiting_seconds",
+        "confidence"
+      ],
+      "properties": {
+        "phase_id": {"type": "string", "minLength": 1},
+        "role": {"enum": ["DIRECTOR", "EXECUTOR", "CREATOR"]},
+        "start_time": {"$ref": "#/$defs/timestampOrUnknown"},
+        "end_time": {"$ref": "#/$defs/timestampOrUnknown"},
+        "active_minutes": {"$ref": "#/$defs/amountOrUnknown"},
+        "time_source": {"type": "string", "minLength": 1},
+        "machine_execution_seconds": {"$ref": "#/$defs/amountOrUnknown"},
+        "waiting_seconds": {"$ref": "#/$defs/amountOrUnknown"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      },
+      "additionalProperties": false
+    },
+    "rework": {
+      "type": "object",
+      "required": [
+        "issue_id",
+        "issue_category",
+        "first_detected_phase",
+        "expected_detection_phase",
+        "rework_active_minutes",
+        "rework_machine_seconds",
+        "feedback_batch_count",
+        "handoff_batch_count",
+        "evidence_reference",
+        "confidence"
+      ],
+      "properties": {
+        "issue_id": {"type": "string", "minLength": 1},
+        "issue_category": {
+          "enum": [
+            "CREATIVE_REVISION",
+            "TECHNICAL_RETRY",
+            "QUALITY_FIX",
+            "APPROVED_SCOPE_CHANGE",
+            "UNKNOWN"
+          ]
+        },
+        "first_detected_phase": {"type": "string", "minLength": 1},
+        "expected_detection_phase": {"type": "string", "minLength": 1},
+        "rework_active_minutes": {"$ref": "#/$defs/amountOrUnknown"},
+        "rework_machine_seconds": {"$ref": "#/$defs/amountOrUnknown"},
+        "feedback_batch_count": {"$ref": "#/$defs/countOrUnknown"},
+        "handoff_batch_count": {"$ref": "#/$defs/countOrUnknown"},
+        "evidence_reference": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      },
+      "additionalProperties": false
+    },
+    "productionResource": {
+      "type": "object",
+      "required": [
+        "phase_id",
+        "render_attempts",
+        "render_duration_seconds",
+        "process_exit_status",
+        "qa_status",
+        "disk_peak_bytes",
+        "download_bytes",
+        "added_dependencies",
+        "external_cost",
+        "currency",
+        "evidence_reference",
+        "confidence"
+      ],
+      "properties": {
+        "phase_id": {"type": "string", "minLength": 1},
+        "render_attempts": {"$ref": "#/$defs/countOrUnknown"},
+        "render_duration_seconds": {"$ref": "#/$defs/amountOrUnknown"},
+        "process_exit_status": {
+          "anyOf": [
+            {"type": "integer"},
+            {"const": "UNKNOWN"}
+          ]
+        },
+        "qa_status": {"$ref": "#/$defs/qualityStatus"},
+        "disk_peak_bytes": {"$ref": "#/$defs/countOrUnknown"},
+        "download_bytes": {"$ref": "#/$defs/countOrUnknown"},
+        "added_dependencies": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {"type": "string", "minLength": 1},
+              "uniqueItems": true
+            },
+            {"const": "UNKNOWN"}
+          ]
+        },
+        "external_cost": {"$ref": "#/$defs/amountOrUnknown"},
+        "currency": {"type": "string", "pattern": "^(UNKNOWN|[A-Z]{3})$"},
+        "evidence_reference": {"type": "string", "minLength": 1},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "external_cost": {"type": "number", "exclusiveMinimum": 0}
+            }
+          },
+          "then": {
+            "properties": {
+              "currency": {
+                "not": {"const": "UNKNOWN"}
+              }
+            }
+          }
+        }
+      ]
+    },
+    "plusQuota": {
+      "type": "object",
+      "required": [
+        "meter_name",
+        "measurement_window",
+        "start_reading",
+        "end_reading",
+        "window_capacity",
+        "unit",
+        "captured_at",
+        "unrelated_usage",
+        "attribution",
+        "evidence_reference",
+        "verification_status"
+      ],
+      "properties": {
+        "meter_name": {"type": "string", "minLength": 1},
+        "measurement_window": {
+          "type": "object",
+          "required": ["start_time", "end_time"],
+          "properties": {
+            "start_time": {"$ref": "#/$defs/timestampOrUnknown"},
+            "end_time": {"$ref": "#/$defs/timestampOrUnknown"}
+          },
+          "additionalProperties": false
+        },
+        "start_reading": {"$ref": "#/$defs/amountOrUnknown"},
+        "end_reading": {"$ref": "#/$defs/amountOrUnknown"},
+        "window_capacity": {
+          "anyOf": [
+            {"type": "number", "exclusiveMinimum": 0},
+            {"const": "UNKNOWN"}
+          ]
+        },
+        "unit": {"type": "string", "minLength": 1},
+        "captured_at": {"$ref": "#/$defs/timestampOrUnknown"},
+        "unrelated_usage": {"enum": ["NONE", "PRESENT", "UNKNOWN"]},
+        "attribution": {
+          "enum": ["DIRECT_PROJECT", "EXCLUSIVE_WINDOW", "CONSERVATIVE_UPPER_BOUND", "UNKNOWN"]
+        },
+        "evidence_reference": {"type": "string", "minLength": 1},
+        "verification_status": {"$ref": "#/$defs/qualityStatus"}
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "verification_status": {"enum": ["PASS", "FAIL"]}
+            }
+          },
+          "then": {
+            "properties": {
+              "meter_name": {
+                "not": {"const": "UNKNOWN"}
+              },
+              "measurement_window": {
+                "properties": {
+                  "start_time": {
+                    "not": {"const": "UNKNOWN"}
+                  },
+                  "end_time": {
+                    "not": {"const": "UNKNOWN"}
+                  }
+                }
+              },
+              "start_reading": {"type": "number"},
+              "end_reading": {"type": "number"},
+              "window_capacity": {"type": "number"},
+              "unit": {
+                "not": {"const": "UNKNOWN"}
+              },
+              "captured_at": {
+                "not": {"const": "UNKNOWN"}
+              },
+              "attribution": {
+                "not": {"const": "UNKNOWN"}
+              },
+              "evidence_reference": {
+                "not": {"const": "UNKNOWN"}
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "attribution": {"const": "EXCLUSIVE_WINDOW"},
+              "verification_status": {"enum": ["PASS", "FAIL"]}
+            }
+          },
+          "then": {
+            "properties": {
+              "unrelated_usage": {"const": "NONE"}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "attribution": {"const": "CONSERVATIVE_UPPER_BOUND"}
+            }
+          },
+          "then": {
+            "properties": {
+              "verification_status": {"enum": ["PASS", "UNKNOWN"]}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Video Workflow personal memory integration v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "integration", "storage"],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "integration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "enabled", "public_workflow_repository", "recovery_entrypoint", "recovery_authority"],
+      "properties": {
+        "id": {"type": "string", "const": "ai-video-workflow"},
+        "enabled": {"type": "boolean", "default": false},
+        "public_workflow_repository": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "Informational public project reference. Never a connection target."
+        },
+        "recovery_entrypoint": {
+          "type": "string",
+          "description": "Literal repository-relative blob path with slash-separated segments.",
+          "pattern": "^(?!.*[\\u0000-\\u001f\\u007f-\\u009f\\\\:%?#])(?![~/])(?!(?:\\.{1,2})(?:/|$))(?!.*\\/\\.{1,2}(?:/|$))[^/\\s]+(?:/[^/\\s]+)*(?![\\s\\S])"
+        },
+        "recovery_authority": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]*(?![\\s\\S])",
+          "description": "An authority identifier. The host must explicitly support it within the authorized repository."
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_source", "local_working_copy"],
+      "properties": {
+        "canonical_source": {"type": "string", "const": "remote_git_repository"},
+        "local_working_copy": {"type": "string", "const": "optional_cache_only"}
+      }
+    }
+  }
+}
