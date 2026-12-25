@@ -1,0 +1,11 @@
+# Example only. The private repository owner controls activation.
+schema_version: 1
+integration:
+  id: "ai-video-workflow"
+  enabled: false
+  public_workflow_repository: "example/public-workflow"
+  recovery_entrypoint: "example/start-here.md"
+  recovery_authority: "this_private_repository"
+storage:
+  canonical_source: "remote_git_repository"
+  local_working_copy: "optional_cache_only"

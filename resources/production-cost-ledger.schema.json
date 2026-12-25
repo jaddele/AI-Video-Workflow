@@ -20,7 +20,7 @@
     "final_quality"
   ],
   "properties": {
-    "ledger_version": {"const": "1.0.0"},
+    "ledger_version": {"const": "2.0.0"},
     "project_id": {"type": "string", "minLength": 1},
     "project_title": {"type": "string", "minLength": 1},
     "start_date": {"$ref": "#/$defs/dateOrUnknown"},
@@ -115,7 +115,7 @@
       ],
       "properties": {
         "phase_id": {"type": "string", "minLength": 1},
-        "role": {"enum": ["DIRECTOR", "EXECUTOR"]},
+        "role": {"enum": ["CREATOR", "PRODUCER", "DIRECTOR", "REVIEWER"]},
         "model": {"type": "string", "minLength": 1},
         "thinking_effort": {"type": "string", "minLength": 1},
         "request_count": {"$ref": "#/$defs/countOrUnknown"},
@@ -142,7 +142,7 @@
       ],
       "properties": {
         "phase_id": {"type": "string", "minLength": 1},
-        "role": {"enum": ["DIRECTOR", "EXECUTOR", "CREATOR"]},
+        "role": {"enum": ["CREATOR", "PRODUCER", "DIRECTOR", "REVIEWER"]},
         "start_time": {"$ref": "#/$defs/timestampOrUnknown"},
         "end_time": {"$ref": "#/$defs/timestampOrUnknown"},
         "active_minutes": {"$ref": "#/$defs/amountOrUnknown"},

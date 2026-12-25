@@ -23,7 +23,6 @@ from pathlib import Path
 from typing import Any
 
 from capability_search import DEFAULT_CATALOG, load_catalog, normalize, search_catalog
-from workflow_memory import DEFAULT_MEMORY_DIR, search_memories
 
 CACHE_FORMAT_VERSION = 1
 DEFAULT_TTL_HOURS = 168
@@ -67,7 +66,7 @@ def build_search_query(query: str, *, language: str | None = None, min_stars: in
         raise ValueError(f"Use at most {MAX_QUERY_TERMS} concise keywords; do not pass the full task description.")
     if min_stars < 0:
         raise ValueError("--min-stars cannot be negative.")
-    parts = [" ".join(tokens), "archived:false"]
+    parts = [" ".join(tokens), "archived:false", "is:public"]
     if min_stars:
         parts.append(f"stars:>={min_stars}")
     if language:
@@ -216,7 +215,11 @@ def github_search(
 
     remaining = response_headers.get("X-RateLimit-Remaining") if response_headers else None
     return {
-        "results": [compact_repository(item) for item in items if isinstance(item, dict)],
+        "results": [
+            compact_repository(item)
+            for item in items
+            if isinstance(item, dict) and item.get("private") is False and item.get("visibility") == "public"
+        ],
         "incomplete_results": bool(body.get("incomplete_results", False)),
         "rate_limit_remaining": remaining,
     }
@@ -240,13 +243,17 @@ def discover(
     refresh: bool = False,
     offline: bool = False,
     always_discover: bool = False,
-    memory_dir: Path = DEFAULT_MEMORY_DIR,
-    memory_limit: int = 2,
+    memory_dir: Path | None = None,
+    memory_limit: int | None = None,
 ) -> dict[str, Any]:
     if limit < 1 or limit > MAX_LIMIT:
         raise ValueError(f"Limit must be between 1 and {MAX_LIMIT}.")
+    if memory_limit is None:
+        memory_limit = 2 if memory_dir is not None else 0
     if memory_limit < 0 or memory_limit > 5:
         raise ValueError("Memory limit must be between 0 and 5.")
+    if memory_limit and memory_dir is None:
+        raise ValueError("A positive memory limit requires an explicitly authorized memory directory.")
     if ttl_hours < 1:
         raise ValueError("--ttl-hours must be at least 1.")
     if sort not in {"best-match", "stars", "updated"}:
@@ -256,7 +263,11 @@ def discover(
     if refresh and offline:
         raise ValueError("--refresh and --offline cannot be used together.")
 
-    memory_results = search_memories(memory_dir, query, limit=memory_limit)
+    memory_results = {"project_memory": [], "failure_memory": [], "memory_error": None}
+    if memory_dir is not None and memory_limit:
+        from workflow_memory import search_memories
+
+        memory_results = search_memories(memory_dir, query, limit=memory_limit)
     local_results = search_catalog(
         records,
         query,
@@ -380,8 +391,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("query", nargs="+", help="Use 2-5 concise capability keywords, not a full task description.")
     parser.add_argument("--catalog", type=Path, default=DEFAULT_CATALOG, help="Local capability catalog JSON.")
     parser.add_argument("--cache-dir", type=Path, default=default_cache_dir(), help="User-local GitHub result cache directory.")
-    parser.add_argument("--memory-dir", type=Path, default=DEFAULT_MEMORY_DIR, help="Private local memory directory (never synced by this tool).")
-    parser.add_argument("--memory-limit", type=int, default=2, help="Maximum project and failure memory matches each (0-5, default 2).")
+    parser.add_argument("--memory-dir", type=Path, help="Opt in to reading this authorized local project/failure memory directory.")
+    parser.add_argument("--memory-limit", type=int, help="Local matches per memory type (0-5); defaults to 0, or 2 with --memory-dir. Positive values require --memory-dir.")
     parser.add_argument("--domain", help="Optional exact local catalog domain filter.")
     parser.add_argument("--type", "--resource-type", dest="resource_type", help="Optional local catalog resource type filter.")
     parser.add_argument("--status", help="Optional local catalog review status filter.")

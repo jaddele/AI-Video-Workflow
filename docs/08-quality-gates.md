@@ -20,15 +20,15 @@ Director 在锁定口播稿和开始录音前，独立审核拟录版本，并�
 - 章节衔接建立可兑现的期待。悬念有线索和回收。结尾交付本期价值并视需要延伸。
 - 核对支撑叙事的事实、数字、适用边界及安全信息。
 
-只在同一版本的结论为 `PASS`、Creator 已确认且必修项全部关闭时放行。缺记录、版本不匹配、`REVISE`、待确认或必修项未关闭时，Executor 停止口播稿锁定与录音准备。Creator 同意的主观取舍可写入审核记录，事实与安全问题必须修复、复核后才能放行。录音和 SRT 的 Timeline Lock 依照 [真人配音与时间轴](10-voice-and-timeline.md) 在录音后另行核验。
+只在同一版本的结论为 `PASS`、Creator 已确认且必修项全部关闭时放行。缺记录、版本不匹配、`REVISE`、待确认或必修项未关闭时，Producer 停止口播稿锁定与录音准备。Creator 同意的主观取舍可写入审核记录，事实与安全问题必须修复、复核后才能放行。录音和 SRT 的 Timeline Lock 依照 [真人配音与时间轴](10-voice-and-timeline.md) 在录音后另行核验。
 
 ## Music & Beat Map
 
-录音前在 [音频方案](../templates/AUDIO_PLAN.md) 完成音乐方向、候选、情绪结构和权利预选。收到 WAV/SRT 并完成 Timeline Lock 后，Executor 核对实际音乐和锁定输入，给出节奏测量或带时间码的可核对证据。Director 听辨同一音乐版本的重拍、乐句和节奏感，并确认正式 Beat Map。没有确认记录时，只推进获准的粗分镜与非时码准备，暂停正式动效细化。音乐源版本、剪辑映射或 lock_id 变化时，复核受影响的节拍与视觉事件，再继续相关工作。
+录音前在 [音频方案](../templates/AUDIO_PLAN.md) 完成音乐方向、候选、情绪结构和权利预选。收到 WAV/SRT 并完成 Timeline Lock 后，Producer 核对实际音乐和锁定输入，给出节奏测量或带时间码的可核对证据。Director 听辨同一音乐版本的重拍、乐句和节奏感，并确认正式 Beat Map。没有确认记录时，只推进获准的粗分镜与非时码准备，暂停正式动效细化。音乐源版本、剪辑映射或 lock_id 变化时，复核受影响的节拍与视觉事件，再继续相关工作。
 
 ## Visual Rhythm Map
 
-Director 在 [分镜](../templates/STORYBOARD.md#visual-rhythm-map) 记录重要节点的镜头或区间、初始与结束状态、观众焦点、文字与阅读停留、节拍或留白、转场意图和作用范围。Executor 按此落实并提交候选的对应时间码或帧证据。关键节点缺少意图或与已确认 Beat Map 冲突时，暂停对应镜头的正式实现。以信息揭示、观看节奏和可读性验收。
+Director 在 [分镜](../templates/STORYBOARD.md#visual-rhythm-map) 记录重要节点的镜头或区间、初始与结束状态、观众焦点、文字与阅读停留、节拍或留白、转场意图和作用范围。Producer 按此落实并提交候选的对应时间码或帧证据。关键节点缺少意图或与已确认 Beat Map 冲突时，暂停对应镜头的正式实现。以信息揭示、观看节奏和可读性验收。
 
 ## Mobile Audio Review
 

@@ -48,8 +48,9 @@ class ReverseAnalysisContractTests(unittest.TestCase):
         for document in (SKILL, REPORT):
             self.assert_has_tokens(document, "WATCHED_FULL", "WATCHED_PARTIAL",
                                    "FRAME_SAMPLED", "TRANSCRIPT_ONLY", "UNKNOWN")
-        self.assert_has_tokens(REPORT, "| GPT Director |", "| Codex |",
-                               "区间／速度／媒介", "一方观看不能为另一方补足覆盖")
+        self.assert_has_tokens(REPORT, "| Director |", "| Producer |",
+                               "区间／速度／媒介", "一方观看不能为另一方补足覆盖",
+                               "另一方标 `UNKNOWN`", "不以同一分析者的另一份笔记代签")
 
     def test_report_sections_and_evidence_traceability(self):
         numbers = re.findall(r"^## (\d+)\. ", REPORT, re.MULTILINE)
