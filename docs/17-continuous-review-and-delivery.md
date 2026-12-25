@@ -25,3 +25,10 @@ Director 在扩展前核查首帧有效性、主题明确、口播直击痛点�
 At closeout, verify the approved public documentation on the remote branch and record its commit and content hashes. Store confidential records only in an explicitly authorized private remote location and verify retrieval. Track unresolved persistence separately. Local memory is a working cache. Review local cleanup candidates only after remote verification, preserving unique assets and uncommitted work. New projects read the current Director entry and linked standards.
 
 结项复盘时同时筛选可通用的方法；版本发布前集中审查是否应迁移到公共核心，优先复用已有能力，不机械复制私人记忆。执行和证据要求见 [公共核心与知识演进治理](18-knowledge-evolution-governance.md#3-公共方法的持续提炼与社区维护)。
+
+
+## 生产验证、私人复盘与公共方法回馈
+
+视频制作阶段，团队以公共项目当前推荐版本为生产基准；私人记忆只在用户明确启用时作为可选个性化上下文，不是生产门禁。真实制作结果用于检验公共流程、Skill、模板和工程接口。
+
+结项后，维护者先把复盘、失败、证据、成本和待验证假设沉淀到获授权的私人记忆仓库，再检查公共项目是否已有等价能力。只有具备通用价值的内容才脱敏、验证并通过 PR 回馈公共项目。公共更新达到合理质量门槛即可发布，不应为追求完美而长期搁置。详细治理见 [公共项目与知识演进治理](18-knowledge-evolution-governance.md)。
