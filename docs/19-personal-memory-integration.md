@@ -12,7 +12,13 @@
 
 ## v1 字段
 
-[JSON Schema](../resources/personal-memory-integration.schema.json) 使用 Draft 2020-12。三个对象均要求全部列出的键，拒绝额外键和重复键。`default` 只是示例提示；缺少 `enabled` 的清单无效。
+[JSON Schema](../resources/personal-memory-integration.schema.json) 使用 Draft 2020-12。重复键与结构校验的责任划分如下：
+
+- **YAML 解析器**：在解析阶段拒绝重复键，防止先写的 `enabled: false` 被后写的 `enabled: true` 覆盖。
+- **JSON Schema（Draft 2020-12）**：负责三个对象的必填字段、数据类型与拒绝额外键等结构验证，不承担通用重复键校验。
+- **宿主**：若使用“后写覆盖前写”的解析器，必须在进入 JSON Schema 校验前主动拒绝重复键。
+
+`default` 只是示例提示；缺少 `enabled` 的清单无效。
 
 | 键 | 约束 |
 |---|---|
