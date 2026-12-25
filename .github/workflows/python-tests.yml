@@ -4,7 +4,7 @@ on:
   push:
     branches: ["main"]
   pull_request:
-    branches: ["main", "codex/e2a-production-baseline"]
+    branches: ["main", "codex/e2a-production-baseline", "codex/e2b-video-reverse-analysis"]
 
 permissions:
   contents: read
