@@ -275,6 +275,37 @@ class ReliabilityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Storyboard lock_id'):
             self.compile()
 
+    def test_storyboard_requires_exactly_one_well_formed_lock_id(self):
+        self.build()
+        self.set_board([('S01', 0, 2001, 'C0017, C0043')])
+        lines = self.board.read_text(encoding='utf-8').splitlines()
+        declaration = lines[2]
+        examples = [
+            ('missing', []),
+            ('duplicate', [declaration, '- lock_id: L01']),
+            ('malformed', ['- lock_id = L01']),
+            ('malformed', ['- `lock_id`:']),
+            ('malformed', ['- `lock_id`: `L01']),
+            ('does not match', ['- lock_id: L02']),
+        ]
+        for diagnostic, metadata in examples:
+            with self.subTest(metadata=metadata):
+                self.board.write_text('\n'.join([*lines[:2], *metadata, *lines[3:]]), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, diagnostic):
+                    self.compile()
+
+    def test_storyboard_lock_id_accepts_observed_metadata_formats(self):
+        self.build()
+        self.set_board([('S01', 0, 2001, 'C0017, C0043')])
+        lines = self.board.read_text(encoding='utf-8').splitlines()
+        for declaration in (lines[2], '- lock_id: `L01`', '-   人声与字幕锁定编号：L01',
+                            '- 时间轴锁定：L01（见 `voice/timeline-lock.md`）'):
+            with self.subTest(declaration=declaration):
+                self.board.write_text('\n'.join([*lines[:2], declaration, *lines[3:]]), encoding='utf-8')
+                self.assertEqual(self.compile()['lock_id'], 'L01')
+        with self.assertRaisesRegex(ValueError, 'candidate lockId'):
+            storyboard.compile_shots(self.board, self.candidate(), 'L02', Fraction(30))
+
     def test_precise_total_frame_cap_and_zero_frame_shot(self):
         self.wav(44100, 1470)
         self.srt.write_text('', encoding='utf-8')

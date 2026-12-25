@@ -16,6 +16,28 @@ from timeline_engine import integer
 
 
 COLUMNS = ('shot_id', 'start_ms', 'end_ms', 'cue_ids')
+LOCK_FIELD = r'^[ \t]*-[ \t]+(?:`?lock_id`?(?![\w-])|人声与字幕锁定编号|时间轴锁定)'
+LOCK_NOTE = r'[ \t]*(?:（见[ \t]+`voice/timeline-lock\.md`）|\(见[ \t]+`voice/timeline-lock\.md`\))'
+LOCK_DECLARATION = re.compile(
+    r'^[ \t]*-[ \t]+(?:lock_id|`lock_id`|时间轴锁定|人声与字幕锁定编号(?:[ \t]+`lock_id`)?'
+    rf'(?:{LOCK_NOTE})?)[ \t]*[:：][ \t]*(?P<value>.+?)'
+    rf'(?:{LOCK_NOTE})?[ \t]*$'
+)
+
+
+def storyboard_lock_id(text):
+    declarations = [line for line in text.splitlines() if re.match(LOCK_FIELD, line)]
+    if not declarations:
+        raise ValueError('Storyboard lock_id declaration is missing')
+    if len(declarations) != 1:
+        raise ValueError('Storyboard has duplicate lock_id declarations; expected exactly one')
+    match = LOCK_DECLARATION.fullmatch(declarations[0])
+    value = match['value'].strip() if match else ''
+    if value.startswith('`') and value.endswith('`'):
+        value = value[1:-1].strip()
+    if not value or '`' in value:
+        raise ValueError('Storyboard lock_id declaration is malformed; supply a nonempty value after the colon')
+    return value
 
 
 def cells(line):
@@ -63,8 +85,10 @@ def compile_shots(board, candidate, lock_id, fps):
     if hashlib.sha256(content).hexdigest() != manifest['files']['timeline.json']['sha256']:
         raise ValueError('Timeline changed while reading candidate')
     data = json.loads(content)
-    if data['schemaVersion'] != 2 or data['lockId'] != lock_id:
-        raise ValueError('Expected a version 2 candidate for the approved lock_id')
+    if data['schemaVersion'] != 2:
+        raise ValueError('Expected a version 2 candidate')
+    if data['lockId'] != lock_id:
+        raise ValueError('Timeline candidate lockId does not match CLI --lock-id')
     clip = data['clip']
     if clip['startSample'] != 0 or not clip['endsAtEof']:
         raise ValueError('Storyboard validation requires an origin-to-EOF candidate, not a segment')
@@ -79,9 +103,8 @@ def compile_shots(board, candidate, lock_id, fps):
     known = {cue['sourceCueId'] for cue in cues}
 
     text = board.read_text(encoding='utf-8-sig')
-    declared = re.findall(r'^[ \t]*-[ \t]+[^\n]*\block_id\b[^\n:：]*[:：][ \t]*([^\n]*)$', text, re.MULTILINE)
-    if any(value.strip().strip('`') != lock_id for value in declared):
-        raise ValueError('Storyboard lock_id does not match the approved lock_id')
+    if storyboard_lock_id(text) != lock_id:
+        raise ValueError('Storyboard lock_id does not match CLI --lock-id')
     ids, shots = set(), []
     previous = 0
     for shot_id, start, end, references in main_shots(text):
