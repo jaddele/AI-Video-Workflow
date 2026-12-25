@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/jaddele/AI-Video-Workflow/blob/main/resources/production-cost-ledger.schema.json",
+  "$id": "https://github.com/jaddele/AI-Video-Workflow/blob/main/resources/production-cost-ledger-v1.schema.json",
   "title": "Private Production Cost Ledger",
   "description": "One private ledger per production. UNKNOWN represents unavailable information; zero is an observed quantity.",
   "type": "object",
