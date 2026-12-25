@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -233,15 +234,48 @@ class ConnectionTests(unittest.TestCase):
 
 
 class RoleTests(unittest.TestCase):
+    LEDGER_BASE = "6bcac3f7aa01bdc7572bc2396e58971c27dc0e7d"
+    ID_PREFIX = "https://github.com/jaddele/AI-Video-Workflow/blob/main/"
+    V1 = "resources/production-cost-ledger-v1.schema.json"
+    V2 = "resources/production-cost-ledger.schema.json"
+
     def test_legacy_ledger_preserves_original_contract(self):
-        raw = (ROOT / "resources/production-cost-ledger-v1.schema.json").read_bytes()
-        self.assertEqual(hashlib.sha256(raw).hexdigest(),
-                         "0453dd962967292356327b9a5be581a94219b5ea7abb5c01476f3f49c0b4991f")
-        schema = json.loads(raw)
+        schema = json.loads((ROOT / self.V1).read_bytes())
+        original = None
+        if (ROOT / ".git").exists():
+            try:
+                original = subprocess.check_output(
+                    ["git", "show", f"{self.LEDGER_BASE}:{self.V2}"], cwd=ROOT,
+                    env={**os.environ, "GIT_NO_LAZY_FETCH": "1"}, stderr=subprocess.PIPE,
+                )
+            except subprocess.CalledProcessError:
+                if subprocess.check_output(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT).strip() != b"true":
+                    raise
+        if original is not None:
+            expected = json.loads(original)
+            self.assertEqual(expected["$id"], self.ID_PREFIX + self.V2)
+            expected["$id"] = self.ID_PREFIX + self.V1
+            self.assertEqual(schema, expected)
+        else:
+            # Exports and shallow CI checkouts: compare the baseline rules without fetching history.
+            rules = {key: value for key, value in schema.items() if key != "$id"}
+            canonical = json.dumps(rules, sort_keys=True, separators=(",", ":")).encode()
+            self.assertEqual(hashlib.sha256(canonical).hexdigest(),
+                             "66448e59a33d3fca4eb4b45abeb796800fa8d5a8eca85a7a8432298991201596")
         self.assertEqual(schema["properties"]["ledger_version"], {"const": "1.0.0"})
         legacy = ["DIRECTOR", "EXECUTOR"]
         self.assertEqual(schema["$defs"]["aiUsage"]["properties"]["role"]["enum"], legacy)
         self.assertEqual(schema["$defs"]["phaseTime"]["properties"]["role"]["enum"], legacy + ["CREATOR"])
+
+    def test_ledger_schema_ids_are_unique(self):
+        v1, v2 = (json.loads((ROOT / path).read_bytes()) for path in (self.V1, self.V2))
+        self.assertNotEqual(v1["$id"], v2["$id"])
+
+    def test_v1_ledger_id_matches_location(self):
+        self.assertEqual(json.loads((ROOT / self.V1).read_bytes())["$id"], self.ID_PREFIX + self.V1)
+
+    def test_v2_ledger_id_matches_location(self):
+        self.assertEqual(json.loads((ROOT / self.V2).read_bytes())["$id"], self.ID_PREFIX + self.V2)
 
     def test_ledger_versions_are_mutually_exclusive(self):
         for suffix, expected in (("-v1", "1.0.0"), ("", "2.0.0")):
