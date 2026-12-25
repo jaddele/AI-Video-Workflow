@@ -31,7 +31,7 @@
 
 ## 宿主调用
 
-从公共仓库根目录可运行 `python -B -c "from tools.personal_memory import connect; print(connect())"`。不传连接时只返回 `PORTABLE`。可选接入时，宿主在授权范围内实现 `Remote` 协议并提供可信处理器：
+从公共仓库根目录可运行 `python -B -c "from tools.personal_memory import connect; print(connect())"`。默认未授权，返回 `PORTABLE / NO_OPT_IN`。一旦明确授权，宿主须提供可用的 `Remote` 连接；连接缺失不会被当作未启用。宿主在授权范围内实现 `Remote` 协议并提供可信处理器：
 
 ```python
 from tools.personal_memory import connect
@@ -49,8 +49,10 @@ def prepare_task(connection, consent, private_handler, requires_personal):
 
 | 情形 | Personal Context | 可继续的工作 |
 |---|---|---|
-| 未配置连接、未授权、远端确认没有清单、清单禁用 | `PORTABLE` | 公共任务直接运行，不读入口。 |
-| 连接异常、提交无法核验 | `BLOCKED` | 仅暂停依赖私人上下文的部分；恢复授权后重试同一来源。 |
+| 未明确授权（包括默认调用） | `PORTABLE / NO_OPT_IN` | 不调用连接，不查找私人资料。 |
+| 已授权但没有可用连接，或解析提交、读取清单时连接失败 | `BLOCKED / REMOTE_UNAVAILABLE` | 仅暂停依赖私人上下文的部分，公共任务继续；不查本地缓存或其他仓库。 |
+| 已授权但提交无法核验 | `BLOCKED / UNVERIFIED_REVISION` | 暂停私人依赖，核对同一来源的提交。 |
+| 远端确认没有清单，或清单明确禁用 | `PORTABLE / NO_MANIFEST` 或 `PORTABLE / DISABLED` | 公共任务直接运行，不读入口。 |
 | 清单格式、类型、路径、版本或授权标识不受支持 | `BLOCKED` | 明确返回错误类别，交所有者核对；不回退到缓存。 |
 | 入口不可读、缺处理器、恢复异常或未确认 | `BLOCKED` | 不声称恢复成功，不要求重述全部历史。 |
 | 私人处理器明确确认 | `PERSONAL` | 可使用获准的个人上下文，仍须遵守生产阶段门和操作授权。 |

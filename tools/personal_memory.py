@@ -112,8 +112,10 @@ def connect(remote: Remote | None = None, *, authorized: bool = False,
             recover: Callable[[str, bytes], bool] | None = None,
             authority: str = "this_private_repository") -> Status:
     """Delegate only to a trusted host callback, never execute downloaded code."""
-    if authorized is not True or remote is None:
+    if authorized is not True:
         return Status("PORTABLE", "NO_OPT_IN")
+    if remote is None:
+        return Status("BLOCKED", "REMOTE_UNAVAILABLE")
     try:
         commit = remote.resolve_commit()
         if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}(?:[0-9a-f]{24})?", commit) or not commit.strip("0"):
