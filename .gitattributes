@@ -1,0 +1,2 @@
+# Preserve the historical schema's byte identity on automatic CRLF checkouts.
+/resources/production-cost-ledger-v1.schema.json text eol=lf

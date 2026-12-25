@@ -4,18 +4,18 @@
 
 ## 一条命令，先本地后 GitHub
 
-日常只运行一个入口（它会同时查找本机私有记忆、能力目录，并在必要时访问 GitHub）：
+日常只运行一个入口。默认不读私人记忆；未获联网授权时保持 `--offline`：
 
 ```bash
-python tools/capability_discovery.py "spatial motion graphics"
+python tools/capability_discovery.py "motion graphics" --offline
 ```
 
 它按固定顺序工作：
 
-1. 检索本机 `.workflow-memory/` 中的项目记忆和失败经验，每类默认最多返回 2 条摘要；缺少记忆文件不影响运行。
+1. 仅在显式启用私有 JSON 摘要检索时，按[记忆规范](11-workflow-memory.md)读取授权目录；每类返回少量摘要。缺少记忆不阻断公开选型。
 2. 检索本地 `resources/capability-catalog.json`。
 3. 如果能力目录有本地匹配，直接返回；默认不访问网络。
-4. 如果没有匹配，调用一次 GitHub Repository Search API，最多返回 5 个仓库摘要。
+4. 如果没有匹配且获准联网，调用一次 GitHub Repository Search API，默认最多返回 5 个公开仓库摘要。
 5. 把精简元数据缓存到用户本机，默认 7 天；缓存过期才重新请求。
 6. 网络失败时回退到已有缓存；`--offline` 完全不联网，`--refresh --always-discover` 才强制对比最新结果。
 

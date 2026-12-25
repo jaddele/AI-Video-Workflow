@@ -17,6 +17,8 @@ import workflow_memory as memory
 def repo_item(name="demo/tool", description="A demo animation tool"):
     return {
         "full_name": name,
+        "private": False,
+        "visibility": "public",
         "name": name.split("/")[-1],
         "html_url": f"https://github.com/{name}",
         "description": description,
@@ -96,6 +98,33 @@ class CapabilityDiscoveryTests(unittest.TestCase):
         self.assertEqual(result["github_results"][0]["full_name"], "demo/tool")
         self.assertEqual(result["github_results"][0]["review_status"], "candidate")
         self.assertTrue(list(self.cache_dir.glob("*.json")))
+
+    def test_github_search_omits_non_public_repositories(self):
+        private = dict(repo_item("example/private"), private=True)
+        internal = dict(repo_item("example/internal"), visibility="internal")
+        unknown = repo_item("example/unknown")
+        del unknown["visibility"]
+        response = self.response(repo_item(), private, internal, unknown)
+        with mock.patch.object(discovery.urllib.request, "urlopen", return_value=response):
+            result = self.call_discover()
+        self.assertIn("is:public", result["github_search_query"])
+        self.assertEqual([item["full_name"] for item in result["github_results"]], ["demo/tool"])
+
+    def test_portable_default_does_not_read_configured_memory(self):
+        with mock.patch.dict(os.environ, {"AI_VIDEO_WORKFLOW_MEMORY_DIR": str(self.memory_dir)}):
+            with mock.patch.object(memory, "search_memories") as search:
+                result = discovery.discover("spatial motion graphics", [], cache_dir=self.cache_dir, offline=True)
+                search.assert_not_called()
+                discovery.discover("motion", [], cache_dir=self.cache_dir, offline=True,
+                                   memory_dir=self.memory_dir, memory_limit=0)
+                search.assert_not_called()
+        self.assertEqual(result["project_memory"], [])
+        self.assertEqual(result["failure_memory"], [])
+        self.assertIsNone(result["memory_error"])
+
+    def test_positive_memory_limit_requires_explicit_directory(self):
+        with self.assertRaisesRegex(ValueError, "explicitly authorized memory directory"):
+            discovery.discover("spatial motion graphics", [], cache_dir=self.cache_dir, memory_limit=2)
 
     def test_fresh_cache_prevents_second_network_request(self):
         with mock.patch.object(discovery.urllib.request, "urlopen", return_value=self.response(repo_item())) as request:
