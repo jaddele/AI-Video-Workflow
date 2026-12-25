@@ -77,3 +77,10 @@
 ## 公共核心与知识演进治理
 
 `docs/18-knowledge-evolution-governance.md` 为本仓库原创的通用治理与维护规范；`docs/01-product-charter.md` 和 `docs/17-continuous-review-and-delivery.md` 提供入口及结项触发。仅纳入可公开的通用原则，不包含私人记忆、原始评审材料或私人来源定位；本次文档变更不代表功能实现或验收完成。
+
+
+## 公共项目与私人记忆治理
+
+- docs/18-knowledge-evolution-governance.md：明确公共项目是默认生产入口，私人记忆是可选个人扩展和维护者复盘层；规定使用者/开发者角色切换、双仓库维护、版本显示、分支清理、隐私边界及 R1/R2 联合验收要求。
+- docs/01-product-charter.md、docs/17-continuous-review-and-delivery.md：补充公共生产验证、私人复盘和公共方法回馈的关系。
+- 本规范不包含具体用户的私人仓库定位、个人偏好或原始复盘材料；文档本身不证明 R1/R2 已实现。
