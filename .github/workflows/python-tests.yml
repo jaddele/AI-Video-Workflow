@@ -75,8 +75,15 @@ jobs:
           foreach ($tool in 'ffmpeg','ffprobe') {
             $exe = Join-Path $bin "$tool$suffix"
             if (!(Test-Path -LiteralPath $exe -PathType Leaf)) { throw "Missing $tool" }
-            $first = & $exe -version | Select-Object -First 1
-            if ($LASTEXITCODE -ne 0 -or $first -notmatch "^$tool version $([regex]::Escape($version))(\s|-)") {
+            # Drain native stdout before reading the exit status.
+            $versionOutput = @(& $exe -version)
+            $versionExit = $LASTEXITCODE
+            $first = $versionOutput | Select-Object -First 1
+            if ($versionExit -ne 0) {
+              throw "$tool -version exited with code ${versionExit}: $first"
+            }
+            $pattern = '^{0} version {1}(?:\s|-)' -f $tool, [regex]::Escape($version)
+            if (-not $first -or $first -cnotmatch $pattern) {
               throw "Unexpected $tool version: $first"
             }
             Write-Output $first
