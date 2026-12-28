@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/jaddele/AI-Video-Workflow/main/resources/shots.schema.json",
+  "title": "Timeline Engine shots.json v1 and v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "lock_id",
+    "source_hashes",
+    "sample_rate",
+    "sample_count",
+    "fps",
+    "duration_ms",
+    "total_frames",
+    "shots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "lock_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_hashes": {
+      "$ref": "#/$defs/sourceHashes"
+    },
+    "sample_rate": {
+      "$ref": "#/$defs/positive"
+    },
+    "sample_count": {
+      "$ref": "#/$defs/positive"
+    },
+    "fps": {
+      "$ref": "#/$defs/fps"
+    },
+    "duration_ms": {
+      "$ref": "#/$defs/positive"
+    },
+    "total_frames": {
+      "$ref": "#/$defs/positive"
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "cue_id_namespace": {
+      "const": "sourceCueId"
+    },
+    "candidate_manifest_sha256": {
+      "$ref": "#/$defs/digest"
+    },
+    "approval_sha256": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "positive": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "nonnegative": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "sourceHashes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audioSha256",
+        "srtSha256"
+      ],
+      "properties": {
+        "audioSha256": {
+          "$ref": "#/$defs/digest"
+        },
+        "srtSha256": {
+          "$ref": "#/$defs/digest"
+        }
+      }
+    },
+    "fps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "numerator",
+        "denominator"
+      ],
+      "properties": {
+        "numerator": {
+          "$ref": "#/$defs/positive"
+        },
+        "denominator": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "start_ms",
+        "end_ms",
+        "cue_ids",
+        "start_frame",
+        "end_frame"
+      ],
+      "properties": {
+        "shot_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "start_ms": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "end_ms": {
+          "$ref": "#/$defs/positive"
+        },
+        "cue_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^C[0-9]{4,}$"
+          },
+          "description": "Working SRT sourceCueId values in source time order."
+        },
+        "start_frame": {
+          "$ref": "#/$defs/nonnegative"
+        },
+        "end_frame": {
+          "$ref": "#/$defs/positive"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schemaVersion": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cue_id_namespace",
+          "candidate_manifest_sha256",
+          "approval_sha256"
+        ]
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "cue_id_namespace"
+              ]
+            },
+            {
+              "required": [
+                "candidate_manifest_sha256"
+              ]
+            },
+            {
+              "required": [
+                "approval_sha256"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
