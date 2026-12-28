@@ -1,0 +1,26 @@
+{
+  "lockId": "synthetic-example",
+  "source": {
+    "audio": "synthetic.wav",
+    "audioSha256": "c4472fd6a016fbb1979f7c98ec2076c4a7beb4e3b2ba98e97012cf5bec093d30",
+    "srt": "synthetic.srt",
+    "srtSha256": "f473954a9d97db9cf2189a826dc4a7bf7271eac192f39d9adb368e7035bfe910"
+  },
+  "clip": {
+    "sampleRate": 48000
+  },
+  "markersMs": [
+    {
+      "name": "begin",
+      "timeMs": 0
+    },
+    {
+      "name": "middle",
+      "timeMs": 1250
+    }
+  ],
+  "output": {
+    "candidateDir": "candidate-v01"
+  },
+  "schemaVersion": 2
+}
