@@ -1,3 +1,4 @@
+import errno
 import json
 import subprocess
 import sys
@@ -249,9 +250,54 @@ class InputDiagnosticTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / 'shots.json'
             path.write_text('original', encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, '--check-output.*--force'):
+            with self.assertRaises(ValueError) as caught:
                 storyboard.write_shots(path, {})
+            self.assertEqual(str(caught.exception),
+                             'shots.json already exists; use --check-output to verify, a new path '
+                             'to keep both versions, or --force to replace the derived file')
             self.assertEqual(path.read_text(encoding='utf-8'), 'original')
+            self.assertEqual(list(path.parent.iterdir()), [path])
+
+    def test_hardlink_limitations_explain_recovery_and_clean_staging(self):
+        unsupported = 'Hard-link publication is unsupported at this output location'
+        cases = [(OSError(code, 'unsupported operation'), unsupported)
+                 for code in {errno.ENOTSUP, errno.EOPNOTSUPP}]
+        for code in (1, 50):
+            failure = OSError(errno.EINVAL, 'unsupported Windows operation')
+            failure.winerror = code
+            cases.append((failure, unsupported))
+        cases.append((PermissionError(errno.EPERM, 'operation not permitted'),
+                      'Hard-link publication was denied at this output location. Check permissions'))
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'shots.json'
+            for failure, diagnostic in cases:
+                with self.subTest(errno=failure.errno, winerror=getattr(failure, 'winerror', None)):
+                    with patch.object(storyboard.os, 'link', side_effect=failure) as link:
+                        with self.assertRaises(ValueError) as caught:
+                            storyboard.write_shots(path, {})
+                    self.assertIn(diagnostic, str(caught.exception))
+                    self.assertIn('NTFS or ext4', str(caught.exception))
+                    self.assertIn('--force only when you intend to allow replacing', str(caught.exception))
+                    self.assertIs(caught.exception.__cause__, failure)
+                    staged, destination = link.call_args.args
+                    self.assertEqual(destination, path.resolve())
+                    self.assertFalse(staged.parent.exists())
+                    self.assertEqual(list(path.parent.iterdir()), [])
+
+    def test_other_hardlink_errors_keep_os_diagnostics(self):
+        denied = PermissionError(errno.EACCES, 'access denied')
+        denied.winerror = 5
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'shots.json'
+            for failure in (PermissionError(errno.EACCES, 'permission denied'), denied,
+                            OSError(errno.ENOSPC, 'disk full'), OSError(errno.EIO, 'I/O failure')):
+                with self.subTest(errno=failure.errno, winerror=getattr(failure, 'winerror', None)):
+                    with patch.object(storyboard.os, 'link', side_effect=failure):
+                        with self.assertRaises(OSError) as caught:
+                            storyboard.write_shots(path, {})
+                    self.assertIs(caught.exception, failure)
+                    self.assertEqual(list(path.parent.iterdir()), [])
 
     def test_ffprobe_failure_includes_stderr(self):
         failure = subprocess.CalledProcessError(3, ['ffprobe'], stderr='invalid sample stream')
