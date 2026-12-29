@@ -4,6 +4,12 @@
 
 本仓库提供制作规范、模板与时间轴预处理工具，可产出经校验的 WAV、字幕和分镜数据。完整视频渲染需要单独配置的下游制作环境。
 
+## 正式版本
+
+[**v0.2.0**](https://github.com/jaddele/AI-Video-Workflow/releases/tag/v0.2.0) 是当前最新正式 Release，也是唯一推荐版本。
+
+[历史 Tag v0.1.0](https://github.com/jaddele/AI-Video-Workflow/tree/v0.1.0) 保留供查阅。
+
 ## 快速开始
 
 ### 1. 单人 Lite 路径（Portable Mode，默认）
@@ -44,7 +50,7 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 
 如需个性化上下文，在宿主中授权自己的私人 Git 远端，按[接入契约](docs/19-personal-memory-integration.md)维护远端清单。清单缺失或禁用时继续 Portable。远端不可用仅阻塞确实依赖私人上下文的工作。本机缓存不启用恢复。公共贡献与版本维护见[治理规范](docs/18-knowledge-evolution-governance.md)。
 
-其他入口：[公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [发布准备检查](RELEASE_READINESS.md) · [最终发布报告](FINAL_RELEASE_REPORT.md)。
+其他入口：[公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [历史发布准备检查](RELEASE_READINESS.md) · [历史发布报告](FINAL_RELEASE_REPORT.md)。
 
 维护者见 [代码审查与发布门](docs/20-code-review-and-release-gates.md)，记录 PR head、测试合并提交与实际 main Push 的各自证据。
 
@@ -52,19 +58,19 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 
 在仓库根运行 `python -B tools/ci_tests.py workflow` 和 `python -B tools/ci_tests.py timeline`。第二条命令预检 FFmpeg 和 ffprobe。[安装与复验](docs/21-install-and-verify.md) 说明三平台的媒体工具安装和缺失影响。合成示例的逐步复验见 [示例说明](examples/synthetic-timeline/README.md#v2-候选与分镜)。
 
-[Python tests](.github/workflows/python-tests.yml) 是 CI 权威入口。它区分行为、集成、Schema 契约及文档检查。最低支持 Python 3.10。CI 配置覆盖 Linux/Windows 的 3.10、3.11、3.14。当前候选仅有 Windows Python 3.14.7 本机验证，托管矩阵未取得运行证据，3.12、3.13 本轮未实测。
+公开 v2 示例使用 440 Hz 合成音频、两条虚构字幕和两个镜头（共 90 帧），验证候选时间轴和分镜数据的生成与校验。部分 Skill 检查仅对文档做文本断言，例如 `video_reverse_analysis` 的检查不执行视频逆向分析。Workflow 测试结果仅覆盖套件中的检查项。
+
+[Python tests](.github/workflows/python-tests.yml) 是 CI 权威入口。它区分行为、集成、Schema 契约及文档检查。最低支持 Python 3.10。v0.2.0 对应提交 36f0474db20396773c93b3e973891d7194e8e5e2 的 [main Push 运行 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) 通过全部六项托管作业，覆盖 Ubuntu 24.04 和 Windows Server 2022 上的 Python 3.10、3.11、3.14。Python 3.12、3.13 不在该矩阵中。
 
 ## 当前边界
 
-当前为工程审查候选。推荐版本仅允许三种状态：① 有正式 Release；② 无 Release，但存在符合公开条件并经维护者接受的推荐 Commit；③ 两者皆无时明确标注“暂无推荐版本”。本仓库当前尚无正式 Release 或经维护者接受的推荐 Commit，故标注“暂无推荐版本”。使用前可自行固定所审查的提交，但不得将其称为项目推荐版本；后续按治理规范列出最近三个正式版本及唯一推荐版本。
-
-Timeline Engine 的测试使用合成数据。已有样片使用历史配置和 JavaScript 接口，不能直接视为与新引擎兼容；兼容适配不在本仓库候选的当前范围。本仓库不包含私人样片或第三方项目代码、素材，不提供 Asset Manager 或 Motion Engine。
+Timeline Engine 的测试使用合成数据。真实口播录音和长素材的公开端到端生产验证仍待完成。已有样片使用历史配置和 JavaScript 接口，与新引擎的兼容性需单独验证。本仓库不包含私人样片或第三方项目代码、素材，不提供 Asset Manager 或 Motion Engine。
 
 ## 许可证
 
 创作者已选择 [MIT License](LICENSE) 授权本仓库自有内容。版权署名为 `Copyright (c) 2026 Jared`。Python、FFmpeg/ffprobe 和仅链接的候选工具保留各自的许可证；详见 [第三方声明](THIRD_PARTY_NOTICES.md)。能力目录中 9 个项目已复核上游 README/许可证，另 11 个仍为候选；复核不代表已经在本工作流中实测。
 
-浏览器视觉验收和 Skill 官方校验仍未完成，详见 [最终发布报告](FINAL_RELEASE_REPORT.md)。
+浏览器视觉验收和 Skill 官方校验仍缺少公开验证证据。此前的验证范围见[历史发布报告](FINAL_RELEASE_REPORT.md)。
 
 ## Production approval boundary
 

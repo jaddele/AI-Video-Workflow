@@ -1,5 +1,6 @@
 """Validate the main Markdown storyboard table and optionally export shots.json."""
 import argparse
+import errno
 import json
 import os
 import re
@@ -203,6 +204,22 @@ def write_shots(destination, data, force=False):
             except FileExistsError as exc:
                 raise ValueError('shots.json already exists; use --check-output to verify, a new path '
                                  'to keep both versions, or --force to replace the derived file') from exc
+            except OSError as exc:
+                winerror = getattr(exc, 'winerror', None)
+                # Win32 ERROR_INVALID_FUNCTION (1) and ERROR_NOT_SUPPORTED (50).
+                if winerror in (1, 50) or (
+                        winerror is None and exc.errno in (errno.EOPNOTSUPP, errno.ENOTSUP)):
+                    detail = 'Hard-link publication is unsupported at this output location.'
+                elif winerror is None and exc.errno == errno.EPERM:
+                    # EPERM can indicate a permission restriction or lack of filesystem support.
+                    detail = ('Hard-link publication was denied at this output location. '
+                              'Check permissions and filesystem support.')
+                else:
+                    raise
+                raise ValueError(f'{detail} Output path is {destination}. '
+                                 'Choose a local output directory on a filesystem that supports hard links, '
+                                 'such as NTFS or ext4. Use --force only when you intend to allow replacing '
+                                 'an existing output.') from exc
 
 
 def main():

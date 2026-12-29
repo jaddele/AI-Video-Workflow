@@ -286,6 +286,7 @@ class ReliabilityTests(unittest.TestCase):
                    '--candidate', str(self.candidate()), '--lock-id', 'L01', '--fps', '30']
         subprocess.run(command + ['--output', str(destination)], check=True, capture_output=True)
         saved = destination.read_bytes()
+        saved_stat = destination.stat()
         data = json.loads(saved)
         active = [shot for shot in data['shots'] if shot['start_frame'] <= 33 < shot['end_frame']]
         cues = {cue['sourceCueId']: cue['text'] for cue in self.scene()['cues']}
@@ -293,11 +294,16 @@ class ReliabilityTests(unittest.TestCase):
                          [('S02', ['Second'])])
         check = command + ['--check-output', str(destination)]
         subprocess.run(check, check=True, capture_output=True)
+        self.assertEqual(destination.read_bytes(), saved)
+        self.assertEqual(destination.stat().st_mtime_ns, saved_stat.st_mtime_ns)
+        self.assertEqual(destination.stat().st_ino, saved_stat.st_ino)
         self.set_board([('S01', 0, 1100, 'C0017'), ('S03', 1100, 2001, 'C0043')])
         result = subprocess.run(check, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('Stale or incompatible shots.json', result.stderr)
         self.assertEqual(destination.read_bytes(), saved)
+        self.assertEqual(destination.stat().st_mtime_ns, saved_stat.st_mtime_ns)
+        self.assertEqual(destination.stat().st_ino, saved_stat.st_ino)
 
     def test_storyboard_rejects_gaps_overlap_duplicates_and_bad_cues(self):
         self.build()

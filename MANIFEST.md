@@ -49,8 +49,8 @@
 | `resources/capability-catalog.schema.json` | 本次新增的机器可读能力目录 JSON Schema |
 | `resources/failure-memory.schema.json` | 本机私有项目记忆与失败经验的 JSON Schema；实际记录不进入仓库 |
 | `resources/personal-memory-integration.schema.json` | 公开数据或接口 Schema |
-| `resources/production-cost-ledger-v1.schema.json` | 1.0.0 仅更新 `$id`，保留历史验证规则；当前 Schema 和模板为 2.0.0，版本选择及迁移说明见 `docs/05-cost-and-permission.md` |
-| `resources/production-cost-ledger.schema.json` | 1.0.0 仅更新 `$id`，保留历史验证规则；当前 Schema 和模板为 2.0.0，版本选择及迁移说明见 `docs/05-cost-and-permission.md` |
+| `resources/production-cost-ledger-v1.schema.json` | 历史兼容 Schema，适用于 `ledger_version` 为 `1.0.0` 的旧账本，保留原验证规则。见[版本选择及迁移说明](docs/05-cost-and-permission.md)。 |
+| `resources/production-cost-ledger.schema.json` | 当前 Schema，新账本使用此 Schema，`ledger_version` 为 `2.0.0`。 |
 | `resources/project-memory.schema.json` | 本机私有项目记忆与失败经验的 JSON Schema；实际记录不进入仓库 |
 | `resources/shots.schema.json` | 派生分镜 JSON 的 v1/v2 结构契约 |
 | `resources/timeline-lock-approval.schema.json` | Timeline Lock 批准侧车结构 |
@@ -73,7 +73,7 @@
 | `templates/TOOL_PLAN.md` | 设计包 v0.2 的锁定、工具和权利登记模板 |
 | `templates/VIDEO_BRIEF.md` | 设计包 v0.2 的选题、口播、美术、分镜和审片模板 |
 | `templates/personal-memory-integration.example.yaml` | 制作或治理模板，填写后的项目记录属于项目目录 |
-| `templates/production-cost-ledger.template.json` | 1.0.0 仅更新 `$id`，保留历史验证规则；当前 Schema 和模板为 2.0.0，版本选择及迁移说明见 `docs/05-cost-and-permission.md` |
+| `templates/production-cost-ledger.template.json` | 当前 `2.0.0` 空白账本模板，与 `resources/production-cost-ledger.schema.json` 配套使用。 |
 | `tests/test_capability_discovery.py` | 发现器单元测试，使用模拟 HTTP 响应、临时缓存和临时私有记忆，不访问真实网络 |
 | `tests/test_capability_search.py` | 能力检索器单元测试，使用临时合成目录和仓库目录样例 |
 | `tests/test_ci_tests.py` | FFmpeg/ffprobe 缺失时阻止测试发现的回归 |

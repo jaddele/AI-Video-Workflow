@@ -1,12 +1,16 @@
 # 开源工具资源地图与能力目录
 
-本页是人工阅读入口。机器可读目录位于 `resources/capability-catalog.json`，字段定义见同目录的 `capability-catalog.schema.json`。
+本页是[能力目录](../resources/capability-catalog.json)的人工阅读入口，字段定义见 [JSON Schema](../resources/capability-catalog.schema.json)。
 
 ## 目录定位
 
-能力目录用于减少 Agent 每次从零搜索、筛选和重复评估的成本。它是候选资源索引，不是安装清单、可信名单或自动执行许可。目录中的记录可能过期；检索结果必须结合当前任务重新判断。
+能力目录是小规模、人工维护的候选资源索引，用于缩小选型范围。它只覆盖部分开源工具，不提供质量排名。记录可能过期，收录不代表经过实际运行。安装或投入生产前，应结合当前任务核对许可、依赖和运行条件。
 
-首版目录从本页原有候选项目转录而来，保留来源说明。2026-12-17 已对其中 6 个核心项目复核上游 README、许可证文件和仓库元数据；其余 11 个仍为候选。**复核只代表完成资料审阅，不代表已经安装或在本工作流中实测。** 不得把仓库许可证等同于其全部依赖、模型、字体或素材的许可证。
+当前目录共 **20 条记录**，首版沿用了本页的候选项目及来源说明。首批 6 个核心项目和后续 3 个音频分析与音效设计项目均完成了上游资料复核，合计 9 条 `reviewed`。其余 11 条为 `candidate`。最近一次资料复核日期为 2026-12-17。
+
+- 项目评估（`review.status`）有 9 条 `reviewed`、11 条 `candidate`，`tested`、`recommended`、`deprecated` 和 `rejected` 均为 0 条。
+- 许可证核验（`license.status`）有 9 条 `verified`、10 条 `unverified`、1 条 `custom`、0 条 `unknown`。
+- **工作流实测记录为 0 条**，即没有记录的 `review.tested_in_workflow` 为 `true`。
 
 ## 本地检索与 GitHub 发现
 
@@ -45,24 +49,41 @@ python tools/capability_search.py "video rendering" --json
 
 1. **只运行一次入口命令**：从任务提炼 2–5 个能力关键词，运行 `python tools/capability_discovery.py "<concise task keywords>"`。该命令已经包含本地检索和必要时的 GitHub 搜索；不要随后再用浏览器或其他 GitHub 搜索重复查询。
 2. **先看短结果**：默认最多返回 5 个仓库摘要。只根据用途、语言、Stars、最近推送、许可证声明和主题标签做初筛，不要把搜索结果当成质量排名。
-3. **复用已有复核**：本地记录若为 `reviewed` 且 `reviewed_at` 在 90 天内，先复用已有结论；不要每次重新抓 README/LICENSE。只有任务涉及未覆盖的 API/安装细节、上游出现重大变化或记录超过 90 天时，才针对性复核。
+3. **复用已有复核**：`reviewed` 记录的 `review.last_reviewed` 在 90 天内时，可复用已有资料结论。上游发生重大变化时应提前复核，超过 90 天应重新检查相关信息。任务涉及尚未覆盖的 API 或安装细节时，针对性补查。
 4. **只深读新候选前 1–3 个**：打开入选仓库 README、LICENSE 和必要的安装/依赖文档。若没有明显候选，先调整关键词，不要扫描整个仓库或逐个抓取全部文件。
 5. **检查许可与风险**：区分仓库许可证与第三方素材/模型/字体条款。没有明确许可证的代码不得默认可自由复用。
-6. **小范围试验**：在隔离或项目局部环境中验证安装、运行、输出质量、性能和兼容性。未验证前不得把候选标记为推荐。
-7. **更新目录**：只有在有证据时才更新状态、版本、许可证核验日期、测试结果和替代关系。
+6. **小范围试验**：在隔离或项目局部环境中验证安装、运行、输出质量、性能和兼容性。从 `reviewed` 升级为 `tested` 时，须记录实际运行的环境、任务和证据。从 `tested` 升级为 `recommended` 时，须记录适用的任务范围和通过的验证结果。
+7. **更新目录**：分别记录许可证核验和工作流运行测试，两者不能互相替代。根据证据更新状态、版本、许可证核验日期、测试结果和替代关系。
 
 ## 状态定义
+
+### 项目评估（`review.status`）
+
+这个字段记录项目的整体评估进度。
 
 | 状态 | 含义 |
 |---|---|
 | `candidate` | 已收录，尚未完成当前任务所需的评估 |
-| `reviewed` | 已阅读当前文档、维护情况和许可信息，但尚未在目标工作流中验证 |
+| `reviewed` | 已审阅上游文档、维护情况和许可信息，工作流实测需另有证据 |
 | `tested` | 已在明确环境和任务中实际运行，并记录证据 |
 | `recommended` | 在特定任务范围内通过验证，可优先考虑；不是所有场景的通用最佳选择 |
 | `deprecated` | 有替代或维护/兼容性原因，不建议新项目采用 |
 | `rejected` | 有明确理由不纳入当前能力集合 |
 
 状态不是永久属性。版本、许可证、维护情况和项目目标变化时，应重新审查。
+
+### 许可证核验（`license.status`）
+
+这个字段单独记录许可证资料的核验情况。
+
+| 状态 | 含义 |
+|---|---|
+| `verified` | 已检查相应的上游许可证文本 |
+| `unverified` | 尚未完成许可证核验 |
+| `custom` | 存在自定义条款 |
+| `unknown` | 无法确认许可证情况 |
+
+`license.status = verified` 的证据范围仅限所查阅的许可证文本。安装、实际运行和生产适用性均需另行验证。依赖及具体二进制构建的许可证，以及模型、字体、素材和示例资源的授权，也需分别核对。
 
 ## 首批上游复核（2026-12-17）
 
@@ -77,7 +98,7 @@ python tools/capability_search.py "video rendering" --json
 | WhisperX | BSD-2-Clause；观察到发布版 v3.8.6 | 依赖、模型和 CUDA 环境较重，不应作为轻量默认依赖 |
 | Three.js | MIT；观察到发布版 r187 | 完整历史仓库较大；只需要运行库时优先评估 npm 包，不要默认克隆完整历史 |
 
-机器目录中的 `upstream` 保存默认分支、最近推送时间、发布快照、仓库许可证元数据和核验日期；`review.evidence` 保存复核结论。许可证的 `verified` 仅表示已检查相应上游许可证文本，不覆盖第三方依赖、模型、素材或具体二进制构建。
+机器目录中的 `upstream` 保存默认分支、最近推送时间、发布快照、仓库许可证元数据和核验日期。`review.evidence` 保存复核证据。
 
 ## 目录字段
 
@@ -101,16 +122,10 @@ python tools/capability_search.py "video rendering" --json
 
 | 项目 | 适用能力 | 当前判断 |
 |---|---|---|
-| [librosa](https://github.com/librosa/librosa) | 音频特征、onset、tempo/beat tracking、频谱分析 | 首选底层分析候选；ISC，发布活跃。可帮助找节奏锚点，但不会判断音乐叙事适配或自动设计混音。 |
+| [librosa](https://github.com/librosa/librosa) | 音频特征、onset、tempo/beat tracking、频谱分析 | 底层分析候选，采用 ISC 许可证，发布活跃。可帮助找节奏锚点，但不会判断音乐叙事适配或自动设计混音。 |
 | [All-In-One](https://github.com/mir-aidj/all-in-one) | BPM、beat/downbeat、intro/verse/chorus 等结构标签 | 只在确实需要段落标签时评估；MIT，但依赖 PyTorch、NATTEN、Demucs 等，且上游最近提交较早，不作为默认依赖。 |
 | [foley](https://github.com/reeleehq/foley) | 按叙事语境检索、索引、筛选和编排音效，支持 MCP/CLI | 方向最贴近 SFX 自动化痛点；MIT，近期仍在开发，但版本号和社区采用度显示仍属早期。先隔离验证检索/编排，默认关闭生成和付费后端。 |
 
 Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；在明确接受该许可义务前，不作为默认候选。Freesound API 可用于搜索声音及元数据，但需 API key，素材许可与商业用途必须逐条核验。
 
-本工作流当前采用轻量路线：FFmpeg/ffprobe 负责媒体、响度、峰值、裁切与混音；需要节拍/频谱特征时再引入 librosa；需要语义化音效检索时再对 foley 做隔离验证。不要为了“自动化”一次安装全部工具。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。
-
-## 当前首批候选
-
-目前目录共 20 项，其中 9 项已完成上游资料复核（`reviewed`），11 项仍为 `candidate`；没有项目被标记为 `tested` 或 `recommended`。详细记录、检索标签和来源见 [机器可读能力目录](../resources/capability-catalog.json)。
-
-后续应按实际生产任务逐项复核，而不是一次性追求目录数量。优先补齐最常用的动画、音视频处理、音频分析、字幕、素材检索和平台发布相关能力。
+本工作流以 FFmpeg/ffprobe 处理媒体、响度、峰值、裁切与混音。需要节拍或频谱特征时再评估 librosa，需要语义化音效检索时再对 foley 做隔离验证。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。

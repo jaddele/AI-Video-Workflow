@@ -4,7 +4,7 @@
 
 ## 依赖
 
-- 最低支持 Python 3.10，使用标准库。CI 配置覆盖 Linux/Windows 的 3.10、3.11、3.14，当前候选仅有 Windows Python 3.14.7 本机验证，托管矩阵及 3.12、3.13 本轮未实测。见[安装与复验](../docs/21-install-and-verify.md)。
+- 最低支持 Python 3.10，使用标准库。v0.2.0 的 [GitHub Actions 运行 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) 在 Ubuntu 24.04 和 Windows Server 2022 上分别通过 Python 3.10、3.11、3.14 的测试。Python 3.12、3.13 不在该矩阵中。测试使用合成数据，真实素材端到端生产验证需另行完成。见[安装与复验](../docs/21-install-and-verify.md)。
 - 已安装并在 PATH 中可调用的 `ffmpeg` 和 `ffprobe`。不需要安装 Python 包。FFmpeg 支持的音频格式可作为输入，取第一条音频流；输出为 PCM 16-bit WAV，保留输入的声道和采样率。
 - 为获得可逐字节复现的输出和 `--check` 结果，请固定 FFmpeg 版本及构建；不同版本的解码或 WAV 元数据可能不同。
 

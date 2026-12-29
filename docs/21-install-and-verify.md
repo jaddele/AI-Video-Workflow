@@ -2,7 +2,7 @@
 
 ## Python 版本
 
-最低支持版本为 Python 3.10。候选的 GitHub Actions 配置在 Ubuntu 24.04 和 Windows Server 2022 上计划运行 Python 3.10、3.11、3.14。当前候选有 Windows Python 3.14.7 本机证据，托管六格未取得运行证据。Python 3.12、3.13 未纳入该矩阵，本轮也未实测。运行命令应使用 Python 3，Unix 系统通常用 `python3`。下文以 `python` 代表已选的解释器。
+最低支持版本为 Python 3.10。v0.2.0 对应的 [GitHub Actions 运行 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) 在 Ubuntu 24.04 和 Windows Server 2022 上分别通过 Python 3.10、3.11、3.14 的测试，共六项作业。Python 3.12、3.13 不在该矩阵中。运行命令应使用 Python 3，Unix 系统通常用 `python3`。下文以 `python` 代表已选的解释器。
 
 Python 负责配置、时基、验证和调用媒体进程。FFmpeg 与 ffprobe 是两个外部命令，与 Python 独立安装。Python 包或虚拟环境不会提供这两个二进制。工程需要它们生成或校验媒体、运行 Timeline 全套集成测试和 v1/v2 合成示例。缺少媒体工具时，Workflow 测试、公开文档和独立的 Markdown/Schema 审查仍可运行。精确字节复验需固定 FFmpeg 的版本、构建与参数。
 
@@ -27,6 +27,8 @@ ffprobe -version
 
 需要长期使用时，可把同一个 `bin` 目录添加到 Windows 用户 PATH，然后新开终端。使用旧基线时，应取得当时的构建并验证完整版本，当前下载版本不保证相同。
 
+普通权限下，创建测试用的文件或目录符号链接可能报 `WinError 1314`，表示当前进程缺少创建符号链接所需的权限。相关 Timeline 用例调用 `skipTest`，跳过的方法或子测试不计入 PASS。若系统已启用 Windows 开发者模式，或终端具备创建符号链接的权限，可重跑 `python -B tools/ci_tests.py timeline`，以输出中的跳过记录确认实际覆盖范围。参见 [Python 符号链接权限说明](https://docs.python.org/3.14/library/os.html#os.symlink)。
+
 ## Linux
 
 Debian 或 Ubuntu 用发行版包管理器安装。Ubuntu 24.04 如查不到 `ffmpeg`，请检查该系统是否启用了 Universe 软件源。包使用管理员权限安装。[Ubuntu 软件包](https://packages.ubuntu.com/noble/ffmpeg)
@@ -50,7 +52,7 @@ ffmpeg -version
 ffprobe -version
 ```
 
-依赖就绪后，从仓库根运行 `python -B tools/ci_tests.py workflow` 和 `python -B tools/ci_tests.py timeline`。安装步骤依据官方资料核对，本轮未在 Linux 或 macOS 安装软件。
+依赖就绪后，从仓库根运行 `python -B tools/ci_tests.py workflow` 和 `python -B tools/ci_tests.py timeline`。安装步骤依据官方资料整理。托管 CI 覆盖 Ubuntu 和 Windows。macOS 安装与运行尚未取得同等复验证据。
 
 ## Skill 的安装、发现与激活
 
