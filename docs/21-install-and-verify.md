@@ -27,6 +27,8 @@ ffprobe -version
 
 需要长期使用时，可把同一个 `bin` 目录添加到 Windows 用户 PATH，然后新开终端。使用旧基线时，应取得当时的构建并验证完整版本，当前下载版本不保证相同。
 
+普通权限下，创建测试用的文件或目录符号链接可能报 `WinError 1314`，表示当前进程缺少创建符号链接所需的权限。相关 Timeline 用例调用 `skipTest`，跳过的方法或子测试不计入 PASS。若系统已启用 Windows 开发者模式，或终端具备创建符号链接的权限，可重跑 `python -B tools/ci_tests.py timeline`，以输出中的跳过记录确认实际覆盖范围。参见 [Python 符号链接权限说明](https://docs.python.org/3.14/library/os.html#os.symlink)。
+
 ## Linux
 
 Debian 或 Ubuntu 用发行版包管理器安装。Ubuntu 24.04 如查不到 `ffmpeg`，请检查该系统是否启用了 Universe 软件源。包使用管理员权限安装。[Ubuntu 软件包](https://packages.ubuntu.com/noble/ffmpeg)

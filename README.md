@@ -58,11 +58,13 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 
 在仓库根运行 `python -B tools/ci_tests.py workflow` 和 `python -B tools/ci_tests.py timeline`。第二条命令预检 FFmpeg 和 ffprobe。[安装与复验](docs/21-install-and-verify.md) 说明三平台的媒体工具安装和缺失影响。合成示例的逐步复验见 [示例说明](examples/synthetic-timeline/README.md#v2-候选与分镜)。
 
+公开 v2 示例使用 440 Hz 合成音频、两条虚构字幕和两个镜头（共 90 帧），验证候选时间轴和分镜数据的生成与校验。部分 Skill 检查仅对文档做文本断言，例如 `video_reverse_analysis` 的检查不执行视频逆向分析。Workflow 测试结果仅覆盖套件中的检查项。
+
 [Python tests](.github/workflows/python-tests.yml) 是 CI 权威入口。它区分行为、集成、Schema 契约及文档检查。最低支持 Python 3.10。v0.2.0 对应提交 36f0474db20396773c93b3e973891d7194e8e5e2 的 [main Push 运行 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) 通过全部六项托管作业，覆盖 Ubuntu 24.04 和 Windows Server 2022 上的 Python 3.10、3.11、3.14。Python 3.12、3.13 不在该矩阵中。
 
 ## 当前边界
 
-Timeline Engine 的测试使用合成数据，公开可复现的真实素材端到端生产验证仍待完成。已有样片使用历史配置和 JavaScript 接口，与新引擎的兼容性需单独验证。本仓库不包含私人样片或第三方项目代码、素材，不提供 Asset Manager 或 Motion Engine。
+Timeline Engine 的测试使用合成数据。真实口播录音和长素材的公开端到端生产验证仍待完成。已有样片使用历史配置和 JavaScript 接口，与新引擎的兼容性需单独验证。本仓库不包含私人样片或第三方项目代码、素材，不提供 Asset Manager 或 Motion Engine。
 
 ## 许可证
 
