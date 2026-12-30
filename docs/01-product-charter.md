@@ -1,11 +1,15 @@
-# 项目总纲
+<a id="项目总纲"></a>
+# Product charter
 
-本仓库提供从选题到审片的可调整流程、模板和时间轴工具，帮助创作者、制片、导演与审查者协作。它不是一键出片系统，也不要求固定题材、工具或视觉结构。
+> English (canonical) | [简体中文](zh-CN/01-product-charter.md)
 
-以内容、受众和创作者的判断为先；根据每期需要选择实拍、录屏、插画、图形、动画或它们的组合。事实核验、素材授权、成本与可复现性贯穿制作。创作者决定脚本、美术、关键候选及发布。
+This repository provides an adaptable process, templates and timeline tools from topic selection through review, helping Creators, Producers, Directors and Reviewers collaborate. It is not a one-click video production system and does not require a fixed topic, toolset or visual structure.
 
-已有能力包括文档模板和 Timeline Engine；其他引擎、自动质量检查、资产管理和自动发布均不是本仓库已经实现的功能。无需使用 AI 生成画面或付费服务才能采用本工作流。
+Content, audience and the Creator's judgement come first. Choose live action, screen recordings, illustration, graphics, animation or a combination for each episode. Fact-checking, asset authorization, cost and reproducibility apply throughout production. The Creator decides on the script, art direction, key candidates and publication.
 
-## 公共生产与长期治理
+Implemented capabilities include documentation templates and Timeline Engine. Other engines, automated quality checks, asset management and automatic publishing are not implemented features of this repository. Adopting this workflow does not require AI-generated visuals or paid services.
 
-本仓库是所有用户的默认生产入口，维护通用方法、Skills、模板、工程工具与契约。没有私人仓库也可独立制作。用户可按[接入契约](19-personal-memory-integration.md)授权私人远端，偏好、项目历史和复盘证据由私人仓库独立维护。授权维护者可从实践中提炼通用方法，经去重、脱敏、验证和审查后公开贡献。版本与发布门禁见[治理规范](18-knowledge-evolution-governance.md)。
+<a id="公共生产与长期治理"></a>
+## Public production and long-term governance
+
+This repository is the default production entry point for all users and maintains general methods, Skills, templates, engineering tools and contracts. Production can proceed independently without a private repository. Users may authorize a private remote under the [integration contract](19-personal-memory-integration.md); preferences, project history and retrospective evidence are maintained independently by that private repository. Authorized maintainers may extract general methods from practice and contribute them publicly after deduplication, sanitization, validation and review. See [governance](18-knowledge-evolution-governance.md) for version and release gates.

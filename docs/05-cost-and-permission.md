@@ -1,95 +1,107 @@
-# 05｜成本、权限与安全策略
+<a id="05成本权限与安全策略"></a>
+# 05 | Cost, permission and safety policy
 
-## 成本原则
-先用已有工具，再增加依赖；先做低成本预览，再做完整渲染。成本包括 API、Agent Token、依赖下载、模型权重、GPU/CPU 时间、渲染时间和返工成本。
+> English (canonical) | [简体中文](zh-CN/05-cost-and-permission.md)
 
-免费开源代码不代表整个工作流没有成本；模型、字体、音乐、素材、云服务和托管服务可能有独立条款或费用。
+<a id="成本原则"></a>
+## Cost principles
+Use existing tools before adding dependencies; make low-cost previews before full rendering. Cost includes APIs, agent tokens, dependency downloads, model weights, GPU/CPU time, rendering time and rework.
 
-## 工具使用和审批边界
+Free open-source code does not make the entire workflow free of cost. Models, fonts, music, assets, cloud services and hosting may have separate terms or fees.
 
-用 [工具计划模板](../templates/TOOL_PLAN.md) 写入本期 `tool-plan.md`。阶段确认和操作授权分别记录。创作者可以在同一次回复中明确给出两者，说明覆盖的候选、操作及限额。超出范围或改用需要新权限的路径时另行确认。
+<a id="工具使用和审批边界"></a>
+## Tool use and approval boundaries
 
-可自主：
-- 搜索 GitHub 项目与官方文档。
-- 阅读 README、源码、示例和许可证。
-- 比较 Skills、引擎和依赖。
-- 提出工具组合与成本估算。
-- 在约定工作区内，用已安装的本地工具做文档准备、版本检查和针对工程的只读检查。执行前核对调用是否可能触发安装、联网下载、外部上传或全局修改。
-- 在当前阶段已确认且工具计划已获批准时，在约定的输出规格、耗时、磁盘及费用范围内执行本地样片和全片预览。记录实际耗时、输出路径和新产生的费用。
-- 在当前项目工作区内创建和修改本项目文件。
+Create the episode's `tool-plan.md` with the [tool plan template](../templates/TOOL_PLAN.md). Record stage confirmation and operation authorization separately. The Creator may explicitly grant both in one response, identifying candidates, operations and limits covered. Obtain separate confirmation for work outside that scope or a route needing new permissions.
 
-必须事先征求创作者同意：
-- 安装、升级新依赖或改变全局环境，包括命令自动安装、拉取浏览器或初次下载运行时。
-- 下载大型模型权重或素材包。
-- 调用任何付费 API、云端生成或订阅服务。
-- 按最终规格渲染母版，以及大规模、高分辨率、长时间渲染或超出已获批预览限额的操作。最终规格渲染在全片预览通过后开始。
-- 修改工具的用户级配置、插件、Hook、PATH 或系统设置。
-- 删除或覆盖用户原始素材。
-- 向远程仓库推送、发布 Release 或上传个人素材。
+Autonomous actions allowed:
+- Search GitHub projects and official documentation.
+- Read READMEs, source code, examples and licenses.
+- Compare Skills, engines and dependencies.
+- Propose tool combinations and cost estimates.
+- Within the agreed workspace, use installed local tools for documentation preparation, version checks and project-specific read-only checks. Before execution, check whether a call may trigger installation, network downloads, external uploads or global changes.
+- When the current stage is confirmed and the tool plan approved, run local samples and full previews within agreed output specifications, time, disk and cost limits. Record actual elapsed time, output paths and new costs.
+- Create and edit this project's files within its current workspace.
 
-禁止：
-- 为完成任务关闭安全沙盒或使用不必要的管理员提权。
-- 读取、打印或上传密钥、凭据、auth 文件。
-- 未经许可使用来历不明的字体、音乐、图片、视频和模型。
-- 把估算数据伪装成实测数据。
+Prior Creator consent is required for:
+- Installing or upgrading dependencies or changing the global environment, including automatic installs, browser retrieval and first-time runtime downloads.
+- Downloading large model weights or asset packages.
+- Calling any paid API, cloud generation or subscription service.
+- Rendering a master at final specifications; large, high-resolution or long-running renders; or operations exceeding approved preview limits. Final-specification rendering starts after full-preview acceptance.
+- Changing user-level tool configuration, plugins, Hooks, PATH or system settings.
+- Deleting or overwriting original user assets.
+- Pushing to remote repositories, publishing Releases or uploading personal assets.
 
-已安装的 HyperFrames 优先使用固定版本的本地 CLI。预先登记浏览器、FFmpeg/FFprobe、缓存和写入目录。若检查发现缺项或命令可能自动获取依赖，暂停依赖该工具的操作并在工具计划写下影响与可继续的低成本步骤。云端 Studio、生成服务和付费 API 分别作为需授权的选项。
+Prohibited:
+- Disabling the safety sandbox or using unnecessary administrator elevation to complete a task.
+- Reading, printing or uploading keys, credentials or auth files.
+- Using fonts, music, images, video or models of unknown provenance without permission.
+- Presenting estimates as measurements.
 
-## 审批记录
+For an installed HyperFrames, prefer its pinned local CLI. Register the browser, FFmpeg/FFprobe, cache and write directories in advance. If a check finds missing components or a command may automatically acquire dependencies, pause operations dependent on that tool and record the impact and independent low-cost steps in the tool plan. Treat cloud Studio, generation services and paid APIs as separately authorized options.
 
-提交原因、具体命令或操作、工具版本、目标阶段与候选、写入及下载路径、预计下载和磁盘用量、单次耗时、外部费用上限与币种、低成本回退和清理方式。把创作者的决定、日期、出处与授权范围留在 `tool-plan.md`。没有数值的估算可标「待测」，需要上限的操作须先由创作者明确上限。候选版本或环境改变时核对原批准的覆盖范围。本地渲染、云端调用、购买与发布均按各自授权范围执行。
+<a id="审批记录"></a>
+## Approval records
 
-## 默认低成本策略
-- 默认本地代码动画与现有素材。
-- 优先 SVG、CSS、Canvas、HTML 和可复用矢量资产。
-- 样片采用 5–10 秒代表镜头或片段。低分辨率和 30 fps 是建议起点，画幅沿用本期 Brief。MVP 以新增外部支出 ¥0 为目标，实际限额由创作者确认。
-- 不需要空间镜头时不加载 Three.js。
-- 不需要大量 2D sprite 时不加载 PixiJS。
-- 不需要角色表演时不引入角色骨骼系统。
-- 不为每期视频重新下载模型。
-- 对剪映导出的配音时间标签优先直接使用。
-- 复用音乐/音效前检查授权，不默认生成新音乐。
+Submit the reason, specific command/operation, tool version, target stage and candidate, write/download paths, expected download/disk use, time per run, external cost cap and currency, low-cost fallback and cleanup method. Preserve the Creator's decision, date, source and scope in `tool-plan.md`. An estimate without a number may be marked “to be measured”; operations requiring a cap need an explicit Creator-set limit first. When candidates or environments change, check the original approval's coverage. Local rendering, cloud calls, purchases and publication each follow their own authorization scope.
 
-## 本机项目记忆的隐私边界
+<a id="默认低成本策略"></a>
+## Default low-cost strategy
+- Default to local code animation and existing assets.
+- Prefer SVG, CSS, Canvas, HTML and reusable vector assets.
+- Use a representative 5–10 second shot or segment for the sample. Low resolution and 30 fps are suggested starting points; use the episode Brief's aspect ratio. The MVP targets ¥0 in additional external spending; the Creator confirms actual limits.
+- Do not load Three.js when spatial shots are unnecessary.
+- Do not load PixiJS when large numbers of 2D sprites are unnecessary.
+- Do not introduce character rigging when character performance is unnecessary.
+- Do not download models again for every episode.
+- Prefer direct use of narration time labels exported from 剪映.
+- Check rights before reusing music/SFX; do not generate new music by default.
 
-单独授权的本机项目与失败缓存默认保存在被 Git 忽略的 `.workflow-memory/`，不随仓库提交或推送。不要将密码、Token、Cookie、密钥、个人身份号码、私人录音/视频或完整聊天记录写入记忆。只保存必要的项目决定、简短经验、可复现故障、验证状态和来源。若 Agent 想保存个人偏好或可能影响未来选择的长期信息，应先取得创作者明确授权。记忆目录是本地工作数据，不提供自动同步或备份。
+<a id="本机项目记忆的隐私边界"></a>
+## Privacy boundaries for local project memory
 
-## 实验数据口径
-文件字节数不等于 Token；工具返回文本大小不等于模型输入 Token；单次请求 Token 不等于整个会话 Token；插件自报 kept out 不等于套餐额度节省。对比实验必须记录模型、推理强度、会话边界、工具调用、Token 口径和异常。
+Separately authorized local project/failure caches default to Git-ignored `.workflow-memory/` and are not committed or pushed with the repository. Do not store passwords, Tokens, Cookies, keys, personal identity numbers, private recordings/video or full chat histories in memory. Store only necessary project decisions, brief lessons, reproducible failures, verification status and provenance. Obtain explicit Creator authorization before saving personal preferences or long-term information that may influence future choices. The memory directory is local working data, without automatic synchronization or backup.
 
-## 单期制作成本账本
+<a id="实验数据口径"></a>
+## Experimental measurement definitions
+File bytes are not tokens; returned tool text size is not model input tokens; one request's tokens are not the whole session's tokens; a plugin's self-reported “kept out” is not subscription quota savings. Comparative experiments must record model, reasoning effort, session boundaries, tool calls, token definitions and anomalies.
 
-每期从 [空白模板](../templates/production-cost-ledger.template.json) 建立一份主账本，按 [Schema](../resources/production-cost-ledger.schema.json) 追加阶段记录。仓库内的私有存放位置为 `.workflow-memory/production-cost-ledger/<project_id>.json`，沿用 Git 忽略规则；也可使用仓库外的私有项目目录。同一期只选一个位置。真实账本、额度截图和账单保持 PRIVATE / LOCAL ONLY，不提交到公开仓库，证据栏只保留必要的私有引用。预算与估算留在工具计划。账本用 `UNKNOWN` 表示缺证，实测为零才填 `0`。空数组表示尚无条目。
+<a id="单期制作成本账本"></a>
+## Episode production cost ledger
 
-| 维度 | 计量口径 |
+Create one primary ledger per episode from the [blank template](../templates/production-cost-ledger.template.json), appending stage records under the [Schema](../resources/production-cost-ledger.schema.json). Its in-repository private location is `.workflow-memory/production-cost-ledger/<project_id>.json`, covered by existing Git ignore rules; a private project directory outside the repository is also allowed. Choose one location per episode. Actual ledgers, quota screenshots and bills remain PRIVATE / LOCAL ONLY and must not enter the public repository; evidence fields retain only necessary private references. Budgets and estimates belong in the tool plan. Use `UNKNOWN` for missing evidence; write `0` only for a measured zero. Empty arrays mean no entries yet.
+
+| Dimension | Measurement definition |
 | --- | --- |
-| AI 资源 | 按阶段、角色和模型记录请求数、输入、输出和缓存 Token。来源注明会话范围、缓存是否已计入输入；已计入的缓存不得再加。 |
-| 人力与时间 | 按角色登记带时区的起止、主动分钟、机器执行秒数和等待秒数。同一人或同一资源的重叠时间窗口只计一次，同一机器作业去重。阶段墙钟用时间区间衡量，人力、机器时间和等待独立汇总。 |
-| 返工与沟通 | 记录问题 ID、首次发现与预计可发现的阶段。区分创意修改、技术重试、质量缺陷修复及创作者批准的范围变更。一次集中反馈或成组交接各计一个批次。多条消息或跨问题引用同一批次不重复累计。返工用时已归入人力或机器时间时不再叠加。 |
-| 生产资源 | 复用现有作业日志，记录尝试数、渲染命令墙钟、退出码、QA、运行目录采样峰值、下载量、依赖和费用。按作业 ID 或证据路径去重。卷余量、目录峰值和实际删除字节分别计量。 |
+| AI resources | Record request counts, input/output/cache tokens by stage, role and model. State session scope and whether cache is included in input; do not add already-included cache again. |
+| People and time | Record timezone-qualified start/end, active minutes, machine execution seconds and waiting seconds by role. Count overlapping windows for the same person/resource only once; deduplicate the same machine job. Measure stage wall time as time intervals and aggregate human, machine and waiting time separately. |
+| Rework and communication | Record issue ID, first discovery stage and earliest expected discovery stage. Distinguish creative changes, technical retries, quality-defect fixes and Creator-approved scope changes. One consolidated feedback set or grouped handoff counts as one batch; multiple messages or cross-issue references to that batch do not add counts. Do not add rework time again when included in human or machine time. |
+| Production resources | Reuse job logs to record attempts, render-command wall time, exit codes, QA, sampled peak working-directory size, downloads, dependencies and fees. Deduplicate by job ID or evidence path. Measure free volume space, directory peak and actually deleted bytes separately. |
 
-按账本内的 `ledger_version` 选择对应的 Schema。两个版本各有与文件位置一致的唯一 `$id`。版本缺失或未知时暂停该账本的校验，不猜测版本。
+Select the Schema from `ledger_version`. Each version has a unique `$id` matching its file location. If the version is missing or unknown, pause validation of that ledger; do not guess.
 
-- `1.0.0`：历史账本使用 [v1 Schema](../resources/production-cost-ledger-v1.schema.json)。仅更新 `$id`，保留原有验证规则和角色枚举。
-- `2.0.0`：新账本使用[当前 Schema](../resources/production-cost-ledger.schema.json)及上方空白模板。两个角色字段均使用 `CREATOR`、`PRODUCER`、`DIRECTOR`、`REVIEWER`。
+- `1.0.0`: historical ledgers use the [v1 Schema](../resources/production-cost-ledger-v1.schema.json). Only `$id` was updated; original validation rules and role enumeration remain.
+- `2.0.0`: new ledgers use the [current Schema](../resources/production-cost-ledger.schema.json) and the blank template above. Both role fields use `CREATOR`, `PRODUCER`, `DIRECTOR`, `REVIEWER`.
 
-不自动迁移。仅在另获授权后，先按 1.0.0 校验原件，再在副本中将 `ai_usage[].role` 与 `phase_time[].role` 的旧技术执行值 `EXECUTOR` 映射为 `PRODUCER`，其他角色不变。将副本的 `ledger_version` 改为 `2.0.0` 并复验。保留原始账本、历史证据和版本对应关系，不补造审查记录。
+Do not migrate automatically. Only after separate authorization, validate the original against 1.0.0, then map old technical execution value `EXECUTOR` to `PRODUCER` in `ai_usage[].role` and `phase_time[].role` in a copy; other roles remain unchanged. Set the copy's `ledger_version` to `2.0.0` and revalidate. Retain the original ledger, historical evidence and version mapping; do not invent review records.
 
-Reviewer 记录实际独立核验范围和用量。Director 记录本角色用量、审核及反馈。Producer 复用命令结果、磁盘采样和 QA，并记录本角色用量。Creator 确认本人主动时间、质量验收及可提供的额度证据。按阶段或重要异常补记，避免逐消息登记。
+The Reviewer records actual independent verification scope and usage. The Director records their usage, reviews and feedback. The Producer reuses command results, disk samples and QA and records their usage. The Creator confirms their active time, quality acceptance and available quota evidence. Add entries by stage or significant anomaly, avoiding per-message bookkeeping.
 
-- `VERIFIED`：平台计量、原始日志、实测或明确验收直接支持。
-- `RECONSTRUCTED`：从时间戳或日志按可核验口径重建，保留计算依据。
-- `INFERRED`：根据已有证据推断，单列解释，不计入实测总额。
-- `UNKNOWN`：证据不足。
+- `VERIFIED`: directly supported by platform metering, original logs, measurements or explicit acceptance.
+- `RECONSTRUCTED`: reconstructed from timestamps/logs under a verifiable definition, with calculation basis retained.
+- `INFERRED`: inferred from existing evidence; explain separately and exclude from measured totals.
+- `UNKNOWN`: insufficient evidence.
 
-历史项目只恢复可追溯数据。对比前核对任务范围、复杂度、交付规格、质量门和统计口径，差异未对齐时不推断效率变化。
+Recover only traceable data for historical projects. Before comparison, align task scope, complexity, delivery specifications, quality gates and measurement definitions; do not infer efficiency changes while differences remain unaligned.
 
-### Plus 周额度验证
+<a id="plus-周额度验证"></a>
+### Plus weekly quota validation
 
-若项目设置了私有周额度目标，分别记录实际计量项、起止读数、单位、重置窗口、窗口总额度、截取时间和证据。用同单位的可归因用量除以窗口总额度。剩余额度取期初减期末，累计用量取期末减期初。百分比读数以 100 为总额度。跨重置窗口或不同计量项分别判断。
+If the project sets a private weekly quota target, separately record actual metered items, beginning/end readings, units, reset window, total window allowance, capture time and evidence. Divide attributable usage by the window allowance in the same unit. For remaining quota, subtract the ending reading from the beginning; for cumulative usage, subtract the beginning from the ending. Percentage readings use 100 as the total allowance. Evaluate different reset windows or metered items separately.
 
-平台直接分项目时记 `DIRECT_PROJECT`。账户读数仅在同一独占窗口且无其他活动时可直接归因（`EXCLUSIVE_WINDOW`）。共享读数若只能提供包含取整误差的保守上界（`CONSERVATIVE_UPPER_BOUND`），上界不超过已确认的私有目标 才记 `PASS`，否则记 `UNKNOWN`。只有可归因的超额证据才记 `FAIL`。缺读数、归属或平台数据时记 `UNKNOWN`。模型用量及阶段预算可用于管理投入，不能换算成额度比例。
+Use `DIRECT_PROJECT` for platform-provided project attribution. Account readings are directly attributable only in the same exclusive window with no other activity (`EXCLUSIVE_WINDOW`). If shared readings yield only a rounding-inclusive conservative upper bound (`CONSERVATIVE_UPPER_BOUND`), mark `PASS` only when that bound does not exceed the confirmed private target; otherwise mark `UNKNOWN`. Only attributable evidence of excess supports `FAIL`. Missing readings, attribution or platform data mean `UNKNOWN`. Model usage and stage budgets can manage effort but cannot be converted into quota percentages.
 
-### 质量与净节省
+<a id="质量与净节省"></a>
+### Quality and net savings
 
-进程退出码和 QA 独立记录。最终分别登记内容、视觉、音频、技术和创作者验收的 `PASS`、`FAIL` 或 `UNKNOWN`。实际降低开发者或客户成本并维持约定质量，才支持长期采用。用同范围、同单位比较原方案和新方案，计入首次适配、后续维护、人力、AI、机器、返工及外部费用。不同单位分别呈现。人工以分钟计，经创作者另行确认标准后才折算金额。由 [复盘模板](../templates/RETROSPECTIVE.md) 引用账本关键结果。
+Record process exit codes and QA independently. Finally record `PASS`, `FAIL` or `UNKNOWN` separately for content, visuals, audio, technology and Creator acceptance. Long-term adoption requires an actual reduction in developer or client cost while maintaining agreed quality. Compare old and new approaches at equal scope and units, including initial adaptation, ongoing maintenance, human work, AI, machines, rework and external costs. Present unlike units separately. Count human work in minutes; convert to money only after separate Creator confirmation of the rate. Reference key ledger results from the [retrospective template](../templates/RETROSPECTIVE.md).

@@ -1,80 +1,91 @@
-# 13｜创作者口播风格档案
+<a id="13创作者口播风格档案"></a>
+# 13 | Creator narration style profile
 
-## 目标与边界
+> English (canonical) | [简体中文](zh-CN/13-creator-voice-profile.md)
 
-让口播稿保留创作者自己的表达习惯，同时适应不同主题和平台。风格档案是可选的轻量参考，不是人格分析、声音克隆，也不是把每篇旧文章都塞进模型上下文。
+<a id="目标与边界"></a>
+## Goal and boundaries
 
-**不开发专门的风格分析器。** 对本工作流而言，导演可借助获准的文本分析工具读取用户明确提供的文本、归纳表达特征并生成试写；更值得复用的做法，是把一次分析沉淀成简短、可人工修订的风格档案，后续只加载档案，不重复读取全部原文。
+Preserve the Creator's expression habits while adapting to topics and platforms. The style profile is an optional lightweight reference, not personality analysis, voice cloning or loading every old article into model context.
 
-## 三种使用方式
+**Do not develop a dedicated style analyzer.** In this workflow, the Director can use authorized text-analysis tools to read explicitly supplied text, summarize expression patterns and produce a trial draft. The reusable result is a short, manually editable style profile that can be loaded later without repeatedly reading all source material.
 
-创作者在 Brief 阶段选择一种即可：
+<a id="三种使用方式"></a>
+## Three usage options
 
-1. **只给风格要求**：创作者直接描述希望的语气、节奏和禁忌。Agent 根据要求写一小段试稿供确认，不必强行建立档案。
-2. **提供自己的文字样本**：创作者上传或指定几篇有代表性的文章、随笔、脚本或过往口播稿。Agent 只分析明确指定的材料，不默认扫描整个文件库或历史对话。
-3. **授权 Agent 查找既有材料**：创作者明确指定可检索的文件夹、文件或历史材料范围。Agent 先列出准备使用的材料范围，再进行分析；不得把“可以自己搞”理解为可以无边界读取私人资料。
+The Creator chooses one at Brief stage:
 
-如果没有可用样本，也没有明确风格要求，不要编造所谓“用户一贯的风格”。先用少量问题或两种差异明显的短试稿进行校准。
+1. **Style requirements only:** the Creator describes tone, pacing and prohibitions. The agent writes a short trial for confirmation; a profile need not be forced.
+2. **Creator-provided writing samples:** the Creator uploads or identifies representative articles, essays, scripts or past narration. Analyze only specified material, without default scans of the whole library or conversation history.
+3. **Authorized search of existing material:** the Creator explicitly specifies searchable folders, files or historical scope. List the intended material scope before analysis; “handle it yourself” does not authorize unbounded access to private data.
 
-## 样本选择
+With neither usable samples nor explicit style requirements, do not invent the user's “usual style.” Calibrate with a few questions or two clearly different short trials.
 
-- 优先选择创作者自己写作、拥有或明确授权使用的材料。
-- 选 2–5 篇有代表性的作品即可；尽量包含与目标口播相近的表达场景。
-- 可以标注哪些作品最像现在的自己、哪些属于早期风格、哪些只是特定题材的写法。
-- 避免把纯资料摘录、他人文章、AI 生成文本误当成创作者本人的表达。
-- 如果样本之间差异很大，保留差异并注明场景，不要强行平均成一种声音。
+<a id="样本选择"></a>
+## Sample selection
 
-## 分析维度
+- Prefer material written/owned by the Creator or explicitly authorized for use.
+- Choose 2–5 representative works, preferably including contexts close to the target narration.
+- Label which works reflect the current voice, earlier style or a topic-specific approach.
+- Do not mistake source excerpts, other people's writing or AI text for the Creator's expression.
+- Preserve substantial differences between samples and state their contexts instead of averaging them into one voice.
 
-只提取对写稿有用、能在文本中观察到的表达特征：
+<a id="分析维度"></a>
+## Analysis dimensions
 
-| 维度 | 观察内容 |
+Extract only observable expression patterns useful for writing:
+
+| Dimension | Observations |
 |---|---|
-| 语气与距离 | 亲切、克制、直接、正式、口语化；像在和谁说话 |
-| 句子节奏 | 长短句比例、停顿、重复、短句强调、转折速度 |
-| 词汇习惯 | 常用词、技术词解释方式、口头连接词、避免的套话 |
-| 叙述方式 | 先讲经历还是先讲结论，如何引入问题、解释因果和收束 |
-| 修辞习惯 | 比喻、反问、对照、留白、幽默和情绪表达的使用程度 |
-| 情绪浓度 | 是否克制、是否直抒胸臆、是否习惯先观察再表达感受 |
-| 互动方式 | 如何向观众提问、留信息缺口、邀请预测或自然承接下一段 |
-| 禁用倾向 | 不喜欢的营销腔、过度煽情、空洞金句、强行网络热梗等 |
+| Tone and distance | Warm, restrained, direct, formal, conversational; who is being addressed |
+| Sentence rhythm | Long/short sentence ratio, pauses, repetition, short-sentence emphasis, speed of turns |
+| Vocabulary habits | Frequent words, technical explanations, spoken connectors, avoided stock phrases |
+| Narrative approach | Experience-first or conclusion-first; introducing problems, explaining causality, closing |
+| Rhetorical habits | Use of metaphor, rhetorical questions, contrasts, silence, humor and emotion |
+| Emotional intensity | Restraint, direct emotional expression, observing before expressing feelings |
+| Interaction | Questions, information gaps, invitations to predict and natural transitions |
+| Avoided tendencies | Disliked marketing language, over-sentimentality, empty aphorisms, forced memes |
 
-不要仅凭文本推断人格、心理疾病、身份或其他敏感属性。风格档案只描述可观察的写作行为，不给创作者贴人格标签。
+Do not infer personality, mental illness, identity or other sensitive attributes from text alone. Describe observable writing behavior without personality labels.
 
-## 生成与校准流程
+<a id="生成与校准流程"></a>
+## Creation and calibration process
 
-1. **确认材料范围**：记录创作者提供或授权的文件清单；超出范围的材料不读取。
-2. **提取稳定特征**：区分长期表达习惯、题材专属词汇和某一篇文章的偶然写法。
-3. **生成短档案**：使用 CREATOR_VOICE_PROFILE.md 模板，优先控制在一页左右；只保留能实际指导写稿的规则。
-4. **生成试稿**：选一个创作者熟悉的主题，写一段短口播，并说明采用了哪些风格特征。
-5. **创作者校准**：由创作者指出“像我 / 不像我 / 太刻意 / 太书面 / 太口语”等具体差异，修改档案。
-6. **版本化保存**：只有创作者认可后，才将档案标记为 approved；之后可以按反馈更新，不必每期重做风格分析。
+1. **Confirm material scope:** record supplied/authorized files; do not read outside the scope.
+2. **Extract stable features:** distinguish lasting habits, topic-specific vocabulary and one-off choices.
+3. **Create a short profile:** use CREATOR_VOICE_PROFILE.md, aiming for about one page; keep actionable writing rules only.
+4. **Write a trial:** use a topic familiar to the Creator and explain which style features the short narration uses.
+5. **Creator calibration:** obtain specific feedback such as “like me / unlike me / too deliberate / too written / too conversational,” then revise.
+6. **Save with a version:** mark approved only after Creator acceptance. Update from later feedback without repeating analysis every episode.
 
-## 隐私与保存
+<a id="隐私与保存"></a>
+## Privacy and storage
 
-- 空白模板和通用方法属于公开仓库内容。
-- 已填写的个人风格档案、原始文章和私人笔记属于创作者私有资料，不应提交到公开仓库。
-- 默认建议把个人档案保存在本机 .workflow-memory/creator-voice-profile.md；该目录已由 .gitignore 排除。也可由创作者指定其他私有位置。
-- 原始样本应留在创作者原有位置。除非创作者明确要求，不要复制到公共仓库、上传第三方服务或纳入能力目录。
-- 公开发布的脚本只应包含本期必要内容，不应附带私人样本或完整风格档案。
-- 用户未授权读取某份材料时，不得仅因为它可能有帮助而访问。
+- Blank templates and general methods are public repository content.
+- Completed personal profiles, original articles and private notes are private Creator data and must not enter the public repository.
+- Recommended default local location is `.workflow-memory/creator-voice-profile.md`, excluded by `.gitignore`; the Creator may choose another private location.
+- Keep original samples where the Creator stores them. Unless explicitly requested, do not copy them into the public repository, upload them to third parties or add them to the capability catalog.
+- Public scripts contain only episode-essential content, without private samples or complete profiles attached.
+- Do not access unauthorized material simply because it might help.
 
-## 每期调用规则
+<a id="每期调用规则"></a>
+## Per-episode usage rules
 
-- 只有创作者选择启用风格档案时，才加载它。
-- 每个新项目只需读取一次已批准的短档案；不要每轮对话都重复分析原文。
-- 若项目已有明确的语气要求，先检查是否与档案冲突；以本期创作者最新指令为准。
-- 风格服务于内容，不得牺牲事实准确、逻辑清晰、受众理解和平台合规。
-- 不要机械复制标志性句式、反复使用同一种比喻，或把创作者过去的情绪状态强加给新主题。
-- 题材变化时允许调整表达方式；个人风格不是僵硬的固定模板。
-- 如果新稿明显不像创作者，优先修改当前脚本，不要自动重做全部档案。
+- Load a profile only when the Creator opts in.
+- Read the approved short profile once per new project; do not reanalyze originals every conversation turn.
+- Check conflicts with explicit project tone requirements; the Creator's latest episode instructions prevail.
+- Style serves content; do not sacrifice factual accuracy, clear logic, audience understanding or platform compliance.
+- Do not mechanically copy signature phrasing, repeat one metaphor or impose past emotional states on new topics.
+- Adapt expression when topics change; personal style is not a rigid template.
+- If a new draft sounds unlike the Creator, revise that script first instead of automatically rebuilding the entire profile.
 
-## 验收
+<a id="验收"></a>
+## Acceptance
 
-- 使用的样本是否由创作者提供或明确授权？
-- 档案是否区分稳定习惯与题材偶然特征？
-- 是否只保留可执行的写作规则，而不是泛泛的人格描述？
-- 试稿是否经过创作者确认？
-- 已填写档案和原始样本是否保持私有？
-- 后续项目是否只加载短档案，而不是重复读取整批原文？
-- 是否始终以本期明确要求和内容质量优先？
+- Were samples supplied or explicitly authorized by the Creator?
+- Does the profile distinguish stable habits from incidental topic features?
+- Does it retain actionable writing rules instead of generic personality descriptions?
+- Did the Creator confirm the trial?
+- Are completed profiles and original samples private?
+- Do later projects load only the short profile instead of rereading all originals?
+- Do explicit episode requirements and content quality always come first?

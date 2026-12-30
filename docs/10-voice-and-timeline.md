@@ -1,37 +1,43 @@
-# 10｜真人配音与时间轴
+<a id="10真人配音与时间轴"></a>
+# 10 | Human voice and timeline
 
-剪映导出的 SRT 是当前默认交换格式。锁定的真人录音决定时长和听感，SRT 提供可追踪的字幕锚点，`storyboard.md` 是手工维护的镜头时间轴。已有时间标签可辅助核对，需要统一到下述毫秒时间基准后再引用。
+> English (canonical) | [简体中文](zh-CN/10-voice-and-timeline.md)
 
-> Timeline Engine 不支持重叠字幕。v1 拒绝跨截取边界的字幕；v2 可显式选择裁切，并用源 Cue ID 衔接分镜。配置及候选校验见 [工具说明](../timeline-engine/README.md)。
+SRT exported from 剪映 is the current default interchange format. Locked human narration determines duration and listening experience; SRT provides traceable subtitle anchors; `storyboard.md` is the manually maintained shot timeline. Existing time labels may aid checking but must first be normalized to the millisecond timebase below.
 
-## 1. 锁定输入
+> Timeline Engine does not support overlapping subtitles. v1 rejects subtitles crossing extraction boundaries; v2 permits explicitly selected clipping and links storyboards through source Cue IDs. See [tool documentation](../timeline-engine/README.md) for configuration and candidate validation.
 
-1. 将录音与原始 SRT 存在本期 `voice/`。录音版本使用 `voice/voice-vNN.<扩展名>`，原始字幕使用 `voice/source-vNN.srt`。分别保留已有版本。原始字幕的序号与时间戳保留，供对照。
-2. 导出或整理可制作的 `voice/transcript-vNN.srt`。确认 SRT 对应同一录音，校对错字、时间原点、首尾与关键锚点。工作副本使用 UTF-8，按起点排序，保留唯一正整数序号。引擎输出 SRT 才重新连续编号。区间颠倒、超出录音和不可解析时间码需修正。单轨工作 SRT 的任意时间重叠必须在 Timeline Lock 前规范化，原始 SRT 保持只读。
-3. 测量并保存录音的原始精度时长，换算为毫秒后向上取整，得到分镜终点 `duration_ms`。时间零为锁定音频文件起点。剪映工程前导位移若存在，先在工作 SRT 统一纠正，并记录偏移。需要增加片头或片尾时，在锁定前确定录音时间轴中预留的静音范围。
-4. 把录音、工作 SRT、脚本版本、两份制作输入的 SHA-256、录音时长、帧率和批准人写入 [锁定模板](../templates/TIMELINE_LOCK.md) 的单期副本 `voice/timeline-lock.md`。锁定编号 `lock_id` 使用 `L01`、`L02` 等，录音和 SRT 版本各自递增。同一锁定编号始终指向同一组输入。
+<a id="1-锁定输入"></a>
+## 1. Lock inputs
 
-## 2. 镜头区间与字幕对应
+1. Store recording and original SRT in the episode's `voice/`. Use `voice/voice-vNN.<extension>` for recordings and `voice/source-vNN.srt` for original subtitles. Preserve existing versions separately. Keep original subtitle sequence numbers and timestamps for comparison.
+2. Export or prepare production-ready `voice/transcript-vNN.srt`. Confirm it matches the same recording; check typos, time origin, start/end and key anchors. Use UTF-8, sort by start time and retain unique positive integer sequence numbers in the working copy. Only engine output SRT is consecutively renumbered. Correct reversed intervals, ranges beyond the recording and unparseable timecodes. Normalize any overlap in the single-track working SRT before Timeline Lock; keep original SRT read-only.
+3. Measure and retain recording duration at its original precision. Convert to milliseconds and round up to obtain storyboard endpoint `duration_ms`. Time zero is the locked audio file's start. If the 剪映 project has a leading offset, correct it consistently in working SRT first and record the offset. If an intro/outro is needed, define reserved silence on the recording timeline before locking.
+4. Record audio, working SRT, script version, SHA-256 of both production inputs, recording duration, frame rate and approver in episode copy `voice/timeline-lock.md` of the [lock template](../templates/TIMELINE_LOCK.md). Use `L01`, `L02`, etc. for `lock_id`; increment recording and SRT versions independently. A given lock ID always identifies the same input set.
 
-- `shot_id` 使用稳定编号 `S01`、`S02` 等。已有镜头移动时保留 ID，拆分、替换或新增镜头时发新 ID。`start_ms`、`end_ms` 为非负整数毫秒，区间含起点、排除终点，即 `[start_ms, end_ms)`。要求 `0 ≤ start_ms < end_ms ≤ duration_ms`。
-- 按时间排序的主镜头覆盖 `[0, duration_ms)`，切点只算一次。镜头重叠的叠化、遮挡等转场作为主镜头内的动效区间备注，图层可交叠。留白须有镜头归属。静止、黑场、呼吸停顿和无口播留白用具体区间及意图注明。没有对应字幕时，`cue_ids` 填 `—`，并注明「有声无字幕 / 无口播 / 预期静止」等情况。
-- `cue_id` 来自已锁定的工作 SRT 序号，序号 `17` 在分镜写作 `C0017`（`sourceCueId`）。每个镜头按工作 SRT 的源时间顺序填写全部相交的 Cue。候选内的 `cueId` 是局部编号，输出 SRT 的 1..N 是可见字幕编号。一条字幕跨镜头时，各镜头重复引用同一个 `cue_id`，保留原字幕区间。以锁定编号与字幕 ID 组合定位一条字幕，例如 `L01/C0002`。
-- 关键动作写明毫秒落点与所对应的口播内容。帧率以 `brief.md` 和锁定记录为准，MVP 采用恒定 30 fps。帧以统一的时间零采样，帧 `i` 的时刻为 `i × 1000 / fps` 毫秒。渲染端需要整数帧区间时，使用 `ceil(start_ms × fps / 1000)` 至 `ceil(end_ms × fps / 1000)`，右端排除。整片总帧数按 `ceil(原始精度时长（秒） × fps)` 计算，镜头帧区间裁到该范围内，以免毫秒取整多产生一帧。若镜头在该范围内没有可显示帧，延长或合并该镜头。
-- 导出片段时在 `review.md` 记录源起止、锁定编号及片段第一帧在源时间轴的时刻。审片问题使用源毫秒时间，必要时补局部时码。用 [分镜校验命令](../timeline-engine/README.md#校验分镜与导出渲染区间) 对完整 v2 候选校验 `storyboard.md`，按需生成 `shots.json`。只编辑分镜主表，并在修改后重新生成。
+<a id="2-镜头区间与字幕对应"></a>
+## 2. Shot intervals and subtitle mapping
 
-例如 `L01` 的音频为 6200 ms，工作 SRT 第 1 条位于 400–2400 ms，第 2 条位于 2450–4550 ms。下表的第二条字幕跨越两个连续镜头，结尾为明确安排的视觉停留。
+- Use stable `shot_id` values such as `S01`, `S02`. Retain IDs when moving existing shots; issue new IDs for split, replaced or added shots. `start_ms` and `end_ms` are nonnegative integer milliseconds, including the start and excluding the end: `[start_ms, end_ms)`. Require `0 ≤ start_ms < end_ms ≤ duration_ms`.
+- Time-ordered primary shots cover `[0, duration_ms)`, counting each cut once. Note overlapping dissolves/occlusion transitions as motion intervals within primary shots; layers may overlap. Silence/empty visual space must belong to a shot. State exact ranges and intent for stills, black screens, breathing pauses and narration-free space. With no matching subtitle, use `—` for `cue_ids` and note “audio without subtitles / no narration / intended still,” as applicable.
+- `cue_id` comes from locked working SRT sequence numbers: sequence `17` is `C0017` (`sourceCueId`) in the storyboard. For each shot, list all intersecting Cues in working-SRT source time order. Candidate `cueId` is local numbering; output SRT 1..N is visible subtitle numbering. A subtitle spanning shots repeats the same `cue_id` in each while retaining its original interval. Identify a subtitle by lock ID plus subtitle ID, such as `L01/C0002`.
+- State each key action's millisecond landing point and corresponding narration. Frame rate follows `brief.md` and the lock record; MVP uses constant 30 fps. Sample frames from the shared time zero: frame `i` occurs at `i × 1000 / fps` milliseconds. For integer renderer ranges, use `ceil(start_ms × fps / 1000)` through `ceil(end_ms × fps / 1000)`, excluding the right endpoint. Calculate total frames as `ceil(original-precision duration in seconds × fps)` and clip shot frame ranges to that bound so millisecond rounding cannot create an extra frame. Extend or merge a shot with no displayable frame within that range.
+- When exporting a segment, record source start/end, lock ID and the segment's first-frame time on the source timeline in `review.md`. Review issues use source milliseconds, with local timecodes when needed. Use [storyboard validation](../timeline-engine/README.md#validate-storyboard-and-export-render-intervals) on `storyboard.md` against the complete v2 candidate, generating `shots.json` as needed. Edit only the storyboard main table and regenerate after changes.
 
-| shot_id | start_ms | end_ms | cue_ids | 节奏备注 |
+For example, `L01` audio lasts 6200 ms; working SRT Cue 1 covers 400–2400 ms and Cue 2 covers 2450–4550 ms. The second subtitle spans two consecutive shots below; the ending is an explicitly planned visual hold.
+
+| shot_id | start_ms | end_ms | cue_ids | Rhythm notes |
 |---|---:|---:|---|---|
-| S01 | 0 | 3200 | C0001, C0002 | 0–400 ms 建立场景，1800 ms 推进 |
-| S02 | 3200 | 6200 | C0002 | 4550–6200 ms 落点后停留 |
+| S01 | 0 | 3200 | C0001, C0002 | Establish scene at 0–400 ms; advance at 1800 ms |
+| S02 | 3200 | 6200 | C0002 | Hold after the landing point at 4550–6200 ms |
 
-## 3. 修改配音、字幕或帧率
+<a id="3-修改配音字幕或帧率"></a>
+## 3. Change voice, subtitles or frame rate
 
-| 变化 | 处理 | 从哪里复验 |
+| Change | Handling | Where to revalidate |
 |---|---|---|
-| 配音重录、剪切、移位或变速 | 保存新版录音；核对或重新导出工作 SRT，生成新锁定。测出实际改动范围，有时长变动时重查后续切点、字幕与音效。 | 录音锁定、受影响的分镜和样片或全片预览。包含旧音轨的候选重新导出。 |
-| 只改错字，字幕起止不变 | 录音版本保持，保存新版工作 SRT，并用新锁定关联它。核对文字、断句和画面内同步文字，确认字幕 ID 对应关系。 | 涉及的字幕导出与画面可读性；内嵌字幕发生变动时复查重渲镜头。 |
-| 字幕改时、拆合、改序，或帧率调整 | 保存变动输入和新锁定，注明旧新 ID 对照或帧率差异。更新分镜引用、受影响的关键帧和交付字幕。 | 复查变动锚点及所有受影响切点，并核对输出规格。 |
+| Rerecord, cut, shift or retime narration | Save a new recording; check/re-export working SRT and create a new lock. Measure actual affected ranges; when duration changes, recheck later cuts, subtitles and SFX. | Recording lock, affected storyboard and sample/full preview. Re-export candidates containing the old track. |
+| Correct text only, unchanged subtitle start/end | Keep recording version, save new working SRT and associate it with a new lock. Check text, segmentation and synchronized on-screen text; confirm subtitle ID mapping. | Affected subtitle exports and visual readability; recheck rerendered shots when embedded subtitles change. |
+| Change subtitle timing, split/merge/order or frame rate | Save changed inputs and a new lock; state old/new ID mapping or frame-rate differences. Update storyboard references, affected keyframes and delivered subtitles. | Recheck changed anchors and every affected cut; verify output specifications. |
 
-只在混音阶段改变人声增益或 EQ 且不改变口播时间时，可引用原锁定，另在审片记录登记新版混音并复验。每次重锁保留旧记录，在 `review.md` 指明哪些旧通过记录受影响，并将新候选交回相应阶段确认。
+Voice gain/EQ changes made only during mixing, without narration timing changes, may retain the original lock. Record the new mix separately in review and revalidate it. Preserve old records on every relock; identify affected previous acceptances in `review.md` and return new candidates to the corresponding stage for confirmation.

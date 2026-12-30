@@ -1,36 +1,43 @@
-# 本期美术与动效指南
-- 版本：
-- 创作者确认状态：
-- 主风格：卡通简笔画 / 手绘 / 绘本 / 水粉油画 / 剪纸拼贴 / 其他
-- 视觉关键词：
-- 禁止出现：
-- 色彩：
-- 线条/笔触：
-- 角色造型：
-- 背景材质：
-- 字体与信息密度：
+<a id="本期美术与动效指南"></a>
+# Episode art and motion guide
 
-## 空间结构
-- 前景：
-- 中景：
-- 后景：
-- 文字/标注层：
-- 图层深度关系：
+> English (canonical) | [简体中文](zh-CN/STYLE_GUIDE.md)
+- Version:
+- Creator confirmation status:
+- Main style: simple cartoon / hand-drawn / picture book / gouache or oil painting / paper collage / other
+- Visual keywords:
+- Excluded elements:
+- Colors:
+- Lines / brushwork:
+- Character design:
+- Background materials:
+- Typography and information density:
 
-## 镜头语言
-- 常用镜头：
-- 特殊镜头：
-- 转场逻辑：
-- 视觉高潮：
+<a id="空间结构"></a>
+## Spatial structure
+- Foreground:
+- Midground:
+- Background:
+- Text / annotation layer:
+- Layer depth relationships:
 
-## 动画节奏
-- 运动曲线：
-- 镜头速度：
-- 留白/停顿：
-- 音画同步方式：
+<a id="镜头语言"></a>
+## Shot language
+- Common shots:
+- Special shots:
+- Transition logic:
+- Visual climax:
 
-## 技术约束
-- 需要的画面能力（如 SVG 遮罩、视差、虚拟摄像机）：
-- 平台安全区、字幕与技术标注位置：
-- 预览与最终规格（引用 `brief.md`）：
-- 选定工具、依赖和回退方案（分镜确认后见 `tool-plan.md`）：
+<a id="动画节奏"></a>
+## Animation rhythm
+- Motion curves:
+- Camera speed:
+- Space / pauses:
+- Audiovisual synchronization:
+
+<a id="技术约束"></a>
+## Technical constraints
+- Required visual capabilities (such as SVG masks, parallax, virtual camera):
+- Platform safe areas, subtitles and technical-label positions:
+- Preview/final specifications (reference `brief.md`):
+- Selected tools, dependencies and fallback (after storyboard confirmation, see `tool-plan.md`):

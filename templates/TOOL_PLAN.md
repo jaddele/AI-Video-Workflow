@@ -1,22 +1,26 @@
-# 本期工具计划与授权记录
+<a id="本期工具计划与授权记录"></a>
+# Episode tool plan and authorization record
 
-- 项目 / 计划版本：
-- 适用阶段、候选与源片段范围：
-- 镜头需求、选择理由与最低成本替代方案：
-- 本地 CLI、浏览器、FFmpeg/FFprobe 路径和版本：
-- 命令或操作、输入、输出和缓存路径：
-- 用到的依赖（按 ID 引用 `dependency-manifest.csv`）：
-- 是否有下载、安装、联网、云端生成、上传或用户级配置变更：
-- 故障时已有替代路径、清理范围与回滚方式：
+> English (canonical) | [简体中文](zh-CN/TOOL_PLAN.md)
 
-| 操作 | 目标规格与次数 | 预计单次耗时 / 磁盘 / 下载量 | 预计外部费用（币种） | 需确认的限额或影响 |
+- Project / plan version:
+- Applicable stage, candidate and source-segment range:
+- Shot requirements, selection rationale and lowest-cost alternative:
+- Local CLI, browser, FFmpeg/FFprobe paths and versions:
+- Commands/operations, input, output and cache paths:
+- Dependencies (reference `dependency-manifest.csv` by ID):
+- Downloads, installation, networking, cloud generation, upload or user-configuration changes involved:
+- Existing fallback, cleanup scope and rollback:
+
+| Operation | Target specifications and count | Estimated per-run time / disk / downloads | Estimated external fees (currency) | Limits/impacts needing confirmation |
 |---|---|---|---|---|
-| 本地样片 | | | | |
-| 全片预览 | | | | |
-| 母版渲染或其他需授权操作 | | | | |
+| Local sample | | | | |
+| Full preview | | | | |
+| Master render or other authorized operation | | | | |
 
-## 授权与实际执行
+<a id="授权与实际执行"></a>
+## Authorization and actual execution
 
-| 授权 ID | 创作者 / 日期 / 确认出处 | 允许的操作、候选与限额 | 实际版本、耗时、用量及费用 | 状态 |
+| Authorization ID | Creator / date / confirmation source | Allowed operations, candidates and limits | Actual versions, time, usage and fees | State |
 |---|---|---|---|---|
-| | | | | 待确认 / 已确认 / 超范围待确认 / 已执行 |
+| | | | | Pending / confirmed / out of scope awaiting confirmation / executed |

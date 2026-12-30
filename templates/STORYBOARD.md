@@ -1,28 +1,31 @@
-# 分镜表
+# Storyboard
 
-- 分镜版本：
-- 人声与字幕锁定编号 `lock_id`（见 `voice/timeline-lock.md`）：
-- 录音时长 `duration_ms` / 帧率：
+- Storyboard version:
+- `lock_id`:
+- Recording duration `duration_ms` / frame rate:
 
-标题下的首个项目符号列表是机器读取的元数据，恰好声明一次锁定编号。正文小节可自由引用。主镜头表需连续，表内保留四个机器字段。主镜头起止采用整数毫秒，覆盖 `[0, duration_ms)`。`cue_ids` 引用工作 SRT 源序号对应的 `sourceCueId`，例如 17 → `C0017`。按源时间排序。资产、镜头描述、屏幕文字、音效与其他制作说明仍由本 Markdown 按 `shot_id` 维护。一条字幕跨镜头时重复引用。无字幕时填 `—`，在节奏备注标明留白或无口播原因。预期黑场、静止和转场写明源时间范围。删去占位行再提交。
+The first bullet list after the title is machine-readable metadata and declares the lock ID exactly once. See `voice/timeline-lock.md`. Body sections may reference it freely. Keep the main shot table continuous and preserve its four machine fields. Integer millisecond intervals cover `[0, duration_ms)`. `cue_ids` references `sourceCueId` derived from working-SRT sequence numbers, such as 17 → `C0017`, ordered by source time. This Markdown retains assets, shot descriptions, screen text, sound and other production notes by `shot_id`. Repeat a subtitle reference across shots it spans. For no subtitles, use `—` and explain silence/no narration in rhythm notes. State source ranges for intended black screens, stills and transitions. Remove placeholder rows before submission.
 
-| shot_id | start_ms | end_ms | cue_ids | 口播对应句 / 画面目的 | 资产 ID / 空间层级 | 摄像机 / 动画 / 转场 | 屏幕文字 | 音效 / BGM | 关键落点 / 留白 / 状态 |
+| shot_id | start_ms | end_ms | cue_ids | Narration / visual purpose | Asset ID / spatial layer | Camera / animation / transition | Screen text | SFX / BGM | Key landing / silence / state |
 |---|---:|---:|---|---|---|---|---|---|---|
-| S01 | | | | | | | | | 草稿 |
+| S01 | | | | | | | | | Draft |
 
 ## Visual Rhythm Map
 
-每个重要视觉节点填写一行，覆盖有叙事作用的章内变化。以正式 Beat Map 的事件 ID 或有意留白说明节奏依据。
+One row per important visual node, covering meaningful within-section changes. State rhythm basis through formal Beat Map event IDs or intentional silence.
 
-| 章节 / shot_id / 项目时码 | 初始视觉状态 | 结束视觉状态 | 观众焦点 | 关键文字及阅读停留 | 音乐事件 ID 或有意留白 | 转场意图 | 视觉作用范围 |
+| Section / shot_id / project timecode | Initial visual state | Final visual state | Audience focus | Key text and reading hold | Music event ID or intentional silence | Transition intent | Visual scope |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | 全画幅 / 背景 / 局部 / 元素 / 前景 |
+| | | | | | | | Full frame / background / local / element / foreground |
 
-按内容需要选择全画幅强对比背景、章内换色、圆形扩散蒙版、形状遮罩、前景遮挡、连续空间镜头或文字节奏层级。用信息揭示、观看节奏和可读性判断效果。
+Choose full-frame high-contrast backgrounds, within-section color shifts, circular reveal masks, shape masks, foreground occlusion, continuous spatial shots or typographic rhythm as content needs. Judge information reveal, viewing rhythm and readability.
 
-## 连续性检查
-- 上一镜头哪些元素延续到下一镜头？
-- 摄像机运动是否有明确方向？
-- 是否存在不必要的硬切？
-- 是否有镜头可以合并以减少成本？
-- 新锁定是否改变字幕 ID、口播落点或后续切点？哪些镜头与候选需要复验？
+<a id="连续性检查"></a>
+## Continuity checks
+- Which elements continue into the next shot?
+- Does camera motion have a clear direction?
+- Are hard cuts unnecessary?
+- Can shots merge to reduce cost?
+- Does a new lock change subtitle IDs, spoken landing points or later cuts? Which shots/candidates need revalidation?
+
+> English (canonical) | [简体中文](zh-CN/STORYBOARD.md)

@@ -9,6 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEST_GROUPS = {
     'ReverseAnalysisContractTests': 'documentation',
+    'ReverseAnalysisEnglishContractTests': 'documentation',
+    'DocumentationLocalizationTests': 'documentation',
     'RoleTests': 'documentation',
     'SchemaContractTests': 'schema contract',
     'TimelineTests': 'integration',

@@ -1,91 +1,99 @@
-# 审片与阶段确认记录
+<a id="审片与阶段确认记录"></a>
+# Review and stage confirmation record
 
-- 项目：
+> English (canonical) | [简体中文](zh-CN/REVIEW.md)
 
-同一文件保留样片、全片预览、最终发布版的历史。每个候选新增一段候选记录，按设计包 `docs/08-quality-gates.md` 逐项填写。问题 ID 跨候选保持稳定，复验追加记录。
+- Project:
 
-## 候选记录
+Retain sample, full-preview and final-release history in one file. Add a candidate record per version, filling items under design-pack `docs/08-quality-gates.md`. Keep issue IDs stable across candidates; append revalidation records.
 
-| 字段 | 记录 |
+<a id="候选记录"></a>
+## Candidate record
+
+| Field | Record |
 |---|---|
-| 阶段 | 样片 / 全片预览 / 最终发布版 |
-| 候选版本与输出文件 | 如 `output/sample-v01.mp4` |
-| 审查日期 / 审查者（Reviewer）及独立核验范围，未执行请注明 | |
-| lock_id / 脚本・分镜版本 | |
-| 源时间范围与第一帧源时刻 | 样片或局部预览填写，单位 ms |
-| 实际画幅 / 尺寸 / 帧率 / 编码 / 字幕方式 | |
-| 来源母版 / 后期工程版本 | 最终发布版填写 |
-| 适用工具授权记录 | |
+| Stage | Sample / full preview / final release version |
+| Candidate version and output file | For example `output/sample-v01.mp4` |
+| Review date / Reviewer and independent scope; state if not performed | |
+| lock_id / script and storyboard versions | |
+| Source range and first-frame source time | Samples/local previews; milliseconds |
+| Actual aspect ratio / dimensions / fps / codec / subtitle method | |
+| Source master / post-production version | Final release version |
+| Applicable tool authorization record | |
 
-| 检查项 | 结果（通过 / 有问题 / 不适用） | 证据、时间码或问题 ID |
+| Check | Result (pass / issue / not applicable) | Evidence, timecode or issue ID |
 |---|---|---|
-| 内容、事实、叙事、节奏 | | |
-| 风格、画面密度、空间纵深、镜头连续性 | | |
-| 手机端安全区、字幕、标注可读性 | | |
-| 配音同步、字幕断句、BGM、音效 | | |
-| 冻结、闪烁、意外黑帧、帧时序、编码与完整播放 | | |
-| 局部预览或重渲的对应关系 | | |
-| 实际发布文件、封面、SRT、署名与公开范围 | | |
+| Content, facts, narrative, rhythm | | |
+| Style, density, spatial depth, shot continuity | | |
+| Phone safe areas, subtitle/label readability | | |
+| Voice sync, subtitle segmentation, BGM, SFX | | |
+| Freezes, flicker, unintended black frames, frame timing, encoding, complete playback | | |
+| Local-preview/rerender mapping | | |
+| Actual release file, cover, SRT, attribution and public scope | | |
 
 ## Mobile Audio Review
 
-在全片预览的实际候选上使用手机自带扬声器试听。候选变更时沿用下列记录结构，复查最终候选音频受到影响的条目。
+Listen to the actual full-preview candidate through built-in phone speakers. On candidate changes, reuse this record structure and recheck audio items affected in the final candidate.
 
-- 候选视频版本与文件：
-- 手机设备型号 / 播放方式（应用或本地播放器、音量及手机扬声器输出）：
-- 试听人 / 日期 / 候选试听时间段：
-- 跨设备对照（设备、输出方式、音量、同一候选片段）：
+- Candidate video version and file:
+- Phone model / playback method (app/local player, volume, phone-speaker output):
+- Listener / date / candidate listening interval:
+- Cross-device comparison (device, output method, volume, same candidate segment):
 
-| 手机扬声器实听检查项 | 结果（PASS / FAIL / UNVERIFIED） | 证据、候选时码或问题 ID |
+| Actual phone-speaker check | Result (PASS / FAIL / UNVERIFIED) | Evidence, candidate timecode or issue ID |
 |---|---|---|
-| 人声清晰度 | UNVERIFIED | |
-| BGM 可辨识度 | UNVERIFIED | |
-| 重拍听感 | UNVERIFIED | |
-| SFX 材质与自然度 | UNVERIFIED | |
-| 跨设备音量平衡 | UNVERIFIED | |
+| Voice intelligibility | UNVERIFIED | |
+| BGM audibility | UNVERIFIED | |
+| Downbeat perception | UNVERIFIED | |
+| SFX texture and naturalness | UNVERIFIED | |
+| Cross-device volume balance | UNVERIFIED | |
 
-- 技术测量及证据（如响度、真峰值、解码与同步）：
-- 桌面监听及证据（设备、时码、观察和结论）：
-- 手机实听结论与必修项：
-- Creator 结论及出处（也可引用下方同版本确认）：
-- 音频改版及复验记录（候选版本、影响区间和重新检查的条目）：
+- Technical measurements/evidence (such as loudness, true peak, decode and sync):
+- Desktop listening/evidence (device, timecode, observations, conclusion):
+- Phone listening conclusion and required fixes:
+- Creator conclusion/source (may reference same-version confirmation below):
+- Audio revisions/revalidation (candidate, affected intervals and rechecked items):
 
-缺少实际手机试听证据时保留 `UNVERIFIED`。缺跨设备对照证据时，该项保留 `UNVERIFIED`。
+Without actual phone-listening evidence retain `UNVERIFIED`. Without cross-device evidence that item remains `UNVERIFIED`.
 
-## 问题与修订
+<a id="问题与修订"></a>
+## Issues and revisions
 
-`start_ms` / `end_ms` 为 `lock_id` 所对应的源时间。单点只填起点，全局问题时间填 `—`。若剪映后期引入新时间基准，可在证据栏并记发布文件时间。
+`start_ms` / `end_ms` use source time for `lock_id`. Fill only start for a point; use `—` for global issues. If 剪映 post-production adds a new timebase, also record release-file time in evidence.
 
-| 问题 ID | 候选 | shot_id | start_ms | end_ms | 问题与证据 | 优先级 | 修订措施与版本 | 状态 |
+| Issue ID | Candidate | shot_id | start_ms | end_ms | Problem and evidence | Priority | Revision and version | State |
 |---|---|---|---:|---:|---|---|---|---|
-| Q01 | | | | | | 必修 / 可选 | | 待修 / 待复验 / 已关闭 |
+| Q01 | | | | | | Required / optional | | Pending fix / revalidation / closed |
 
-## 复验
+<a id="复验"></a>
+## Revalidation
 
-| 问题 ID | 复验候选 | 日期 / 复验人 | 复验区间与证据 | 结果（通过 / 未通过 / 未复验） |
+| Issue ID | Revalidated candidate | Date / checker | Range and evidence | Result (pass / fail / not revalidated) |
 |---|---|---|---|---|
 | | | | | |
 
-必修问题只有在对应候选复验通过后标为「已关闭」。复验未通过则退回「待修」。
+Close required issues only after the corresponding candidate passes revalidation. Failure returns them to pending fix.
 
-## 代码变更验收（适用时）
+<a id="代码变更验收适用时"></a>
+## Code change acceptance (if applicable)
 
-见 [代码审查与发布门](../docs/20-code-review-and-release-gates.md)。按实际运行区分以下证据。
+See [code review and release gates](../docs/20-code-review-and-release-gates.md). Distinguish evidence by actual run.
 
-| 检查 | Commit SHA / 链接 | 状态（PASS / FAIL / PENDING / UNVERIFIED） |
+| Check | Commit SHA / link | State (PASS / FAIL / PENDING / UNVERIFIED) |
 |---|---|---|
-| PR 编号 / 当前状态 / PR 正文核对 | | |
+| PR number / current state / body check | | |
 | PR head CI | | |
-| PR 测试合并或 Merge Queue CI | | |
-| 实际合并后 main Push CI | | |
-| 独立 Reviewer / 范围 / 证据 | | |
-| R1 干净 Portable 验收 | | |
-| R1/R2 联合验收 | | |
+| PR test-merge or Merge Queue CI | | |
+| Actual post-merge main Push CI | | |
+| Independent Reviewer / scope / evidence | | |
+| R1 clean Portable acceptance | | |
+| R1/R2 joint acceptance | | |
 
-单独记录执行者自查。Reviewer 的独立结论按人员与审查范围取证。
+Record executor self-checks separately. Evidence for independent Reviewer conclusions identifies person and scope.
 
-## 创作者结论
+<a id="创作者结论"></a>
+## Creator conclusion
 
-| 阶段及通过候选 | 结论（通过 / 修改后再审 / 暂停） | 日期 / 创作者 / 确认出处 | 遗留问题 | 已确认的下一阶段 |
+| Stage and accepted candidate | Conclusion (pass / revise and review again / pause) | Date / Creator / confirmation source | Remaining issues | Confirmed next stage |
 |---|---|---|---|---|
 | | | | | |

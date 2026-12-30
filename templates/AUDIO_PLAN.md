@@ -1,95 +1,108 @@
-# 配乐与音效方案
+<a id="配乐与音效方案"></a>
+# Music and sound effects plan
 
-- 项目 / 版本：
-- 锁定人声与 SRT：
-- 目标平台与用途：
-- 目标时长：
-- 方案状态：草稿 / 待审 / 已确认 / 已替换
-- 分析工具与版本：
+> English (canonical) | [简体中文](zh-CN/AUDIO_PLAN.md)
 
-## 叙事声音需求
+- Project / version:
+- Locked voice and SRT:
+- Target platform and use:
+- Target duration:
+- Plan status: draft / pending review / confirmed / superseded
+- Analysis tools and versions:
 
-- 开场钩子：
-- 需要强调的叙事节点：
-- 需要留白或降低音乐的部分：
-- 中后段情绪方向：
-- 结尾收束方式：
-- 声音设计禁忌：
+<a id="叙事声音需求"></a>
+## Narrative sound requirements
 
-## A. 录音前音乐预选
+- Opening hook:
+- Narrative nodes needing emphasis:
+- Sections needing silence or reduced music:
+- Emotional direction for middle/later sections:
+- Ending approach:
+- Sound design exclusions:
 
-- Director 确定的音乐风格、情绪结构和叙事用途：
-- Creator 确认的候选范围及授权出处（仅试听 / 可进入正式制作）：
+<a id="a-录音前音乐预选"></a>
+## A. Pre-recording music selection
 
-| 候选曲目 / 版本 | 来源 / 版权 / 许可与使用范围 | 情绪和段落预期 | 结论及理由 |
+- Director-defined music style, emotional structure and narrative use:
+- Creator-confirmed candidate scope and authorization source (audition only / formal production permitted):
+
+| Candidate track / version | Source / copyright / license and scope | Expected emotion and sections | Conclusion and rationale |
 |---|---|---|---|
-| | | | 首选 / 备选 / 淘汰 |
+| | | | Preferred / alternative / rejected |
 
-## B. 录音后正式 Beat Map
+<a id="b-录音后正式-beat-map"></a>
+## B. Post-recording formal Beat Map
 
-完成 WAV/SRT Timeline Lock 后填写。引用 [时间轴规范](../docs/10-voice-and-timeline.md)，保留音乐源时间与项目时间的映射。
+Fill after WAV/SRT Timeline Lock. Follow the [timeline rules](../docs/10-voice-and-timeline.md); retain music-source to project-time mapping.
 
-- `lock_id` / WAV 与工作 SRT 锁定记录：
-- 所用音乐文件版本及实际 SHA-256：
-- Beat Map 版本及证据路径：
-- BPM、测量方法及证据（没有实测时标未测，听辨依据另记）：
-- Director 确认的 Beat Map 版本 / 日期 / 结论（待确认 / 已确认 / 需复核）：
+- `lock_id` / WAV and working-SRT lock record:
+- Music file version and actual SHA-256:
+- Beat Map version and evidence path:
+- BPM, measurement method/evidence (mark unmeasured without measurements; record listening basis separately):
+- Director-confirmed Beat Map version / date / conclusion (pending / confirmed / recheck required):
 
-| 音乐事件 ID | 音乐源时间 / 项目时间 | 重拍、乐句或情绪变化 | 信号检测结果及置信依据 |
+| Music event ID | Music source time / project time | Downbeat, phrase or emotional change | Signal detection and confidence basis |
 |---|---|---|---|
 | | | | |
 
-## C. Director 人工听辨
+<a id="c-director-人工听辨"></a>
+## C. Director manual listening
 
-| 音乐事件 ID / 听辨区间 | 实听确认的重拍、乐句与节奏感 | 与检测差异、修正或未确认项 | 听辨人 / 日期 |
+| Music event ID / listening interval | Actually heard downbeats, phrases and rhythm | Detection differences, corrections or unconfirmed items | Listener / date |
 |---|---|---|---|
 | | | | |
 
-Director 实际试听后确认 B 段记录。算法结果可供定位。正式 Beat Map 尚未确认时，暂停正式动效细化，允许已授权的粗分镜和非时码准备。音乐文件版本、源时间到项目时间的映射或 lock_id 变化时，先复核相关事件再继续细化。
+The Director confirms section B after actual listening; algorithm results assist location. Until formal Beat Map confirmation, pause detailed motion work; authorized rough storyboards and preparation not tied to timecodes may continue. Recheck relevant events before further detail after music version, source/project mapping or `lock_id` changes.
 
-## D. 视觉执行验证
+<a id="d-视觉执行验证"></a>
+## D. Visual implementation validation
 
-| 音乐事件 ID / 项目时码 | 口播关键词 / 屏幕文字 | 镜头动作 / 背景变化 | SFX cue 或留白 | 候选版本、帧或实播时码 / 验证结果 |
+| Music event ID / project timecode | Spoken keyword / screen text | Shot action / background change | SFX cue or silence | Candidate version, frame or actual playback timecode / result |
 |---|---|---|---|---|
 | | | | | |
 
-制作前填计划对应关系，候选生成后补执行证据。引用现有 `shot_id`、`cue_id` 和 SFX 事件表，未实测的落点保持未验证。
+Plan mappings before production; add execution evidence after candidate generation. Reference existing `shot_id`, `cue_id` and SFX events. Unmeasured landing points remain unverified.
 
-## BGM 时间安排
+<a id="bgm-时间安排"></a>
+## BGM schedule
 
-| 源时间范围 | 音乐源时间 | 叙事段落 | 处理方式（进入 / 裁切 / duck / 留白 / 淡出） | 相对电平或自动化说明 |
+| Source time range | Music source time | Narrative section | Treatment (enter / trim / duck / silence / fade out) | Relative level or automation |
 |---|---|---|---|---|
 | | | | | |
 
-## SFX 事件表
+<a id="sfx-事件表"></a>
+## SFX event table
 
-| cue_id | 源时间点 | shot_id / 口播事件 | 音效类型与目的 | 素材 / 来源 | 时长与淡化 | 相对电平 | 许可状态 |
+| cue_id | Source time | shot_id / narration event | Effect type and purpose | Asset / source | Duration and fades | Relative level | License status |
 |---|---:|---|---|---|---|---|---|
 | SFX001 | | | | | | | |
 
-## 混音与导出
+<a id="混音与导出"></a>
+## Mixing and export
 
-- 人声处理：
-- BGM ducking / 音量自动化：
-- SFX 层级：
-- 综合响度 / 真峰值检查：
-- 输出采样率 / 声道：
-- stems：voice / bgm / sfx / mix
-- 可复用或局部重混方式：
+- Voice processing:
+- BGM ducking / volume automation:
+- SFX hierarchy:
+- Integrated loudness / true-peak check:
+- Output sample rate / channels:
+- stems: voice / bgm / sfx / mix
+- Reuse or local remix method:
 
-## 素材权利清单
+<a id="素材权利清单"></a>
+## Asset rights inventory
 
-| 素材 | 作者 / 来源页 | 许可证 | 商业用途 / 地区 / 平台 | 署名文本 | 核验状态 |
+| Asset | Author / source page | License | Commercial use / region / platform | Attribution text | Verification status |
 |---|---|---|---|---|---|
-| | | | | | 待核验 / 已核验 / 不可用 |
+| | | | | | Pending / verified / unavailable |
 
-## QA 与创作者审听
+<a id="qa-与创作者审听"></a>
+## QA and Creator listening review
 
-- 人声清晰：
-- BGM 节奏与情绪：
-- SFX 是否克制且同步：
-- 关键落点与留白：
-- 手机扬声器实听与 Creator 结论：引用同版本 [审片记录](REVIEW.md#mobile-audio-review)。
-- 技术检查：
-- 创作者意见：
-- 修改与复验记录：
+- Voice intelligibility:
+- BGM rhythm and emotion:
+- Restrained, synchronized SFX:
+- Key landing points and silence:
+- Actual phone-speaker listening and Creator conclusion: reference same-version [review record](REVIEW.md#mobile-audio-review).
+- Technical checks:
+- Creator feedback:
+- Revision and revalidation records:

@@ -1,39 +1,44 @@
-# 开源工具资源地图与能力目录
+<a id="开源工具资源地图与能力目录"></a>
+# Open-source resource map and capability catalog
 
-本页是[能力目录](../resources/capability-catalog.json)的人工阅读入口，字段定义见 [JSON Schema](../resources/capability-catalog.schema.json)。
+> English (canonical) | [简体中文](zh-CN/04-resource-map.md)
 
-## 目录定位
+This page is the human-readable entry point for the [capability catalog](../resources/capability-catalog.json). Field definitions are in the [JSON Schema](../resources/capability-catalog.schema.json).
 
-能力目录是小规模、人工维护的候选资源索引，用于缩小选型范围。它只覆盖部分开源工具，不提供质量排名。记录可能过期，收录不代表经过实际运行。安装或投入生产前，应结合当前任务核对许可、依赖和运行条件。
+<a id="目录定位"></a>
+## Catalog purpose
 
-当前目录共 **20 条记录**，首版沿用了本页的候选项目及来源说明。首批 6 个核心项目和后续 3 个音频分析与音效设计项目均完成了上游资料复核，合计 9 条 `reviewed`。其余 11 条为 `candidate`。最近一次资料复核日期为 2026-12-17。
+The catalog is a small, manually maintained index of candidate resources for narrowing tool choices. It covers only some open-source tools and provides no quality ranking. Records may become outdated; inclusion does not establish actual execution. Before installation or production use, check licenses, dependencies and runtime conditions against the current task.
 
-- 项目评估（`review.status`）有 9 条 `reviewed`、11 条 `candidate`，`tested`、`recommended`、`deprecated` 和 `rejected` 均为 0 条。
-- 许可证核验（`license.status`）有 9 条 `verified`、10 条 `unverified`、1 条 `custom`、0 条 `unknown`。
-- **工作流实测记录为 0 条**，即没有记录的 `review.tested_in_workflow` 为 `true`。
+The current catalog has **20 records**. Its first edition reused this page's candidates and provenance notes. The first six core projects and three subsequent audio analysis/sound design projects have undergone upstream documentation review: nine records are `reviewed`; eleven remain `candidate`. The latest documentation review date is 2026-12-17.
 
-## 本地检索与 GitHub 发现
+- Project assessment (`review.status`): 9 `reviewed`, 11 `candidate`, and 0 each of `tested`, `recommended`, `deprecated` and `rejected`.
+- License verification (`license.status`): 9 `verified`, 10 `unverified`, 1 `custom`, 0 `unknown`.
+- **There are 0 recorded workflow tests**: no record has `review.tested_in_workflow` set to `true`.
 
-能力发现器默认不查私人记忆。个人制作如显式授权检索本机 JSON 摘要，可按 [项目记忆与失败经验](11-workflow-memory.md) 指定目录；每类最多返回少量匹配。不要提交记忆目录。
+<a id="本地检索与-github-发现"></a>
+## Local search and GitHub discovery
 
-日常从无第三方依赖的离线发现入口开始：
+The discoverer does not search private memory by default. If personal production explicitly authorizes searching local JSON summaries, specify a directory under [project memory and failure experience](11-workflow-memory.md); only a small number of matches per category are returned. Do not commit the memory directory.
+
+Start routine work with the offline discovery entry point, which needs no third-party dependencies:
 
 ```bash
 python tools/capability_discovery.py "motion graphics" --offline
 python tools/capability_discovery.py "speech to text" --limit 5 --offline
 ```
 
-获准联网后，如需对照最新结果：
+After network authorization, to compare fresh results:
 
 ```bash
 python tools/capability_discovery.py "motion graphics" --refresh --always-discover
 ```
 
-发现器先检索本地目录：有匹配时默认直接返回；无匹配时，联网获准才调用一次 GitHub Repository Search API，查询范围限公开仓库。远端结果缓存到用户本机（默认 7 天），不写入仓库；缓存过期后才重新请求。网络失败时优先返回已有的过期缓存。`--offline` 使用本地目录和缓存，不联网；`--refresh` 强制刷新，`--always-discover` 用于确实需要将本地结果与 GitHub 新结果对比的情况。可通过 `AI_VIDEO_WORKFLOW_CACHE_DIR` 指定缓存位置。
+The discoverer searches the local catalog first and returns matches directly by default. With no match and network authorization, it makes one GitHub Repository Search API request restricted to public repositories. Remote results are cached on the user's machine for seven days by default, outside the repository; another request occurs after expiry. On network failure it prefers an existing stale cache. `--offline` uses the local catalog and cache without networking; `--refresh` forces refresh; `--always-discover` is for an actual need to compare local results with new GitHub results. Set the cache location with `AI_VIDEO_WORKFLOW_CACHE_DIR`.
 
-发现器只读取 GitHub 搜索结果中的仓库元数据，不逐个抓取 README，不下载代码，不安装或执行候选项目。可选使用环境变量 `GITHUB_TOKEN` 或 `GH_TOKEN` 提高 API 额度；令牌不会写入缓存。
+The discoverer reads only repository metadata from GitHub search results. It does not fetch each README, download code, install or execute candidates. Optionally use `GITHUB_TOKEN` or `GH_TOKEN` to increase the API allowance; tokens are not written to the cache.
 
-旧的离线检索器仍可单独使用：
+The older offline searcher remains independently usable:
 
 ```bash
 python tools/capability_search.py "speech to text" --domain speech-processing
@@ -41,91 +46,100 @@ python tools/capability_search.py "hand drawn SVG" --type library --limit 5
 python tools/capability_search.py "video rendering" --json
 ```
 
-- 默认读取仓库内的 `resources/capability-catalog.json`；可用 `--catalog` 指定其他目录文件。
-- 支持 `--domain`、`--type`、`--status`、`--limit` 和 `--json`。
-- 本地检索使用确定性的关键词匹配，要求查询词全部出现在同一条资源记录中；它不是语义向量检索。Agent 应先提炼 2–5 个具体能力关键词，而不是把整段任务描述原样塞进检索器。
+- It reads repository `resources/capability-catalog.json` by default; use `--catalog` for another catalog file.
+- It supports `--domain`, `--type`, `--status`, `--limit` and `--json`.
+- Local search uses deterministic keyword matching: all query terms must occur in the same resource record. It is not semantic vector search. Agents should extract 2–5 specific capability keywords instead of passing an entire task description unchanged.
 
-## Agent 检索流程
+<a id="agent-检索流程"></a>
+## Agent search procedure
 
-1. **只运行一次入口命令**：从任务提炼 2–5 个能力关键词，运行 `python tools/capability_discovery.py "<concise task keywords>"`。该命令已经包含本地检索和必要时的 GitHub 搜索；不要随后再用浏览器或其他 GitHub 搜索重复查询。
-2. **先看短结果**：默认最多返回 5 个仓库摘要。只根据用途、语言、Stars、最近推送、许可证声明和主题标签做初筛，不要把搜索结果当成质量排名。
-3. **复用已有复核**：`reviewed` 记录的 `review.last_reviewed` 在 90 天内时，可复用已有资料结论。上游发生重大变化时应提前复核，超过 90 天应重新检查相关信息。任务涉及尚未覆盖的 API 或安装细节时，针对性补查。
-4. **只深读新候选前 1–3 个**：打开入选仓库 README、LICENSE 和必要的安装/依赖文档。若没有明显候选，先调整关键词，不要扫描整个仓库或逐个抓取全部文件。
-5. **检查许可与风险**：区分仓库许可证与第三方素材/模型/字体条款。没有明确许可证的代码不得默认可自由复用。
-6. **小范围试验**：在隔离或项目局部环境中验证安装、运行、输出质量、性能和兼容性。从 `reviewed` 升级为 `tested` 时，须记录实际运行的环境、任务和证据。从 `tested` 升级为 `recommended` 时，须记录适用的任务范围和通过的验证结果。
-7. **更新目录**：分别记录许可证核验和工作流运行测试，两者不能互相替代。根据证据更新状态、版本、许可证核验日期、测试结果和替代关系。
+1. **Run the entry command once:** extract 2–5 capability keywords and run `python tools/capability_discovery.py "<concise task keywords>"`. This already includes local search and GitHub search when needed; do not repeat the query through a browser or another GitHub search.
+2. **Read short results first:** at most five repository summaries are returned by default. Initially filter by purpose, language, Stars, latest push, license declaration and topics. Do not treat results as a quality ranking.
+3. **Reuse existing reviews:** for `reviewed` entries whose `review.last_reviewed` is within 90 days, reuse existing documentation findings. Recheck sooner after major upstream changes; after 90 days, recheck relevant information. Investigate specifically when the task needs API or installation details not previously covered.
+4. **Read only the top 1–3 new candidates in depth:** open their README, LICENSE and necessary installation/dependency documents. If no candidate is apparent, adjust keywords first instead of scanning whole repositories or fetching every file.
+5. **Check licenses and risks:** distinguish repository licenses from third-party asset/model/font terms. Do not assume code without an explicit license is freely reusable.
+6. **Run a small trial:** verify installation, operation, output quality, performance and compatibility in an isolated or project-local environment. Promotion from `reviewed` to `tested` requires the actual environment, task and evidence. Promotion from `tested` to `recommended` requires the applicable task scope and successful validation results.
+7. **Update the catalog:** record license verification and workflow execution tests separately; neither substitutes for the other. Update status, version, license verification date, test results and replacement relationships from evidence.
 
-## 状态定义
+<a id="状态定义"></a>
+## Status definitions
 
-### 项目评估（`review.status`）
+<a id="项目评估reviewstatus"></a>
+### Project assessment (`review.status`)
 
-这个字段记录项目的整体评估进度。
+This field records overall project assessment progress.
 
-| 状态 | 含义 |
+| Status | Meaning |
 |---|---|
-| `candidate` | 已收录，尚未完成当前任务所需的评估 |
-| `reviewed` | 已审阅上游文档、维护情况和许可信息，工作流实测需另有证据 |
-| `tested` | 已在明确环境和任务中实际运行，并记录证据 |
-| `recommended` | 在特定任务范围内通过验证，可优先考虑；不是所有场景的通用最佳选择 |
-| `deprecated` | 有替代或维护/兼容性原因，不建议新项目采用 |
-| `rejected` | 有明确理由不纳入当前能力集合 |
+| `candidate` | Listed; assessment required for the current task is not complete |
+| `reviewed` | Upstream documentation, maintenance and license information reviewed; workflow execution needs separate evidence |
+| `tested` | Actually run in a specified environment and task, with evidence recorded |
+| `recommended` | Validated for a specific task scope and worth considering first; not a universal best choice |
+| `deprecated` | Not advised for new projects because of a replacement, maintenance or compatibility issue |
+| `rejected` | Excluded from the current capability set for an explicit reason |
 
-状态不是永久属性。版本、许可证、维护情况和项目目标变化时，应重新审查。
+Status is not permanent. Reassess when versions, licenses, maintenance or project goals change.
 
-### 许可证核验（`license.status`）
+<a id="许可证核验licensestatus"></a>
+### License verification (`license.status`)
 
-这个字段单独记录许可证资料的核验情况。
+This field separately records verification of license information.
 
-| 状态 | 含义 |
+| Status | Meaning |
 |---|---|
-| `verified` | 已检查相应的上游许可证文本 |
-| `unverified` | 尚未完成许可证核验 |
-| `custom` | 存在自定义条款 |
-| `unknown` | 无法确认许可证情况 |
+| `verified` | The relevant upstream license text has been checked |
+| `unverified` | License verification is incomplete |
+| `custom` | Custom terms exist |
+| `unknown` | The license situation cannot be established |
 
-`license.status = verified` 的证据范围仅限所查阅的许可证文本。安装、实际运行和生产适用性均需另行验证。依赖及具体二进制构建的许可证，以及模型、字体、素材和示例资源的授权，也需分别核对。
+Evidence for `license.status = verified` covers only the license text inspected. Installation, execution and production suitability need separate validation. Check dependency and specific binary-build licenses, as well as authorization for models, fonts, assets and sample resources, separately.
 
-## 首批上游复核（2026-12-17）
+<a id="首批上游复核2026-12-17"></a>
+## First upstream review (2026-12-17)
 
-以下六项已检查当前 README、仓库元数据和对应许可证文件。它们的状态提升为 `reviewed`，**不代表已经在本工作流中安装或实测**。上游版本和维护数据是检查当日快照，之后可能变化。
+The following six entries had their then-current README, repository metadata and corresponding license files checked. They were promoted to `reviewed`; **this does not mean installation or testing in this workflow**. Upstream versions and maintenance data are snapshots from the review date and may change.
 
-| 项目 | 已核对信息 | 采用时的注意事项 |
+| Project | Information checked | Considerations when adopting |
 |---|---|---|
-| HyperFrames | Apache-2.0；观察到发布版 v0.10.46 | 开源框架与托管 Studio/生成服务是不同层；优先按本地 CLI/框架需求评估 |
-| Motion Canvas | MIT；观察到发布版 v3.17.2 | 发布版日期较早，但仓库有后续提交；采用前核对 npm 包版本和变更记录 |
-| GSAP AI Skills | Skill 仓库 MIT；README 说明适用于多种 Agent | Skill 仓库许可不等于运行库、插件或素材的全部许可 |
-| FFmpeg | README 说明主体 LGPL、可选组件 GPL；检查了 LGPLv2.1 与 GPLv2 文本 | 具体二进制的许可义务取决于构建选项；GitHub API 的 SPDX 字段为 NOASSERTION |
-| WhisperX | BSD-2-Clause；观察到发布版 v3.8.6 | 依赖、模型和 CUDA 环境较重，不应作为轻量默认依赖 |
-| Three.js | MIT；观察到发布版 r187 | 完整历史仓库较大；只需要运行库时优先评估 npm 包，不要默认克隆完整历史 |
+| HyperFrames | Apache-2.0; release v0.10.46 observed | The open-source framework and hosted Studio/generation services are separate layers; evaluate local CLI/framework needs first |
+| Motion Canvas | MIT; release v3.17.2 observed | The release is older but the repository has later commits; check npm version and changelog before adoption |
+| GSAP AI Skills | Skill repository MIT; README describes support for multiple agents | The Skill repository license does not cover all runtime, plugin or asset licenses |
+| FFmpeg | README describes LGPL for the main code and GPL for optional components; LGPLv2.1 and GPLv2 texts checked | Obligations for a specific binary depend on build options; GitHub API SPDX value is NOASSERTION |
+| WhisperX | BSD-2-Clause; release v3.8.6 observed | Dependencies, models and CUDA environment are substantial; not a lightweight default dependency |
+| Three.js | MIT; release r187 observed | Full repository history is large; evaluate the npm package first if only the runtime is needed, without defaulting to a full-history clone |
 
-机器目录中的 `upstream` 保存默认分支、最近推送时间、发布快照、仓库许可证元数据和核验日期。`review.evidence` 保存复核证据。
+Catalog `upstream` stores the default branch, latest push, release snapshot, repository license metadata and verification date. `review.evidence` stores review evidence.
 
-## 目录字段
+<a id="目录字段"></a>
+## Catalog fields
 
-每条记录包含稳定 ID、仓库地址、资源类型、领域、能力标签、检索词、适用/不适用提示、许可证声明、评估状态和来源。后续可以增加版本、最近发布、维护活跃度、依赖、替代关系、测试证据和适配器，但应由真实需求驱动。
+Each record contains a stable ID, repository URL, resource type, domains, capability tags, search terms, suitability/unsuitability notes, license declaration, assessment status and provenance. Versions, latest releases, maintenance activity, dependencies, alternatives, test evidence and adapters may be added later when real needs justify them.
 
-## 何时搜索 GitHub
+<a id="何时搜索-github"></a>
+## When to search GitHub
 
-优先使用结构化的仓库搜索，而不是无边界地扫描代码。GitHub REST API 的仓库搜索可按关键词和限定符缩小范围；代码搜索有单独的认证和速率限制。搜索结果也可能不完整，因此应检查项目原始仓库和具体版本。参见 [GitHub REST API 搜索文档](https://docs.github.com/en/rest/search/search)。
+Prefer structured repository search over unbounded code scanning. GitHub REST repository search supports keywords and qualifiers; code search has separate authentication and rate limits. Results may be incomplete, so check the original repository and specific version. See [GitHub REST search documentation](https://docs.github.com/en/rest/search/search).
 
-## 许可与安全边界
+<a id="许可与安全边界"></a>
+## License and safety boundaries
 
-- 仓库许可证不一定覆盖其中的模型、数据集、字体、示例、图片、音乐或其他第三方资产。
-- 自定义条款、无许可证或许可范围不清楚的项目，保持候选状态；不得擅自复制、分发或集成。
-- 记录仓库地址和来源，不等于复制其代码。优先通过官方安装方式、包管理器、CLI、API、MCP 或 Skill 接口使用。
-- 检查安装脚本、依赖来源、网络访问、凭据需求和运行权限；未经用户授权，不安装大型依赖、不运行不可信脚本、不调用付费服务。
-- 能力目录本身不授权 Agent 修改公共仓库、替换生产依赖或发布内容。
+- A repository license does not necessarily cover its models, datasets, fonts, examples, images, music or other third-party assets.
+- Projects with custom terms, no license or unclear scope remain candidates; do not copy, distribute or integrate them without authorization.
+- Recording a repository URL and provenance is not copying its code. Prefer official installation methods, package managers, CLI, API, MCP or Skill interfaces.
+- Check installation scripts, dependency sources, network access, credential needs and runtime privileges. Without user authorization, do not install large dependencies, execute untrusted scripts or call paid services.
+- The catalog itself does not authorize an agent to modify public repositories, replace production dependencies or publish content.
 
-## 音频分析与音效设计候选（2026-12-17）
+<a id="音频分析与音效设计候选2026-12-17"></a>
+## Audio analysis and sound design candidates (2026-12-17)
 
-本轮针对 BGM 节奏/段落分析和按叙事检索 SFX 做了定向调研。以下项目均完成 README、许可文本和仓库元数据的资料审阅，但尚未在本工作流实测，状态只标记为 reviewed：
+This round specifically researched BGM rhythm/section analysis and narrative-based SFX retrieval. README, license text and repository metadata were reviewed for all entries below, but they have not been tested in this workflow; their status is only `reviewed`:
 
-| 项目 | 适用能力 | 当前判断 |
+| Project | Applicable capabilities | Current assessment |
 |---|---|---|
-| [librosa](https://github.com/librosa/librosa) | 音频特征、onset、tempo/beat tracking、频谱分析 | 底层分析候选，采用 ISC 许可证，发布活跃。可帮助找节奏锚点，但不会判断音乐叙事适配或自动设计混音。 |
-| [All-In-One](https://github.com/mir-aidj/all-in-one) | BPM、beat/downbeat、intro/verse/chorus 等结构标签 | 只在确实需要段落标签时评估；MIT，但依赖 PyTorch、NATTEN、Demucs 等，且上游最近提交较早，不作为默认依赖。 |
-| [foley](https://github.com/reeleehq/foley) | 按叙事语境检索、索引、筛选和编排音效，支持 MCP/CLI | 方向最贴近 SFX 自动化痛点；MIT，近期仍在开发，但版本号和社区采用度显示仍属早期。先隔离验证检索/编排，默认关闭生成和付费后端。 |
+| [librosa](https://github.com/librosa/librosa) | Audio features, onset, tempo/beat tracking, spectral analysis | Low-level analysis candidate under ISC, with active releases. Helps locate rhythm anchors; does not judge narrative music fit or automatically design a mix. |
+| [All-In-One](https://github.com/mir-aidj/all-in-one) | BPM, beat/downbeat, structure labels such as intro/verse/chorus | Evaluate only when section labels are needed. MIT, but depends on PyTorch, NATTEN, Demucs and others, and the latest upstream commit is older; not a default dependency. |
+| [foley](https://github.com/reeleehq/foley) | Narrative-context retrieval, indexing, filtering and sequencing of SFX; MCP/CLI support | Closest to the SFX automation need. MIT and recently active, but version and adoption indicate an early project. Validate retrieval/sequencing in isolation first; keep generation and paid backends disabled by default. |
 
-Essentia 的音频分析能力也很广，但其上游 README 标示 AGPL-3.0；在明确接受该许可义务前，不作为默认候选。Freesound API 可用于搜索声音及元数据，但需 API key，素材许可与商业用途必须逐条核验。
+Essentia also offers broad audio analysis, but its upstream README states AGPL-3.0; it is not a default candidate until those obligations are explicitly accepted. Freesound API can search sounds and metadata but needs an API key; check each asset's license and commercial use individually.
 
-本工作流以 FFmpeg/ffprobe 处理媒体、响度、峰值、裁切与混音。需要节拍或频谱特征时再评估 librosa，需要语义化音效检索时再对 foley 做隔离验证。完整方法见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 与 [音频方案模板](../templates/AUDIO_PLAN.md)。
+This workflow uses FFmpeg/ffprobe for media handling, loudness, peaks, trimming and mixing. Evaluate librosa when beat or spectral features are needed, and validate foley in isolation when semantic SFX search is needed. See [audio direction and sound design](14-audio-direction-and-sound-design.md) and the [audio plan template](../templates/AUDIO_PLAN.md) for the full method.

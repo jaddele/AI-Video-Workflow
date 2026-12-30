@@ -1,40 +1,45 @@
-# 工具选择与能力发现
+<a id="工具选择与能力发现"></a>
+# Tool selection and capability discovery
 
-从本期的镜头需求和已有环境出发，优先选择能完成工作的最简单路线。静态画面可以无需动画引擎；基本矢量运动可以使用现有网页或剪辑工具；复杂空间、角色或高密度场景再评估专用工具。录音时间轴可使用本仓库的 Timeline Engine，前提是输入符合其配置与字幕规则。
+> English (canonical) | [简体中文](zh-CN/06-engine-routing.md)
 
-## 一条命令，先本地后 GitHub
+Start with the episode's shot requirements and existing environment; prefer the simplest route that can do the work. Static visuals may need no animation engine; basic vector motion can use existing web or editing tools. Evaluate specialized tools for complex spatial, character or high-density scenes. This repository's Timeline Engine can handle the recording timeline if inputs meet its configuration and subtitle rules.
 
-日常只运行一个入口。默认不读私人记忆；未获联网授权时保持 `--offline`：
+<a id="一条命令先本地后-github"></a>
+## One command: local first, then GitHub
+
+Use one routine entry point. Private memory is not read by default; retain `--offline` without network authorization:
 
 ```bash
 python tools/capability_discovery.py "motion graphics" --offline
 ```
 
-它按固定顺序工作：
+It follows this fixed order:
 
-1. 仅在显式启用私有 JSON 摘要检索时，按[记忆规范](11-workflow-memory.md)读取授权目录；每类返回少量摘要。缺少记忆不阻断公开选型。
-2. 检索本地 `resources/capability-catalog.json`。
-3. 如果能力目录有本地匹配，直接返回；默认不访问网络。
-4. 如果没有匹配且获准联网，调用一次 GitHub Repository Search API，默认最多返回 5 个公开仓库摘要。
-5. 把精简元数据缓存到用户本机，默认 7 天；缓存过期才重新请求。
-6. 网络失败时回退到已有缓存；`--offline` 完全不联网，`--refresh --always-discover` 才强制对比最新结果。
+1. Only when private JSON summary search is explicitly enabled, read the authorized directory under the [memory rules](11-workflow-memory.md), returning a small number of summaries per category. Missing memory does not block public tool selection.
+2. Search local `resources/capability-catalog.json`.
+3. Return local catalog matches directly; by default, do not access the network.
+4. With no match and network authorization, call GitHub Repository Search API once, returning at most five public repository summaries by default.
+5. Cache compact metadata on the user's machine for seven days by default; request again only after expiry.
+6. Fall back to existing cache on network failure. `--offline` never uses networking; `--refresh --always-discover` forces comparison with fresh results.
 
-这套设计有意限制 Agent 的注意力和 token 消耗：
+This design deliberately limits agent attention and token consumption:
 
-- 查询词控制在 2–5 个能力关键词，最多 8 个；不要把整段任务描述当搜索词。
-- 一次任务只运行一个入口命令，不要再用浏览器/GitHub 搜索重复搜相同关键词。
-- 默认最多 5 个结果，最多 10 个；只深读前 1–3 个新候选的 README、LICENSE 和必要的安装说明。
-- 本地记录若为 `reviewed` 且 `reviewed_at` 在 90 天内，复用已有复核结论；除非任务涉及未覆盖细节或上游有重大变化，不重复读取 README/LICENSE。
-- 搜索接口只取仓库元数据，不逐仓库发起详情请求，不扫描源码，不下载代码。
-- 搜索结果只是候选，不是推荐、许可结论或安装授权。
-- 记忆目录是本机私有数据，默认被 Git 忽略；只读取命中摘要，不扫描完整文件。
+- Use 2–5 capability keywords, at most eight; do not search with the full task description.
+- Run one entry command per task; do not repeat the same keywords in browser/GitHub search.
+- Return five results by default, at most ten; deeply read only the top 1–3 new candidates' README, LICENSE and necessary installation instructions.
+- Reuse existing findings if a local record is `reviewed` and `reviewed_at` is within 90 days. Do not reread README/LICENSE unless the task needs uncovered details or upstream changes are substantial.
+- The search interface retrieves only repository metadata: no per-repository detail requests, source scans or code downloads.
+- Results are candidates, not recommendations, licensing conclusions or installation permission.
+- Memory directories are local private data, Git-ignored by default; read matching summaries only instead of scanning entire files.
 
-旧的 `tools/capability_search.py` 保留为纯离线检索器。需要本地匹配但禁止任何网络访问时，可直接使用它，或给发现器加 `--offline`。
+The older `tools/capability_search.py` remains an entirely offline searcher. For local matching with no network access, use it directly or add `--offline` to the discoverer.
 
-项目记忆还可记录“能力 -> 工具 -> 状态 -> 经验”的项目级映射。初始化、记录、检索和归档见 [项目记忆与失败经验](11-workflow-memory.md)。
+Project memory can also record project-level mappings of “capability -> tool -> status -> experience.” See [project memory and failure experience](11-workflow-memory.md) for initialization, recording, search and archiving.
 
-## 评估边界
+<a id="评估边界"></a>
+## Assessment boundaries
 
-对入选工具记录用途、版本、许可、安装和运行条件、隐私、费用、预览及退出方案。候选项目的 README、发布记录、LICENSE、依赖和安装脚本需要按实际任务复核；模型、字体、示例素材和托管服务可能有独立条款。没有明确许可证的代码不得默认可自由复用。
+Record selected tools' purpose, version, license, installation/runtime conditions, privacy, cost, preview and exit plan. Recheck candidate README, releases, LICENSE, dependencies and installation scripts for the actual task. Models, fonts, sample assets and hosted services may have separate terms. Never assume code without an explicit license is freely reusable.
 
-能力发现器不安装依赖、不运行第三方脚本、不下载模型、不调用付费 API，也不会自动把 GitHub 结果写入正式能力目录。候选需经过人工审阅和小范围验证后，才可以更新目录状态。审批范围见 [成本与权限](05-cost-and-permission.md)。
+The discoverer does not install dependencies, execute third-party scripts, download models, call paid APIs or automatically add GitHub results to the formal catalog. Human review and small-scale validation precede catalog status updates. See [cost and permission](05-cost-and-permission.md) for approval scope.

@@ -1,84 +1,101 @@
-# 18｜公共项目、可选个人记忆与知识演进治理
+<a id="18公共项目可选个人记忆与知识演进治理"></a>
+# 18 | Public project, optional personal memory and knowledge evolution governance
 
-状态：公共产品与维护规范；不等于对应功能已实现或已通过生产验收，也不构成发布或推荐版本的承诺（版本状态见 5.1 节）。
+> English (canonical) | [简体中文](zh-CN/18-knowledge-evolution-governance.md)
 
-## 1. 产品定位：两个独立系统，不是新旧版本
+Status: public product and maintenance rules. They do not establish implementation or production acceptance, or promise a release/recommended version (see section 5.1).
 
-公共项目与私人记忆仓库是职责不同、版本独立的系统，不是旧版/新版、基础版/升级版，也不是同一仓库的完整镜像。
+<a id="1-产品定位两个独立系统不是新旧版本"></a>
+## 1. Product positioning: two independent systems, not old/new versions
 
-- **公共项目（Public Project / Public Production Entry）**是所有开发者和使用者的视频制作入口。通用生产流程、成熟方法、Skills、模板、工程工具、数据契约、测试和公开案例以此为权威。
-- **私人记忆（Personal Memory / Memory Vault）**是用户可选的个性化层，保存个人视频制作偏好、创作日志、项目历史和私有证据。项目维护者也可将复盘、失败记录、研发决策和方法候选保存在授权的私有仓库。
-- 公共项目不依赖任何私人仓库、账号、路径或资料；没有私人记忆也应能独立完成可靠视频制作。私人记忆不应成为公共项目的升级版或完整副本。
-- 公共方法的权威版本留在公共项目。私人记忆可引用公共 release/tag/Commit/PR，并保存个人差异、复盘、来源和证据；不复制整套公共代码、Skill、模板或文档。
-- 两者使用各自的版本轴：公共项目用正式 release/tag 和 Git Commit；私人记忆用自己的 Commit 与来源登记。一个仓库更新不自动代表另一个仓库升级。
+The public project and private memory repository have distinct responsibilities and independent versions. They are neither old/new or basic/upgraded editions nor complete mirrors of one repository.
 
-## 2. 生产与研发的角色切换
+- **Public Project / Public Production Entry** is the video-production entry point for all developers/users and authority for general workflow, mature methods, Skills, templates, engineering tools, data contracts, tests and public cases.
+- **Personal Memory / Memory Vault** is an optional personalization layer for production preferences, creative logs, project history and private evidence. Maintainers may also keep retrospectives, failure records, development decisions and method candidates in authorized private repositories.
+- The public project depends on no private repository, account, path or data; reliable independent production must be possible without private memory. Private memory must not become an upgraded edition or full copy of the public project.
+- Authoritative public methods stay in the public project. Private memory may reference public release/tag/Commit/PR and store personal differences, retrospectives, provenance and evidence, without copying the full public code, Skills, templates or docs.
+- Each has its own version axis: public release/tag and Git Commit versus private Commit/provenance records. Updating one does not automatically upgrade the other.
 
-### 2.1 视频制作：公共项目的使用者
+<a id="2-生产与研发的角色切换"></a>
+## 2. Switching production and development roles
 
-制作视频时，Creator、Producer、Director、Reviewer 首先使用公共项目当前推荐的正式版本。每一期真实制作也是对公共流程、Skill、模板、工程接口和质量门的实际验证。
+<a id="21-视频制作公共项目的使用者"></a>
+### 2.1 Video production: public-project users
 
-- 默认 Portable Mode：只依赖公共项目、当前项目输入和必要工具。没有私人记忆、无法访问私人仓库或用户不愿接入时，继续正常生产。
-- Personal Mode 是可选增强：仅在用户授权连接且[远端清单](19-personal-memory-integration.md)明确启用后，按私人仓库的恢复规则读取相关个人偏好、创作日志或特定项目历史；只读当前任务所需范围。
-- 私人记忆帮助个性化，不得覆盖公共契约、当前项目文件、版本锁、授权和实际验证。
-- 公共生产流程不得把“恢复私人记忆成功”设为默认前置门。只有任务本身确实依赖某项已启用的私人决定或证据时，才暂停该依赖部分。
+During production, Creator, Producer, Director and Reviewer first use the public project's currently recommended formal version. Each real episode also validates public workflow, Skills, templates, interfaces and quality gates.
 
-### 2.2 结项复盘：公共项目的开发者
+- Default Portable Mode depends only on the public project, current inputs and necessary tools. Continue normal production without private memory, private access or opt-in.
+- Personal Mode is optional: only after user-authorized connection and explicit [remote-manifest](19-personal-memory-integration.md) enablement, read relevant preferences, creative logs or specific history under private recovery rules, limited to current task needs.
+- Personalization never overrides public contracts, current project files, version locks, authorization or actual validation.
+- Successful private recovery must not be a default public-production prerequisite. Pause only tasks actually dependent on an enabled private decision/evidence item.
 
-制作完成后，维护者可以从公开证据筛选通用方法。只有明确接入且相应写入获批的用户或维护者才执行私人复盘。Portable 跳过私人步骤，仍可贡献。
+<a id="22-结项复盘公共项目的开发者"></a>
+### 2.2 Closeout retrospective: public-project developers
 
-1. **私有沉淀（授权时）**：保留必要的完整复盘、原始证据引用、单期状态和个人偏好。
-2. **抽取候选**：区分通用方法、个人偏好、单期事实和未验证假设。
-3. **公共对照**：检查已有公共文档、Skills、代码、测试、开放 PR 和当前版本，选择复用、补充、合并/替换、暂缓或保留私有；无新增价值不重复迁移。
-4. **脱敏验证**：独立重写候选，核对适用范围、反例、隐私、许可和证据。具体公开内容由数据所有者审阅，不直接复制私人原文或素材。
-5. **公开贡献与复验**：通过最小 PR 供社区审查；合并后回到真实生产验证。
+After production, maintainers may select general methods from public evidence. Private retrospectives are performed only by explicitly integrated users/maintainers with approved writes. Portable users skip private steps and may still contribute.
 
-制作阶段是使用者，结项提炼阶段才是开发者。这是角色切换，不是仓库升级。
+1. **Private retention (when authorized):** keep necessary full retrospective, original evidence references, episode state and preferences.
+2. **Extract candidates:** distinguish general methods, preferences, episode facts and unverified hypotheses.
+3. **Compare public work:** inspect existing docs, Skills, code, tests, open PRs and current version; choose reuse, addition, merge/replacement, deferral or private retention. Do not migrate duplicates without new value.
+4. **Sanitize and validate:** rewrite independently; check scope, counterexamples, privacy, licenses and evidence. The data owner reviews specific public content; never directly copy private originals/assets.
+5. **Contribute and revalidate:** use a minimal PR for community review, then return to real production after merge.
 
-## 3. 两个系统都要维护，公共更新不追求完美主义
+Production is the user role; closeout extraction is the developer role. This is a role switch, not a repository upgrade.
 
-- 公共项目定期维护流程、Skills、工具、契约、测试和说明。达到明确适用范围、最低证据和兼容门槛即可及时更新；未验证部分标注候选、限制或已知问题，不因追求完美而无限延期。
-- 私人记忆由使用者自行维护偏好和创作日志；已获授权接入的项目维护者可维护复盘、失败记录、来源和研发决策。定期去重、纠正过期状态、清理重复草稿，但保留必要审计证据。
-- 每期结项时轻量筛选公共候选；正式版本发布前集中复查迁移状态。严重重复故障或重要通用改进可提前专项审查。无需为此新增强制定时服务，也不要求每期都必须产生公共变更。
+<a id="3-两个系统都要维护公共更新不追求完美主义"></a>
+## 3. Maintain both systems without public-update perfectionism
 
-## 4. 隐私与权威边界
+- Regularly maintain public workflow, Skills, tools, contracts, tests and documentation. Update once scope, minimum evidence and compatibility thresholds are clear; label unverified parts as candidates, limitations or known issues instead of postponing indefinitely for perfection.
+- Users maintain private preferences/logs themselves; authorized integrated maintainers may maintain retrospectives, failures, provenance and development decisions. Deduplicate, correct stale status and remove duplicate drafts periodically while preserving necessary audit evidence.
+- Lightly select public candidates at episode closeout; consolidate migration review before formal releases. Repeated serious failures or significant general improvements may merit earlier focused review. No mandatory scheduling service or public change every episode is required.
 
-- 公共仓库只定义接入契约和隔离边界。私人仓库自行维护启用状态、入口、阶段读取地图、恢复规则、记录组织、来源登记与版本。不默认扫描、定位、联网访问或上传私人记忆。
-- 公共项目不得把某个具体用户的 Vault 地址、身份、账号、私有路径、私有文件或私有 API 写入公共代码。
-- 公共方法、Skills、模板和工程契约以公共仓库为准；单期实时状态以项目目录为准；个人偏好、私人日志、复盘和私有证据以用户授权的记忆仓库为准。
-- 缺少私人记忆不构成公共生产的阻塞；仅当用户显式启用且任务确实依赖某条私有信息时，才阻塞该依赖部分。
+<a id="4-隐私与权威边界"></a>
+## 4. Privacy and authority boundaries
 
-## 5. 版本管理与仓库整洁
+- The public repository defines integration contracts/isolation only. The private repository owns enablement, entry points, stage read maps, recovery rules, record organization, provenance and versions. Do not default to scanning, locating, networking to or uploading private memory.
+- Never put a specific user's Vault address, identity, account, private path/file/API into public code.
+- Public methods, Skills, templates and engineering contracts follow the public repository; live episode state follows the project directory; personal preferences, private logs, retrospectives and evidence follow the user-authorized memory repository.
+- Missing private memory does not block public production. Block only an explicitly enabled task portion actually dependent on private information.
 
-### 5.1 正式版本
+<a id="5-版本管理与仓库整洁"></a>
+## 5. Version management and repository hygiene
 
-- README 应列出最新三个正式版本，并明确唯一推荐版本；正式版本不足三个时列出全部，不制造虚假版本。推荐版本仅允许三种状态：① 有正式 Release；② 无 Release，但存在符合公开条件并经维护者接受的推荐 Commit；③ 两者皆无时明确标注“暂无推荐版本”。
-- 生产任务在有推荐版本时默认采用当前推荐版本；暂无推荐版本时，可自行固定所审查的 Commit 验证并如实标注，但不得将其称为项目推荐版本；任何情况下都不能把普通候选分支称为正式版本。
-- 优先只积极维护最新推荐版本及确有兼容需要的前一至两版。README 中展示最近三版，不代表必须为三版都维持相同支持承诺。
-- 不为每个版本复制一整套仓库目录，也不长期保留多个平行主开发线。
+<a id="51-正式版本"></a>
+### 5.1 Formal versions
 
-### 5.2 历史与分支清理
+- README lists the latest three formal versions and one recommended version; list all if fewer than three, never invent releases. Recommendation has only three states: (1) a formal Release exists; (2) no Release, but a publicly eligible, maintainer-accepted recommended Commit exists; (3) neither exists, explicitly state “no recommended version.”
+- Production defaults to the current recommendation when available. Otherwise pin and honestly label a reviewed Commit for validation without calling it project-recommended. Never call an ordinary candidate branch a formal version.
+- Prefer active maintenance of the latest recommendation and one or two predecessors only when compatibility requires it. Displaying three versions does not promise equal support for all three.
+- Do not copy entire repository directories for every version or retain multiple parallel main development lines long-term.
 
-- 清理目标是过期分支、重复文件、旧构建产物、临时缓存和已被替代的工作副本，而不是删除项目的可追溯历史。
-- Git Commit 和 tag 是追溯、复现、来源登记和回滚锚点，不是重复存储整份仓库。**不建议为只展示最新两三版而盲目删除旧 tag 或重写 main 历史。**
-- 清理分支前核对开放 PR、父子关系、独有提交、被引用 SHA 和工作树；先合并、关闭或迁移仍有价值的内容，再删除确认无用的分支。
-- 不得删除仍承载唯一成果的分支，不得因分支名相似就认定内容重复，不得未经审计重写历史。
-- 私人记忆仓库不应镜像公共仓库；其整理需区分权威记忆、历史证据、待审草稿和重复副本。批量删除或公开私人内容须另行确认范围。
+<a id="52-历史与分支清理"></a>
+### 5.2 History and branch cleanup
 
-## 6. R1/R2 工程验收要求
+- Cleanup targets stale branches, duplicate files, old builds, temporary caches and superseded working copies, not traceable project history.
+- Commits and tags anchor provenance, reproduction and rollback rather than duplicate whole repositories. **Do not blindly delete old tags or rewrite main merely to display the latest two or three versions.**
+- Before branch deletion, check open PRs, ancestry, unique commits, referenced SHAs and worktrees. Merge, close or migrate valuable content before deleting confirmed-unneeded branches.
+- Never delete a branch containing unique work, infer duplication from similar names or rewrite history without audit.
+- Private memory must not mirror the public repository. Distinguish authoritative memory, historical evidence, pending drafts and duplicates. Bulk deletion or public disclosure of private content requires separate scope confirmation.
 
-### R1：公共生产入口独立运行
+<a id="6-r1r2-工程验收要求"></a>
+## 6. R1/R2 engineering acceptance
 
-检查 README、根 AGENTS、生产流程、Skill、预检和工作流记忆说明的一致性。Portable Mode 不得强制读取私人 Vault，不得因 Vault 不可访问而阻塞普通视频生产。验证应在无 Vault 配置/无私人仓库访问的干净环境中运行，并覆盖公共 Skill 发现、项目初始化和必要的合成/示例生产。Personal Mode 只在明确启用时读取用户授权的记忆。
+<a id="r1公共生产入口独立运行"></a>
+### R1: independent public production entry
 
-### R2：工程接口可靠性
+Check consistency across README, root AGENTS, workflow, Skill, preflight and memory docs. Portable Mode must not require private Vault access or block ordinary production when unavailable. Validate in a clean environment without Vault configuration/private access, covering public Skill discovery, project initialization and necessary synthetic/example production. Personal Mode reads authorized memory only when explicitly enabled.
 
-以实际源码、缺陷复现、同用例回归、旧接口兼容和下游消费验证为准。测试报告不能替代源码审查、CI 或真实消费者验证。
+<a id="r2工程接口可靠性"></a>
+### R2: engineering interface reliability
 
-### 联合验收
+Use actual source, defect reproduction, same-case regressions, legacy compatibility and downstream consumption validation. Test reports do not replace source review, CI or real-consumer validation.
 
-固定 R1/R2 的基线与提交；检查接口、文档和配置冲突；运行完整回归；验证 v1 兼容、v2 候选完整性和失败恢复；使用真实分镜样例走通 storyboard.md → shots.json → 下游读取，核对镜头、Cue、时间基准和帧区间。若下游契约或镜头语义存在歧义，先向 Creator 询问，不可长时间闷头推断。
+<a id="联合验收"></a>
+### Joint acceptance
 
-## 7. 成效判断
+Pin R1/R2 baselines/commits; check interface, documentation and configuration conflicts; run complete regression; validate v1 compatibility, v2 candidate integrity and failure recovery. Use a real storyboard example through `storyboard.md → shots.json → downstream reading`, checking shots, Cues, timebase and frame intervals. Ask the Creator promptly about ambiguous downstream contracts or shot semantics instead of prolonged unsupported inference.
 
-以可复用能力、真实生产成本、作品质量和独立验证衡量。没有同口径基线就如实报告限制，不声称已提效。文档数量、代码行数、测试数量、分支数量和提交次数仅是辅助信息。
+<a id="7-成效判断"></a>
+## 7. Evaluating results
+
+Measure reusable capability, actual production cost, work quality and independent validation. Without a comparable baseline, report limits honestly instead of claiming efficiency gains. Document count, lines of code, tests, branches and commits are supporting information only.

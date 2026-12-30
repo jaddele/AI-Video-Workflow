@@ -1,36 +1,45 @@
-# 连续审片、转场与音频交付检查
+<a id="连续审片转场与音频交付检查"></a>
+# Continuous review, transitions and audio delivery checks
 
-## 全片转场专项
+> English (canonical) | [简体中文](zh-CN/17-continuous-review-and-delivery.md)
 
-Director 在扩展前审阅覆盖开场、解释、证据和结尾的代表性连续镜头。Producer 按项目帧记录每处转场的前后镜头、类型、叙事目的、背景与前景变化。相邻镜头反复使用同一模板时标记时间码，交 Director 决定是否调整。将连续 1× 全片审片结果与静态联系表分别登记，未完成连续审片不得标记视觉节奏通过。单个样片通过不代表全片通过。
+<a id="全片转场专项"></a>
+## Whole-video transition review
 
-## 交付与兼容性
+Before expansion, the Director reviews representative consecutive shots covering opening, explanation, evidence and ending. The Producer records each transition's surrounding shots, type, narrative purpose and background/foreground changes by project frame. Flag timecodes where adjacent shots repeat one template and let the Director decide adjustments. Record continuous 1× full-video review separately from static contact sheets; do not pass visual rhythm without continuous review. One accepted sample does not establish whole-video acceptance.
 
-保留锁定音频和无损母版。需要兼容播放版时以视频流复制、音频转换生成独立文件，记录编码、时长、哈希及视频流一致性。完整解码并复测音频峰值、尾音和同步。手机缩放检查与真实设备播放分开登记，缺少真机证据标记 UNVERIFIED。发布由创作者另行授权。
+<a id="交付与兼容性"></a>
+## Delivery and compatibility
 
-### 预览回调与离线交付帧
+Preserve locked audio and lossless master. For a compatibility version, create a separate file by copying video and converting audio; record encoding, duration, hashes and video-stream equality. Fully decode and remeasure audio peaks, endings and sync. Record phone-scaled inspection separately from real-device playback; missing device evidence means UNVERIFIED. Publication requires separate Creator authorization.
 
-分别保存实时预览的播放事件、离线渲染的帧索引清单、交付文件的完整解码结果。实时预览出现回调漏报时，记录发生位置和运行环境，根据预期帧率、帧数和帧索引核对离线交付，不直接将回调漏报计为文件缺帧。完整解码与时戳核对通过后，仍需对实际交付文件连续播放一次，记录暂停、卡顿和播放器报告的丢帧。三类结果分别登记，供技术 QA 和全片审片引用。
+<a id="预览回调与离线交付帧"></a>
+### Preview callbacks and offline delivery frames
 
-## 职责与证据
+Preserve real-time preview playback events, offline-render frame-index lists and complete delivered-file decoding results separately. For missing preview callbacks, record locations/environment and check offline delivery against expected frame rate, frame count and indices; do not count callback omissions directly as missing file frames. After complete decoding/timestamp checks pass, still play the actual delivered file continuously once and record pauses, stutter and player-reported dropped frames. Keep all three results separate for technical QA and full-video review.
 
-Director 决定视觉叙事和转场意图，Producer 实现并提交帧号、时间码与技术 QA。创作者决定接受瑕疵或返工。保留版本、锁定文件和审核证据，清理仅针对明确授权且逐项确认安全的文件。
+<a id="职责与证据"></a>
+## Responsibilities and evidence
 
-## 创作者反馈与全片节奏门禁
+The Director decides visual narrative and transition intent; the Producer implements and supplies frame numbers, timecodes and technical QA. The Creator decides whether to accept imperfections or rework. Preserve versions, locked files and review evidence. Cleanup covers only explicitly authorized files individually confirmed safe.
 
-反馈记录原意、适用镜头或全片范围、强度、意图及例外。含义不清时请 Director 澄清，禁止自行扩大为绝对禁令。转场选择由叙事决定，避免机械轮换。
+<a id="创作者反馈与全片节奏门禁"></a>
+## Creator feedback and whole-video rhythm gates
 
-Director 在扩展前核查首帧有效性、主题明确、口播直击痛点、视觉主体清晰。逐镜维护视觉节奏表，记录镜头目的、焦点、停留时间、运动、转场及音画关系。核对阅读时间和镜头重叠，发现音画争夺注意力时标记时间码并提交调整。
+Record feedback's original intent, shot/whole-video scope, strength, purpose and exceptions. Ask the Director to clarify ambiguity; do not expand it into an absolute prohibition. Narrative determines transitions; avoid mechanical rotation.
 
-逐边界记录转场类型、动机、连续重复次数及局部集中区间。代表性连续镜头通过后，仍须对完整候选进行 1× 不间断 Director 审片，记录版本、时间码、结论和必修项。技术 QA 与创意 QA 分别签署。
+Before expansion, the Director checks effective first frame, clear topic, narration addressing the core problem and a clear visual subject. Maintain a shot-by-shot rhythm table with purpose, focus, dwell, motion, transitions and audiovisual relationships. Check reading time and shot overlap; flag competing audio/visual attention by timecode and submit adjustments.
+
+At each boundary, record transition type, motivation, consecutive repetitions and local concentrations. Even after representative consecutive shots pass, the Director must review the complete candidate uninterrupted at 1×, recording version, timecodes, conclusion and required fixes. Sign technical and creative QA separately.
 
 ## Knowledge persistence
 
-1. Producer 在授权位置记录获批交付物、版本、验收证据和未解决项。新项目从当前导演入口和关联规范开始。机密材料只存放在明确授权的私有位置。
-2. 仅在单独获批公开发布时核对指定远端分支、提交和内容哈希。Portable 用户没有私人复盘或私人远端核验义务，远端验证不构成默认结项条件。
-3. 仅对已按[接入契约](19-personal-memory-integration.md)启用且另获相应操作授权的用户或维护者，按约定做私人复盘、备份及读取验证。本地缓存不能证明已备份。失败记录为未解决，不能改填 N/A。
-4. 所有适用的持久化检查完成，或明确记录不适用项及其 N/A 原因后，再独立审查本地清理候选。保护原件、唯一成果、未提交工作及证据；任何清理另行授权。
+1. The Producer records approved deliverables, versions, acceptance evidence and open issues in authorized locations. New projects start from current Director guidance and linked standards. Confidential material stays only in explicitly authorized private locations.
+2. Verify specified remote branch, commit and content hashes only when public publication is separately approved. Portable users have no private-retrospective or private-remote verification duty; remote verification is not a default closeout condition.
+3. Only users/maintainers enabled under the [integration contract](19-personal-memory-integration.md) and separately authorized for those operations perform agreed private retrospectives, backup and readback verification. Local cache does not prove backup. Record failures as unresolved, never N/A.
+4. After all applicable persistence checks complete, or inapplicable items and their N/A reasons are explicit, review local cleanup candidates separately. Protect originals, unique results, uncommitted work and evidence; all cleanup needs separate authorization.
 
-## 生产验证、复盘与公共方法回馈
+<a id="生产验证复盘与公共方法回馈"></a>
+## Production validation, retrospectives and public contribution
 
-存在推荐版本时使用推荐版本验证方法；暂无推荐版本时固定所审查的 Commit 验证，并如实标注。结项时可筛选通用经验，优先复用现有能力，发布前集中复查。获授权的维护者可从私人复盘提炼候选；不得直接搬运私人内容或自动同步。去重、脱敏、验证、贡献与发布条件见[知识演进治理](18-knowledge-evolution-governance.md)。
+Validate methods with the recommended version when one exists; otherwise pin the reviewed Commit and label it honestly. At closeout, select general lessons, prefer existing capabilities and consolidate review before publication. Authorized maintainers may derive candidates from private retrospectives; never directly transfer private content or sync automatically. See [knowledge evolution governance](18-knowledge-evolution-governance.md) for deduplication, sanitization, validation, contribution and release conditions.

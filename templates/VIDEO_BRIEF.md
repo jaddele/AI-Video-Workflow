@@ -1,28 +1,33 @@
-# 视频项目 Brief
-- 项目代号：
-- 选题：
-- 目标观众：
-- 平台/画幅：
-- 母版及发布规格（宽 × 高、帧率、容器、视频/音频编码）：
-- 预览规格与代表片段范围：
-- 安全区参考及验证设备：
-- 字幕交付（外挂 SRT / 烧录 / 两者）：
-- 预计时长：
-- 观众看完应知道/感受到什么：
-- 口播风格：本期单独定义 / 启用私有风格档案 / 需要先校准
-- 私有风格档案路径（可选，不得提交公开仓库）：
-- 观众互动目标（可选）：
-- 核心问题或冲突：
-- 事实来源：
-- 需要避免的误区：
-- 预算/成本限制：
-- 现有素材：
-- 参考视频/画面：
-- 需要创作者确认的事项：
+<a id="视频项目-brief"></a>
+# Video project Brief
 
-## 叙事切口候选
+> English (canonical) | [简体中文](zh-CN/VIDEO_BRIEF.md)
+- Project code:
+- Topic:
+- Target audience:
+- Platform / aspect ratio:
+- Master/release specifications (width × height, fps, container, video/audio codec):
+- Preview specifications and representative-segment range:
+- Safe-area reference and verification device:
+- Subtitle delivery (external SRT / burned-in / both):
+- Estimated duration:
+- What viewers should know/feel afterward:
+- Narration style: episode-specific / private style profile / calibration needed
+- Private style profile path (optional; never commit publicly):
+- Audience interaction goal (optional):
+- Core question/conflict:
+- Factual sources:
+- Misconceptions to avoid:
+- Budget / cost limits:
+- Existing assets:
+- Reference videos / visuals:
+- Creator decisions needed:
+
+<a id="叙事切口候选"></a>
+## Narrative angle candidates
 1.
 2.
 3.
 
-## 当前确认方向
+<a id="当前确认方向"></a>
+## Currently confirmed direction

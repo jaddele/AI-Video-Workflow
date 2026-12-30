@@ -1,5 +1,7 @@
 # AGENTS.md — AI Video Workflow Production Rules
 
+> English (canonical) | [简体中文](AGENTS.zh-CN.md)
+
 **Scope:** These rules apply to work in this repository and to production tasks that use it, regardless of the agent or platform.
 
 ## 1. Choose the task and memory mode
@@ -40,4 +42,3 @@ Use [the public handoff contract](docs/DIRECTOR_READ_FIRST.md#5-director-to-prod
 - Do not scan the entire disk. Read only the current stage's required project files and creator-authorized asset locations.
 - If a source, version, permission or result is unknown, label it `UNKNOWN`, `UNVERIFIED` or `BLOCKED`; never invent it.
 - Memory recovery does not authorize production operations. Follow the production workflow, quality gates, handoff integrity and cost/permission documents.
-
