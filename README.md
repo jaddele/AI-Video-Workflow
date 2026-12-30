@@ -50,7 +50,7 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 
 如需个性化上下文，在宿主中授权自己的私人 Git 远端，按[接入契约](docs/19-personal-memory-integration.md)维护远端清单。清单缺失或禁用时继续 Portable。远端不可用仅阻塞确实依赖私人上下文的工作。本机缓存不启用恢复。公共贡献与版本维护见[治理规范](docs/18-knowledge-evolution-governance.md)。
 
-其他入口：[公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [历史发布准备检查](RELEASE_READINESS.md) · [历史发布报告](FINAL_RELEASE_REPORT.md)。
+其他入口：[公开未来路线图](docs/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/AUDIO_PLAN.md) · [创作者口播风格档案](docs/13-creator-voice-profile.md) · [风格档案模板](templates/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/04-resource-map.md) · [项目与失败记忆](docs/11-workflow-memory.md) · [观众互动与悬念设计](docs/12-audience-interaction-design.md) · [质量检查](docs/08-quality-gates.md) · [真实项目消费者验收](docs/22-real-consumer-acceptance.md) · [交接完整性校验](docs/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [历史发布准备检查](RELEASE_READINESS.md) · [历史发布报告](FINAL_RELEASE_REPORT.md)。
 
 维护者见 [代码审查与发布门](docs/20-code-review-and-release-gates.md)，记录 PR head、测试合并提交与实际 main Push 的各自证据。
 
