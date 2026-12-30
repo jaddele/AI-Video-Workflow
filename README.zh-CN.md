@@ -44,14 +44,14 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 <a id="2-standalone-video-reverse-analysis-skill"></a>
 ### 2. 独立使用 Video Reverse Analysis Skill
 
-复制 [Video Reverse Analysis Skill](skills/video-reverse-analysis/SKILL.zh-CN.md) 整个目录（包括 `references/`）到获准位置，使用当前平台支持的加载方式，或直接提供 `SKILL.md` 路径。提供获准视频、分析问题、允许的操作及报告目录。Skill 从自身目录读取[报告格式](skills/video-reverse-analysis/references/zh-CN/report-format.md)；无需生产仓库、私人记忆或制作预检。
+复制 [Video Reverse Analysis Skill](skills/video-reverse-analysis/SKILL.md) 整个目录（包括 `references/`）到获准位置，使用当前平台支持的加载方式，或直接提供 `SKILL.md` 路径。`SKILL.md` 是实际执行入口；[SKILL.zh-CN.md](skills/video-reverse-analysis/SKILL.zh-CN.md) 仅供中文阅读。提供获准视频、分析问题、允许的操作及报告目录。Skill 从自身目录读取[英文规范报告格式](skills/video-reverse-analysis/references/report-format.md)；[中文报告格式](skills/video-reverse-analysis/references/zh-CN/report-format.md) 是独立的本地化阅读入口。无需生产仓库、私人记忆或制作预检。
 
 <a id="3-full-production-workflow-portable-mode-default"></a>
 ### 3. 使用完整制作工作流（Portable Mode，默认）
 
-1. 读取根目录 [AGENTS.md](AGENTS.zh-CN.md)。使用公开规范、模板与当前项目文件，不查找私人记忆、其他对话或个人资料。没有私人记忆不是阻塞项。创作者（Creator）确定目标、授权与最终验收；制片（Producer）组织项目、协调资源、执行工程并留存技术证据；导演（Director）负责选题、叙事、事实表达、视觉与声音；审查者（Reviewer）独立核验风险与验收证据。缺少独立审查时如实记录。
+1. 执行时读取根目录英文权威入口 [AGENTS.md](AGENTS.md)；[AGENTS.zh-CN.md](AGENTS.zh-CN.md) 是中文阅读译本。使用公开规范、模板与当前项目文件，不查找私人记忆、其他对话或个人资料。没有私人记忆不是阻塞项。创作者（Creator）确定目标、授权与最终验收；制片（Producer）组织项目、协调资源、执行工程并留存技术证据；导演（Director）负责选题、叙事、事实表达、视觉与声音；审查者（Reviewer）独立核验风险与验收证据。缺少独立审查时如实记录。
 2. Director 从 [Director Read First](docs/zh-CN/DIRECTOR_READ_FIRST.md) 进入，按 [生产流程与阶段门](docs/zh-CN/02-production-workflow.md) 确认当前阶段。开始制作或阶段交接前，按 [制作前预检](docs/zh-CN/16-production-preflight.md) 填写 [预检记录](templates/zh-CN/PREFLIGHT_REPORT.md)。按需复制 [模板](templates/zh-CN) 到独立单期工作目录。
-3. Producer 使用 [Video Workflow Skill](skills/video-workflow/SKILL.zh-CN.md)，按当前平台支持的方式加载，或直接提供文件路径。单期制作需要逆向分析时，按 [Integrated Production](skills/video-reverse-analysis/SKILL.zh-CN.md#integrated-production) 接入已有阶段门。
+3. Producer 实际加载 [Video Workflow Skill](skills/video-workflow/SKILL.md)，按当前平台支持的方式加载，或直接提供该文件路径；[SKILL.zh-CN.md](skills/video-workflow/SKILL.zh-CN.md) 供中文阅读。单期制作需要逆向分析时，按英文规范源 [Integrated Production](skills/video-reverse-analysis/SKILL.md#integrated-production) 接入已有阶段门。
 4. 使用 [Timeline Engine](timeline-engine/README.zh-CN.md) 将已锁定的音频和 SRT 转为音频片段、字幕、JavaScript 和报告。需要 Python 3.10 或更新版本以及本机 FFmpeg、ffprobe。引擎使用 Python 标准库。默认拒绝覆盖已有输出；明确允许覆盖时使用 `--force`。`--config` 相对启动目录，配置文件内部的相对路径相对配置文件所在目录。
 5. [能力发现器](tools/capability_discovery.py) 默认使用公开目录和公开搜索缓存：`python tools/capability_discovery.py "motion graphics" --offline`。获准联网时可去掉 `--offline`，目录无命中才搜索 GitHub 上的公开候选；不读取私人记忆。
 6. 使用 [合成演示](examples/synthetic-timeline/zh-CN/README.md) 验证生成和非顺序 seek；演示是时间轴交互，不是成片渲染器。

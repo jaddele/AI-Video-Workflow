@@ -5,7 +5,7 @@
 
 每阶段先交付可检查文件，再由创作者对该阶段的具体版本确认。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
 
-遵循根目录 [AGENTS.md](../../AGENTS.zh-CN.md)。默认使用 Portable Mode，按公开规范与当前项目文件确定阶段；不查找私人记忆。只有创作者为依赖私人记忆的个人任务授权私人远端且该仓库清单明确启用时，才按 [Personal Mode](19-personal-memory-integration.md) 交由私人仓库指导恢复。恢复失败只阻断依赖该记忆的工作，不替代或放宽本文件的阶段确认、锁定与操作授权。
+执行时遵循根目录英文权威入口 [AGENTS.md](../../AGENTS.md)；[AGENTS.zh-CN.md](../../AGENTS.zh-CN.md) 仅供中文阅读。默认使用 Portable Mode，按公开规范与当前项目文件确定阶段；不查找私人记忆。只有创作者为依赖私人记忆的个人任务授权私人远端且该仓库清单明确启用时，才按 [Personal Mode](19-personal-memory-integration.md) 交由私人仓库指导恢复。恢复失败只阻断依赖该记忆的工作，不替代或放宽本文件的阶段确认、锁定与操作授权。
 
 角色以 [Director Read First](DIRECTOR_READ_FIRST.md) 为准。按 [制作前预检](16-production-preflight.md) 核对当前阶段的输入、权限和必需证据。Reviewer 对约定范围做独立检查，标明风险和验收结论；未执行时如实记录。Creator 保留最终决定权。
 

@@ -61,7 +61,7 @@ ffprobe -version
 <a id="skill-installation-discovery-and-activation"></a>
 ## Skill 的安装、发现与激活
 
-从本仓库根目录操作。安装 [Video Workflow](../../skills/video-workflow/SKILL.zh-CN.md) 或 [Video Reverse Analysis](../../skills/video-reverse-analysis/SKILL.zh-CN.md) 时复制整个同名目录，保留 SKILL.md 与所有相对引用。逆向分析的 references/ 随目录复制。制作 Skill 涉及仓库公开文档和模板，执行时要能定位本仓库根。
+从本仓库根目录操作。安装 [Video Workflow](../../skills/video-workflow/SKILL.md) 或 [Video Reverse Analysis](../../skills/video-reverse-analysis/SKILL.md) 时复制完整的同名 Skill 目录，保留 `SKILL.md` 与所有相对引用。逆向分析的 `references/` 随目录复制。宿主实际加载各目录的 `SKILL.md`。[Video Workflow 中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 与 [Video Reverse Analysis 中文译本](../../skills/video-reverse-analysis/SKILL.zh-CN.md) 仅供阅读，不作为独立 Skill 注册或执行入口。制作 Skill 涉及仓库公开文档和模板，执行时要能定位本仓库根。
 
 | 宿主 | 项目安装示例 | 发现证据与显式调用 |
 | --- | --- | --- |

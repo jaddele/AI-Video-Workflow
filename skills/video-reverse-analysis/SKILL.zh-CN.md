@@ -10,12 +10,12 @@ description: 对获准视频逆向分析口播或可见提示词、镜头与动�
 
 > 本文件是完整中文阅读译本，不是机器执行入口；执行使用英文 `SKILL.md`。
 
-对获准的视频建立可复查的声画证据，再解释设计、提出可检验的实现假设，判断哪些方法值得迁移。使用[标准报告格式](references/zh-CN/report-format.md)，每个源版本交付一份 `reverse-analysis.md` 和必要的相对路径附件。C01–C12 是分析步骤，不是生产阶段。
+对获准的视频建立可复查的声画证据，再解释设计、提出可检验的实现假设，判断哪些方法值得迁移。执行时使用[英文规范报告格式](references/report-format.md)；[中文报告格式](references/zh-CN/report-format.md) 供阅读，每个源版本交付一份 `reverse-analysis.md` 和必要的相对路径附件。C01–C12 是分析步骤，不是生产阶段。
 
 <a id="standalone-analysis"></a>
 ## 独立分析
 
-默认独立分析。输入仅为获准的视频、分析问题、允许的操作与报告输出目录。从 **Skill 自身目录**读取 [references/report-format.md](references/zh-CN/report-format.md)，而不是从当前工作目录或安装路径推算生产仓库。不需要生产仓库、私人记忆、制作预检或完整生产流程。用已有且获准的工具做好问题所需的步骤；其余注明未执行及原因。
+默认独立分析。输入仅为获准的视频、分析问题、允许的操作与报告输出目录。执行时从 **Skill 自身目录**读取 [references/report-format.md](references/report-format.md)，不从当前工作目录或安装路径推算生产仓库；[中文译本](references/zh-CN/report-format.md) 仅供阅读。不需要生产仓库、私人记忆、制作预检或完整生产流程。用已有且获准的工具做好问题所需的步骤；其余注明未执行及原因。
 
 <a id="integrated-production"></a>
 ## 生产集成

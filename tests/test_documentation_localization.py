@@ -51,6 +51,11 @@ class DocumentationLocalizationTests(unittest.TestCase):
                     self.assertTrue(any(expected in e for e in errors), errors)
                     self.assertTrue(any('digest mismatch' in e for e in errors), errors)
             reset()
+            (root/'README.zh-CN.md').write_text(
+                original['README.zh-CN.md'].replace('guide.zh-CN.md#details', 'guide.md#details'),
+                encoding='utf-8')
+            self.assertTrue(any('Chinese navigation' in e for e in docs.validate(root)[0]))
+            reset()
             (root/'guide.zh-CN.md').unlink()
             self.assertTrue(any('missing registered file' in e for e in docs.validate(root)[0]))
             reset()

@@ -168,11 +168,29 @@ def validate(root=ROOT):
             if fragment and dest.endswith('.md') and dest in cache and fragment not in anchors(cache[dest]):
                 errors.append(f'{source}: missing anchor {target}')
             # Language switch and the bilingual inventory intentionally cross languages.
+            # Chinese instructions may name canonical machine entry files, but must
+            # also expose their paired Chinese reading editions in the same document.
             index = source in {'docs/DOCUMENTATION_INDEX.md', 'docs/zh-CN/DOCUMENTATION_INDEX.md'}
             if not index and source in en_to_zh and dest in zh_to_en and dest != en_to_zh[source]:
                 errors.append(f'{source}: English navigation targets Chinese {target}')
             if not index and source in zh_to_en and dest in en_to_zh and dest != zh_to_en[source]:
-                errors.append(f'{source}: Chinese navigation bypasses available translation {target}')
+                machine_entries = {
+                    'AGENTS.md',
+                    'skills/video-workflow/SKILL.md',
+                    'skills/video-reverse-analysis/SKILL.md',
+                    'skills/video-reverse-analysis/references/report-format.md',
+                }
+                reading_link = en_to_zh[dest]
+                source_targets = set()
+                for link in links(text):
+                    try:
+                        reading_target = local_target(root, source, link)
+                    except ValueError:
+                        continue  # The normal link pass reports this separately.
+                    if reading_target is not None:
+                        source_targets.add(reading_target[0])
+                if dest not in machine_entries or reading_link not in source_targets:
+                    errors.append(f'{source}: Chinese navigation bypasses available translation {target}')
     return errors, {'pairs': len(pairs), 'markdown_files': len(actual),
                     'preserved_exceptions': len(exceptions), 'local_links': checked_links}
 

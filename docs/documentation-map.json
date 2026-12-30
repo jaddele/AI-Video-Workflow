@@ -27,7 +27,7 @@
       "canonical": "README.md",
       "zh_CN": "README.zh-CN.md",
       "canonical_sha256": "a9ee2ddeea33c5fb9be406531f34822b98348e7e844541a1927ca165ff4de7ab",
-      "translation_sha256": "9e2bcdddcabd95c45cf5af0e6eacdef42a67c0e0ff8154eef83417ccd64b0880",
+      "translation_sha256": "a7ddee519de0eeacc623614bc52d583e8719933c10662acd59fd38541b91a688",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -45,7 +45,7 @@
       "canonical": "docs/02-production-workflow.md",
       "zh_CN": "docs/zh-CN/02-production-workflow.md",
       "canonical_sha256": "f2f2eed4f356779712abe6527bedd927d1292432a08563ae72e3c74b97c6754b",
-      "translation_sha256": "f174a0545e392fb0525eda3172b110d63701f13db33bb8f9f798ccfb21e54915",
+      "translation_sha256": "26e7f9922b95c493a65e706814a03a873e760eb9a3d2e7bd2a98c7e7f40ac905",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -175,7 +175,7 @@
       "canonical": "docs/16-production-preflight.md",
       "zh_CN": "docs/zh-CN/16-production-preflight.md",
       "canonical_sha256": "2a563986cd8ae82bc4682dc282a8b87fa20050837c02f58761bfa6fe9116061b",
-      "translation_sha256": "3282974ed08a5711b2068d7058c21ef3967db8537fdc432787c63b8c690f6710",
+      "translation_sha256": "9b6aec91704d9531f9088825d8d1f549173e798aa64acf3e9ab9a82411a01452",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -220,7 +220,7 @@
       "canonical": "docs/21-install-and-verify.md",
       "zh_CN": "docs/zh-CN/21-install-and-verify.md",
       "canonical_sha256": "9506b4a624be49748417be215c12d9cd6f8288cbdeb4eca13d846015c43c6f73",
-      "translation_sha256": "11550d2806e66f9a60b04975ab6fc41ddfd111d5a62422c051e0f23e270b2856",
+      "translation_sha256": "62f66e50001c19a059fbbbe6eb005454b627019d608128764329c935281ed953",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -229,7 +229,7 @@
       "canonical": "docs/DIRECTOR_READ_FIRST.md",
       "zh_CN": "docs/zh-CN/DIRECTOR_READ_FIRST.md",
       "canonical_sha256": "433c7a716846ff45e06d5c3c732714a5fb7be9429aa49a04a4d4d88e1ee20b36",
-      "translation_sha256": "39d33160963847898b803cee4acc8c067637ef8b3eb6627a26d2b5d2bd9ece26",
+      "translation_sha256": "c585aa4001ab3359e703d6e2d7f4f0a47a9828f9d7958a5ceb5dc31582a1a025",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -293,7 +293,7 @@
       "canonical": "skills/video-reverse-analysis/SKILL.md",
       "zh_CN": "skills/video-reverse-analysis/SKILL.zh-CN.md",
       "canonical_sha256": "451c40f6c78728d7e0f3040725a217b69db75b428434d5c356f6bb3c94c25d19",
-      "translation_sha256": "47cf8326417ffceab5369d754ee03169b5290530201e010fc15f32e519547733",
+      "translation_sha256": "6fb7c350aa0108f771062315a9a53eaf66f9a520e4802103e2e840d2dfbcf2bc",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -314,7 +314,7 @@
       "canonical": "skills/video-workflow/SKILL.md",
       "zh_CN": "skills/video-workflow/SKILL.zh-CN.md",
       "canonical_sha256": "8038bf4f028c1ab72de79997c8c55de2d4984c1812f2775828b1a8b58b152535",
-      "translation_sha256": "b61a13b6d915b70631fb356722a43aa4d56cc8fcf2cb6942bef5825065e1f5c7",
+      "translation_sha256": "c0826c4f3609117fec1e6fb0554474be539814fc0043fc219ed1d1bfe1628135",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

@@ -19,7 +19,7 @@ description: 指导从 Brief、脚本到分镜、预览及审片的分阶段视�
 <a id="research按需逆向分析"></a>
 ## 研究：按需逆向分析
 
-单期制作需要逆向分析、提取口播或可见提示词、解释某个镜头或动效、或迁移参考视频的设计原理时，按需调用 [Video Reverse Analysis](../video-reverse-analysis/SKILL.zh-CN.md)，明确选择其 `Integrated Production` 路线。交接源版本、授权范围、问题、目标镜头、成本上限和报告位置。按任务选 `QUICK`、`TARGETED` 或 `FULL`；提取或单镜问题通常用 `TARGETED`，普通内容摘要不自动调用，也不自动升级为 `FULL`。纯独立分析直接使用该 Skill，不进入本制作流程。
+单期制作需要逆向分析、提取口播或可见提示词、解释某个镜头或动效、或迁移参考视频的设计原理时，按需调用英文执行入口 [Video Reverse Analysis](../video-reverse-analysis/SKILL.md)；[中文译本](../video-reverse-analysis/SKILL.zh-CN.md) 供阅读。调用时明确选择其 `Integrated Production` 路线。交接源版本、授权范围、问题、目标镜头、成本上限和报告位置。按任务选 `QUICK`、`TARGETED` 或 `FULL`；提取或单镜问题通常用 `TARGETED`，普通内容摘要不自动调用，也不自动升级为 `FULL`。纯独立分析直接使用该 Skill，不进入本制作流程。
 
 交付 `reverse-analysis.md` 和必要附件；按当前阶段把设计判断、镜头调整、验证方案、复验记录或经验分别引用到已有的 `style-guide.md`、`storyboard.md`、`tool-plan.md`、`review.md` 或 `retrospective.md`。Producer 交证据，Director 独立判断迁移价值，Creator 决定采用。C01–C12 不新增生产阶段，不改变原有阶段门、审批或记忆恢复规则，不自动修改已批准内容。
 

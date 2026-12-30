@@ -10,7 +10,7 @@
 
 本流程是轻量检查表，不是要求每次重新扫描整台电脑或完整重读仓库。只检查当前阶段真正依赖的输入、工具和权限。默认不新增依赖、不安装、不下载、不联网、不修改用户配置。确实需要远程状态或网络检索时，将其作为单独操作按 docs/05-cost-and-permission.md 核对范围；任何可能触发安装、下载、云端调用或全局修改的检查都必须先停下来确认。
 
-这是正式制作的预检，不是 [Standalone Analysis](../../skills/video-reverse-analysis/SKILL.zh-CN.md#standalone-analysis) 的启动条件。Portable Mode 以公开规范和项目文件为输入，不定位私人仓库。仅对已申请[远端接入](19-personal-memory-integration.md) 且确实依赖私人上下文的任务，将未恢复的必需记忆记为 `BLOCKED`；现有项目输入、权限和阶段确认的要求不变。
+这是正式制作的预检，不是 [Standalone Analysis](../../skills/video-reverse-analysis/SKILL.md#standalone-analysis) 的启动条件；[中文说明](../../skills/video-reverse-analysis/SKILL.zh-CN.md#standalone-analysis) 仅供阅读。Portable Mode 以公开规范和项目文件为输入，不定位私人仓库。仅对已申请[远端接入](19-personal-memory-integration.md) 且确实依赖私人上下文的任务，将未恢复的必需记忆记为 `BLOCKED`；现有项目输入、权限和阶段确认的要求不变。
 
 <a id="result-states"></a>
 ## 结果状态
@@ -39,7 +39,7 @@
 <a id="2-confirm-director-deliverables-and-role-boundaries"></a>
 ### 2. 确认导演交付与角色边界
 
-导演入口为 [Director Read First](DIRECTOR_READ_FIRST.md)。制片入口为 [Video Workflow Skill](../../skills/video-workflow/SKILL.zh-CN.md)。涉及独立验收时记录审查者、核验范围与风险，创作者保留最终决定权。
+导演入口为 [Director Read First](DIRECTOR_READ_FIRST.md)。制片实际执行入口为 [Video Workflow Skill](../../skills/video-workflow/SKILL.md)；[中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 仅供阅读。涉及独立验收时记录审查者、核验范围与风险，创作者保留最终决定权。
 
 正式制作前，按当前阶段检查是否已有适用且获创作者确认的文件：
 
