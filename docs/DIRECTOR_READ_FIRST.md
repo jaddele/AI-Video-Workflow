@@ -75,7 +75,7 @@ Do not invent a visual solution when a useful community example may already exis
 
 1. Identify the current stage using the [production workflow](02-production-workflow.md) and the [production preflight](16-production-preflight.md). The Producer follows the [Video Workflow Skill](../skills/video-workflow/SKILL.md).
 2. Read only the relevant content-type format, visual, audience, and audio guidance. Do not load every document by default.
-3. Inspect confirmed creator decisions, existing assets, and previous review notes before proposing changes.
+3. Inspect confirmed creator decisions, existing assets, and previous review notes before proposing changes. Prefer the most recent Creator-accepted visual system and cite its version; inherit principles, not copied shot sequences.
 4. Produce the creative deliverables appropriate to the stage: brief, research and factual framing, script, style guide / visual bible, storyboard, motion intent, or audiovisual review notes.
 5. For important shots, state the knowledge or emotional goal, main visual, intended movement, audience focus, reference rationale, and what must remain readable. Do not prescribe implementation code unless it is necessary to communicate the visual intent.
 6. Obtain creator approval at the applicable stage gate.
@@ -89,9 +89,11 @@ The Director remains the creator’s primary point of contact. The Producer work
 
 ### Retention Audit and music review
 
-The Director conducts the [Retention Audit](08-quality-gates.md#retention-audit) on the exact script version. The Creator confirms the reviewed version and any subjective trade-offs. The Producer checks the record and status before script lock or recording.
+Use the [task triggers and dependencies](02-production-workflow.md#task-triggers-and-dependencies) rather than treating every named stage as mandatory. Keep Script/content planning; integrate Retention Audit into creation. Match storyboard detail to complexity, sample scope to risk and retrospective depth to value. Full production and full preview remain required. Independent tasks may proceed in parallel; an unmet condition blocks only dependent work, without waiving applicable quality or authorization gates.
 
-Before recording, the Director selects the music direction and candidates. After Timeline Lock, the Director listens to the selected audio and confirms the downbeats, phrasing, and rhythm in the Beat Map. The Producer supplies file hashes, signal measurements, timeline mappings, and playback evidence. Use the [audio plan](../templates/AUDIO_PLAN.md).
+The Director conducts the [Retention Audit](08-quality-gates.md#retention-audit) on the exact script version. The Creator confirms the reviewed narration version and any subjective trade-offs. The Producer checks the record and status before narration script lock or recording. Without narration, retain the relevant audience/content checks without creating a recording gate.
+
+Only when music is needed, the Director selects its direction and candidates; finish before recording if the selected music constrains narration. Only for precise music synchronization, after the applicable inputs/timebase are locked, the Director listens to the selected audio and confirms the downbeats, phrasing, and rhythm in the Beat Map. The Producer supplies file hashes, signal measurements, timeline mappings, and playback evidence. Use the [audio plan](../templates/AUDIO_PLAN.md).
 
 ## 5. Director-to-Producer handoff
 

@@ -44,8 +44,8 @@
     {
       "canonical": "docs/02-production-workflow.md",
       "zh_CN": "docs/zh-CN/02-production-workflow.md",
-      "canonical_sha256": "c513f5c3076bec61b55e4d68698a5428a183557a4734af88e1d3ff8ef36150f9",
-      "translation_sha256": "5675a23dd89f763e5c2ff264862cc0708a058f93d9a1d1b5adaecb18bf76b9d7",
+      "canonical_sha256": "58eafc64efe1d2ce6049d1cd270745e6dd82bd13aa13f46edb5345dbd2536148",
+      "translation_sha256": "33b373010c51e16950003e5f3e7b3ba77ab7317072c2fbb8b2b2242395868682",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -237,8 +237,8 @@
     {
       "canonical": "docs/DIRECTOR_READ_FIRST.md",
       "zh_CN": "docs/zh-CN/DIRECTOR_READ_FIRST.md",
-      "canonical_sha256": "433c7a716846ff45e06d5c3c732714a5fb7be9429aa49a04a4d4d88e1ee20b36",
-      "translation_sha256": "561c10eb70b5a369152cdc15961a854001cd638caef7c60baa7866f46363a4b2",
+      "canonical_sha256": "9915ddd41e9bd3757ef88756ba358dc2aad8cd30e1e159785f94c2db41561090",
+      "translation_sha256": "fad54cff3c12938dbce01d7471594b923cbaf76450baec7939a60f649af67f4f",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -322,8 +322,8 @@
     {
       "canonical": "skills/video-workflow/SKILL.md",
       "zh_CN": "skills/video-workflow/SKILL.zh-CN.md",
-      "canonical_sha256": "8038bf4f028c1ab72de79997c8c55de2d4984c1812f2775828b1a8b58b152535",
-      "translation_sha256": "c0826c4f3609117fec1e6fb0554474be539814fc0043fc219ed1d1bfe1628135",
+      "canonical_sha256": "78f544b6057f1ae13f219ca31e25fd8d7f87aef44ef1a2ea4589385c7be912ad",
+      "translation_sha256": "e20c39fdb3a183e4174dd4260cd29d0b5b05207c2209d07fdff479d7ed2c374b",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

@@ -34,12 +34,12 @@ description: 指导从 Brief、脚本到分镜、预览及审片的分阶段视�
 
 仅在明确获准使用私人摘要时，按 [记忆规范](../../docs/zh-CN/11-workflow-memory.md) 复用相关短摘要；当前用户指令和已批准版本优先。只有获准写入且项目决定已确认、做法可复用或故障原因／修复已验证时才记录，未确认原因标记为假设。
 
-1. 协助 Director 准备选题、受众、事实来源、目标、平台、预算和限制，形成 Brief。可选创作者口播风格档案沿用 `docs/13-creator-voice-profile.md`，仅使用已授权样本。
-2. Director 提交拟录脚本和美术方向给 Creator，并独立完成 [Retention Audit](../../docs/zh-CN/08-quality-gates.md#retention-audit)。Producer 核对 `script.md` 记录、脚本版本、`PASS`、Creator 确认和必修项关闭情况。缺记录、版本不匹配、`REVISE` 或未关闭必修项时，停止口播稿锁定及录音准备。事实和安全问题必须修复并复核。
-3. 录音前由 Director 在 `audio-plan.md` 完成音乐预选，核查版权及授权范围。录音后按 `docs/10-voice-and-timeline.md` 核对 WAV/SRT 并完成 Timeline Lock，再依据 `templates/AUDIO_PLAN.md` 建立正式 Beat Map。Producer 核验音乐版本、SHA-256、`lock_id` 并提交实际测量证据。只有已存在或获批的分析工具才能用于 BPM、beat、onset 检测。无工具时保留未测项并附听辨时间码。Director 听辨重拍、乐句和节奏，确认对应版本的 Beat Map。确认前只可推进获准的粗分镜和非时码准备。音乐版本或映射改变时复核受影响事件。
-4. 依据已确认的 Beat Map 和 Director 的 Visual Rhythm Map 进行正式动效细化。按 `templates/STORYBOARD.md` 核对视觉状态、焦点、转场、阅读停留和节拍或留白。复用本机授权素材及 FFmpeg/ffprobe 做媒体检查、裁切和混音。SFX 按事件和许可落位，没有合适素材时保留 cue 计划；只在工具、格式和授权明确时导出 stems。默认使用已有素材，未经授权不生成音乐、不调用付费服务。
-5. 延续现有制作前工具、规格、成本、许可和范围核验。跨 Agent 或目录交接按 `docs/15-handoff-integrity.md` 执行。安装、下载、付费、上传、覆盖和发布按各自授权处理。
-6. Producer 提交样片和技术 QA，Director 完成创意审片，Creator 确认后扩展。全片预览执行 `templates/REVIEW.md` 的 Mobile Audio Review。分别记录技术测量、桌面监听、手机扬声器实听及 Creator 结论，缺少实听证据时保持 `UNVERIFIED`。
-7. 候选变更后复核受影响的字幕、画面、节拍或音频听审项。最终渲染与发布按单独授权执行，保留实测和未验证项。
+1. 协助 Director 准备选题、受众、事实来源、目标、平台、预算和限制，形成 Brief。按[任务触发与依赖](../../docs/zh-CN/02-production-workflow.md#task-triggers-and-dependencies)选择研究、音乐、人声、素材及 Beat Map，与现有规划合并 Tool Routing。优先继承 Creator 最近认可的视觉体系并注明版本，不机械复制镜头。可选口播风格档案按 `docs/13-creator-voice-profile.md` 仅使用授权样本。
+2. 保留 Script／内容规划，将 [Retention Audit](../../docs/zh-CN/08-quality-gates.md#retention-audit) 内置于创作，默认不另开一轮或增加 Agent。有旁白时 Director 提交拟录脚本和美术方向给 Creator；Producer 核对 `script.md`、版本、`PASS`、Creator 确认和必修项关闭。缺记录、版本不匹配、`REVISE` 或未关闭必修项时，停止口播稿锁定及录音准备。事实和安全问题必须修复并复核。无旁白时保留内容检查与适当提纲，不制造人声 WAV/SRT 或录音门禁。
+3. 需要音乐时 Director 在 `audio-plan.md` 预选并核对权利；音乐约束口播时须在录音前完成。旁白启用时明确获批音频版本和时基；仅所选字幕、同步或正式交接路径需要时，才按 `docs/10-voice-and-timeline.md` 核对 WAV/SRT 及 Timeline Lock。只有音乐需要精确节奏／同步时，才按 `templates/AUDIO_PLAN.md` 建立正式 Beat Map。Producer 核验实际音乐／输入版本、SHA-256 和适用 `lock_id`；仅已有或获批工具可测 BPM、beat、onset。无工具时保留未测项和带时码听辨证据。Director 实听并确认该 Beat Map 版本；确认前只暂停依赖该图的动效，无依赖且获准工作可继续。音乐版本／映射变化时复核受影响事件。选择正式生产 loader 时全部既有批准／输入验证仍必须满足，不得削弱。
+4. 分镜细度按复杂度，按 `templates/STORYBOARD.md` 保持状态、焦点、转场和阅读停留。仅音乐关联动效使用已确认 Beat Map；无图时按明确的项目时基与叙事节奏工作。素材／音频按需准备并追溯权利，复用授权本地素材及 FFmpeg/ffprobe；SFX 按有意义事件安排。stems 仅在工具、格式与授权明确时导出。默认使用已有素材，未经授权不生成音乐或调用付费服务。
+5. 只核对启用工作真正需要的工具、规格、成本、许可和范围，复用已验证工具规划。跨 Agent／目录交接按 `docs/15-handoff-integrity.md`。安装、下载、付费、上传、覆盖和发布分别按授权处理。无依赖任务可并行，但不得并行改同一文件；失败只阻塞依赖任务。
+6. 不确定性、集成风险或高返工成本触发样片，Producer 提交技术 QA，Director 审片，Creator 确认后才扩展依赖工作。跳过样片仍必须全片制作和全片预览。对实际声音执行 `templates/REVIEW.md` 中适用的 Mobile Audio Review，分别记录技术测量、桌面实听、手机扬声器实听和 Creator 结论；缺少必需实听证据保持 `UNVERIFIED`。无声时听审不适用，不制造 PASS。
+7. 变更后复核受影响字幕、画面、节拍或听审项。Render 按约定交付触发，最终发布版在发布时准备，均保留适用授权。默认在现有记录中简记结果／问题／经验／未知；深度成本／ROI 分析需有价值问题和证据，不要求 Creator 计时或维护第二套账本。
 
 仓库内可用 [阶段流程](../../docs/zh-CN/02-production-workflow.md)、[模板](../../templates/zh-CN)、[成本规范](../../docs/zh-CN/05-cost-and-permission.md)、[观众互动与悬念设计](../../docs/zh-CN/12-audience-interaction-design.md)、[创作者口播风格档案](../../docs/zh-CN/13-creator-voice-profile.md)、[配乐分析与音效设计](../../docs/zh-CN/14-audio-direction-and-sound-design.md) 与 [质量检查](../../docs/zh-CN/08-quality-gates.md)。文档链接供仓库源文件浏览。执行时从已核实的仓库根目录寻找对应文件。

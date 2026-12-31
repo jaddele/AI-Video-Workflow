@@ -3,31 +3,62 @@
 
 > [English](../02-production-workflow.md) | 简体中文（完整译本；英文为唯一规范源）
 
-每阶段先交付可检查文件，再由创作者对该阶段的具体版本确认。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
+对适用工作先交付可检查文件，再由创作者确认具体版本；复用现有记录，不为每个阶段另开文件。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
 
 执行时遵循根目录英文权威入口 [AGENTS.md](../../AGENTS.md)；[AGENTS.zh-CN.md](../../AGENTS.zh-CN.md) 仅供中文阅读。默认使用 Portable Mode，按公开规范与当前项目文件确定阶段；不查找私人记忆。只有创作者为依赖私人记忆的个人任务授权私人远端且该仓库清单明确启用时，才按 [Personal Mode](19-personal-memory-integration.md) 交由私人仓库指导恢复。恢复失败只阻断依赖该记忆的工作，不替代或放宽本文件的阶段确认、锁定与操作授权。
 
 角色以 [Director Read First](DIRECTOR_READ_FIRST.md) 为准。按 [制作前预检](16-production-preflight.md) 核对当前阶段的输入、权限和必需证据。Reviewer 对约定范围做独立检查，标明风险和验收结论；未执行时如实记录。Creator 保留最终决定权。
 
+<a id="task-triggers-and-dependencies"></a>
+## 任务触发与依赖
+
+原始决策称本工作流为“13 个环节”，但实际列举了更多环节名称。保留这一历史口径及下方既有阶段标签；本表不重新定义或编号。按 Brief 和真实依赖选择工作，不要求每期完成每一行。省略事项及原因只需简记在现有项目记录中，不另建跳过阶段报告，也不增加审批。
+
+| 环节 | 触发条件与依赖 |
+|---|---|
+| Brief | 必须；明确受众、目标、交付、限制和适用工作。 |
+| Research | 事实、争议观点或来源需要调查时触发；未解决发现只阻塞依赖它的主张或工作。事实准确性始终有效。 |
+| Script | 保留内容／脚本环节。有旁白时需要带版本的拟录脚本；无旁白时使用所需细度的精简内容／画面文字提纲。 |
+| Retention Audit | 内置于内容创作和修订；核对观众理解、承诺与兑现，默认不另开审查轮或增加 Agent。有旁白的脚本锁定仍须满足下方同版本审核与必修项关闭要求。 |
+| Art Direction | 必须明确视觉方向；优先继承 Creator 最近一期明确认可的视觉体系并注明版本，继承原则而非机械复制镜头。改变方向仍需适用批准。 |
+| 音乐预选 | 需要音乐时触发。在依赖音乐的工作前确认方向和权利；选定音乐约束口播时须在录音前完成。无 BGM 不产生音乐预选依赖。 |
+| Voice | 使用旁白时触发；录音依赖获批脚本及适用录音门禁。无旁白不制造人声 WAV/SRT 或人声锁定。 |
+| Beat Map | 音乐精确参与节奏或同步时触发；依赖所选音乐版本及实际使用的时基／锁定输入。其确认只阻塞绑定该图的动作或事件。 |
+| Storyboard | 必须，细化程度按复杂度：简单内容可用镜头顺序；复杂动效需状态、焦点、转场和时序。仅在旁白／Beat Map 启用时依赖相应锁定输入。 |
+| Tool Routing | 与现有项目规划合并，复用已验证技术栈；仅在能力、依赖、费用或限制变化时重新规划。 |
+| Assets & Audio | 仅对真正需要的素材、声音或处理触发，依赖相应方向和权利明确。 |
+| Sample | 新技术／视觉语言不确定、集成风险或高返工成本时触发，并选择代表性范围。已知低风险工作可在获批范围内直接全片制作。 |
+| Full Production | 必须覆盖约定全时长；依赖获批方向和实际使用输入，只有触发样片时才依赖样片。 |
+| Full Preview | 必须，连续审查全时长的叙事、事实、画面、文字及实际声音；样片不能替代。 |
+| Render | 按最终交付规格触发，依赖通过的全片预览、适用技术检查和渲染授权。 |
+| Final Release | 实际准备发布时触发；核对发布候选，发布操作另行授权。 |
+| Retrospective | 默认在现有记录中简记结果、重要问题、可复用经验和未知项。仅在有明确决策价值及足够证据时深入时间／成本／ROI，不要求 Creator 手动计时。 |
+
+无依赖工作可并行，例如研究、已获准的视觉参考、权利核对和既有工具准备可在不依赖未决事项时重叠进行。旁白时序等待锁定录音；音乐同步事件等待相关 Beat Map 确认。失败只阻塞依赖任务。不得并行修改同一文件或锁定输入。
+
+跳过环节不豁免事实准确、权利、可读性、适用技术验证、全片审查及 Creator 决定权。声音／设备实听针对实际声音；无声内容不制造听审证据。旁白始终需获批版本和时基，但旁白本身不自动要求 SRT。Timeline Lock、摘要、Manifest、字幕规范化和深度消费者检查按所选路径的需要适用。一旦选择正式生产 loader，下方契约的全部批准／输入验证仍然必须满足，工作流按需不削弱 API。
+
+以下交付细节仅适用于已触发工作。
+
 | 阶段 | 工作内容 | 主要负责人 | 交付物 | 提交确认时应具备 |
 |---|---|---|---|---|
 | 0 Brief | 选题、受众、平台、时长、目标 | Director + Creator | `brief.md` | 方向、画幅、目标输出与预算已明确 |
 | 1 Research | 事实核验、来源、争议点 | Director | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
-| 2 Script | 口播结构、钩子、节奏、互动点 | Director + Creator | `script.md` | 拟录脚本有版本号，进入独立审核 |
-| 2A Retention Audit | 以目标观众视角独立审核脚本 | Director 审核，Creator 确认 | `script.md` 审核记录 | 同版本 PASS、Creator 确认且必修项已关闭，才可锁定口播稿和开始录音 |
+| 2 Script | 口播结构、钩子、节奏、互动点 | Director + Creator | `script.md` | 拟录脚本有版本号，内含受众视角审核 |
+| 2A Retention Audit | 在创作中以目标观众视角审核脚本 | Director 审核，Creator 确认 | `script.md` 审核记录 | 同版本 PASS、Creator 确认且必修项已关闭，才可锁定口播稿和开始录音 |
 | 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | Director + Creator | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
-| 3A 音乐预选 | 确认音乐风格、候选、情绪结构及授权范围 | Director + Creator | `audio-plan.md` 录前预选 | 录音前完成 |
-| 4 Voice | 真人录音，导出并校订 SRT | Creator + Producer | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
-| 4A 正式 Beat Map | WAV/SRT 完成 Timeline Lock 后分析所选音乐，人工听辨重拍和乐句 | Producer 核验与测量，Director 听辨确认 | `audio-plan.md` Beat Map 与事件表 | Beat Map 确认前暂停正式动效细化，允许已授权的粗分镜和非时码准备 |
-| 5 Storyboard | 依据锁定音频和 Beat Map 完成分镜与 Visual Rhythm Map | Director 设计，Producer 映射时码与核对可行性 | `storyboard.md`，制作交接见 [shots.json 下游消费契约](#shotsjson-downstream-consumer-contract) | 覆盖锁定时长，重要视觉节点含状态变化、观众焦点、阅读停留、转场和节拍或留白 |
+| 3A 音乐预选 | 确认音乐风格、候选、情绪结构及授权范围 | Director + Creator | `audio-plan.md` 录前预选 | 选定音乐约束口播时在录音前完成 |
+| 4 Voice | 明确旁白版本／时基；字幕或所选交接需要时导出并校订 SRT | Creator + Producer | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
+| 4A 正式 Beat Map | WAV/SRT 完成 Timeline Lock 后分析所选音乐，人工听辨重拍和乐句 | Producer 核验与测量，Director 听辨确认 | `audio-plan.md` Beat Map 与事件表 | 仅绑定已触发 Beat Map 的动效在确认前暂停，允许已授权的粗分镜和非时码准备 |
+| 5 Storyboard | 按所需细度完成分镜，仅在启用时使用锁定音频和 Beat Map | Director 设计，Producer 映射时码与核对可行性 | `storyboard.md`，制作交接见 [shots.json 下游消费契约](#shotsjson-downstream-consumer-contract) | 覆盖锁定时长，重要视觉节点含状态变化、观众焦点、阅读停留、转场和节拍或留白 |
 | 6 Tool Routing | 确定最小可行工具与范围 | Producer 提案，Director 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
 | 7 Assets & Audio | 准备插画、图表、录屏、实拍、BGM、音效、字体，并依据锁定人声形成声音方案 | Director 定方向，Producer 处理，Creator 审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
-| 8A 样片 | 实现一个代表性片段并审片 | Producer 实现，Director 审片，Creator 确认 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
+| 8A 样片 | 实现一个代表性片段并审片 | Producer 实现，Director 审片，Creator 确认 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 触发样片时，通过其门禁后才扩展依赖的全片工作 |
 | 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Producer | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
-| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director 与 Creator 审片，Producer 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 完成 Mobile Audio Review，必修项已关闭且最终渲染授权已记录 |
+| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director 与 Creator 审片，Producer 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 完成适用的 Mobile Audio Review，必修项已关闭且最终渲染授权已记录 |
 | 10 Render | 最终规格渲染、转码、混音 | Producer | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
 | 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | Creator + Director + Producer | `output/release-vNN.mp4`、按需配套的 SRT、封面、`review.md` | 最终候选音频如有变化，复验受影响的听审项目。发布动作另行确认 |
-| 12 Retrospective | 记录时间、成本、问题和可复用组件 | Director + Producer | [复盘记录](../../templates/zh-CN/RETROSPECTIVE.md)、[单期私有成本账本](05-cost-and-permission.md#episode-production-cost-ledger) | 审片和授权记录已归档，复盘引用账本摘要 |
+| 12 Retrospective | 默认简记结果、问题和经验；时间成本仅在有价值和证据时分析 | Director + Producer | [复盘记录](../../templates/zh-CN/RETROSPECTIVE.md)、[单期私有成本账本](05-cost-and-permission.md#episode-production-cost-ledger) | 归档适用审片／授权；仅在相关时引用已有账本 |
 
 收官时按[知识持久化规则](17-continuous-review-and-delivery.md#knowledge-persistence)核对约定的存储位置；公开制作不要求配置私人远端。
 
@@ -36,7 +67,9 @@
 
 真实项目消费者接入后的证据采集、全长输出验收与证据等级见 [真实项目消费者接入与生产证据验收](22-real-consumer-acceptance.md)。本节定义数据契约，该文档补充实际消费与成片证据边界。
 
-第 5 阶段向 Assets 和制作工程交接时，用 [`storyboard.py`](../../timeline-engine/storyboard.py) 将 `storyboard.md` 主表与从第 0 个采样帧到音频末尾的完整 v2 候选编译为派生文件 `shots.json`。交接时同时提供同版本的分镜、候选目录、项目确认的 `lock_id` 和帧率。生产导出须使用 `--require-approval`，并一并传入 `--approval`（项目正式批准的 Timeline Lock JSON）、`--audio`（已锁定的源 PCM WAV）、`--srt`（已锁定的工作 SRT）。参数和复验命令见 [Timeline Engine](../../timeline-engine/README.zh-CN.md#validate-existing-shotsjson)。
+无旁白／音频的项目可按明确的项目时长和时基使用轻量分镜，不必制造 WAV/SRT 或调用正式 loader；选择正式 loader 时，下方既有要求全部保留。
+
+项目选择现有基于音频的 shots.json 正式交接路径时，用 [`storyboard.py`](../../timeline-engine/storyboard.py) 将 `storyboard.md` 主表与从第 0 个采样帧到音频末尾的完整 v2 候选编译为派生文件 `shots.json`。交接时同时提供同版本的分镜、候选目录、项目确认的 `lock_id` 和帧率。生产导出须使用 `--require-approval`，并一并传入 `--approval`（项目正式批准的 Timeline Lock JSON）、`--audio`（已锁定的源 PCM WAV）、`--srt`（已锁定的工作 SRT）。参数和复验命令见 [Timeline Engine](../../timeline-engine/README.zh-CN.md#validate-existing-shotsjson)。
 
 **顶层字段**
 
@@ -82,8 +115,8 @@
 
 | 确认点 | 证据 | 通过后可推进 |
 |---|---|---|
-| 样片 | 锁定录音下的 5–10 秒代表片段。记录来源时间范围、画幅、预览规格和候选版本。创作者确认镜头语言、画面风格、字幕可读性与口播关键落点。 | 按已确认工具计划扩展全片，制作全片预览。 |
-| 全片预览 | 低成本全时长候选。审查事实、叙事连续性、全片音画与字幕、重要画面和未关闭问题。对候选按 [Mobile Audio Review](08-quality-gates.md#mobile-audio-review) 记录手机实听。 | 在已有授权覆盖最终规格、时长和费用的前提下开始母版渲染。 |
+| 样片 | 按风险触发样片时，依据实际项目时基选取 5–10 秒代表片段；有旁白时使用锁定录音。记录来源时间范围、画幅、预览规格和候选版本。创作者确认镜头语言、画面风格、字幕可读性与口播关键落点。 | 按已确认工具计划扩展全片，制作全片预览。 |
+| 全片预览 | 低成本全时长候选。审查事实、叙事连续性、全片音画与字幕、重要画面和未关闭问题。对有声音的候选按 [Mobile Audio Review](08-quality-gates.md#mobile-audio-review) 记录手机实听。 | 在已有授权覆盖最终规格、时长和费用的前提下开始母版渲染。 |
 | 最终发布版 | 对母版或剪映实际导出的发布文件复查编码、帧率、尺寸、音画、字幕、封面和素材权利。需提供源文件与交付物的版本关联。 | 归档已通过的发布版。如需上传或公开，再确认平台、范围与操作。 |
 
 每次在 `review.md` 记录阶段、候选文件、锁定编号、审查者（Reviewer）及独立核验范围、证据、必修问题、复验结果和创作者结论。结论用「通过 / 修改后再审 / 暂停」。必修项全部关闭后提交通过申请。候选有变更时生成新版本，复查受影响的条目及相关上下游；当前待交付版本需要新的确认记录。具体验收项见 [质量验收](08-quality-gates.md)，工具和费用授权见 [成本与权限](05-cost-and-permission.md)。
@@ -91,14 +124,14 @@
 <a id="key-rules"></a>
 ## 关键规则
 
-- **先完成 Retention Audit 和音乐预选，再录音。** 用录后锁定的 WAV/SRT 和已确认的 Beat Map 设计正式动效。较简短的视频可将低成本预览同时提交为样片和全片预览，仍分别确认两组验收项。
+- **将 Retention Audit 内置于脚本创作；录音前满足适用旁白门禁。** 只有音乐约束口播时须在录音前预选。旁白启用时使用锁定 WAV/SRT，仅精确音乐关联动效依赖已确认 Beat Map。较简短的视频可将低成本预览同时提交为样片和全片预览，仍分别确认两组验收项。
 - **脚本阶段检查观众互动。** 默认寻找一个与知识内容自然结合的预测、判断、选择或具体评论问题，并设计揭晓/反馈；不适合时允许不加，不为互动而互动。已完成并确认的脚本不因新增规范而自动返工。
 - **先复用本地环境。** 先在低成本预览中检查构图、镜头、节奏和性能。新增工具按 `tool-plan.md` 申报用途、替代方案、成本、许可与回滚方式。
 
 <a id="additional-continuous-shot-review"></a>
 ## 连续镜头审查补充
 
-全片扩展前由 Director 审核代表性连续镜头，记录转场意图和重复情况。全片完成后执行 1× 连续审片并登记时间码。执行办法见[连续审片与交付检查](17-continuous-review-and-delivery.md)。
+触发样片时，扩展依赖的全片工作前由 Director 审核代表性连续镜头，记录转场意图和重复情况。全片完成后执行 1× 连续审片并登记时间码。执行办法见[连续审片与交付检查](17-continuous-review-and-delivery.md)。
 
 <a id="global-project-state"></a>
 ## 全局项目状态

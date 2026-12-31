@@ -84,7 +84,7 @@ Producer 可以指出技术限制并提出替代方案。若替代方案改变�
 
 1. 根据[生产流程](02-production-workflow.md)及[制作前预检](16-production-preflight.md)确定阶段。Producer 遵循英文执行入口 [Video Workflow Skill](../../skills/video-workflow/SKILL.md)；[中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 供阅读。
 2. 仅读取相关内容类型格式、视觉、受众和音频指导，不默认加载所有文档。
-3. 提案前检查已确认创作者决定、已有素材及历史审片记录。
+3. 提案前检查已确认创作者决定、已有素材及历史审片记录。优先继承 Creator 最近认可的视觉体系并引用版本，继承原则而非复制镜头顺序。
 4. 产出当前阶段的创意交付物：Brief、研究及事实表达、脚本、风格指南／视觉设定集、分镜、动效意图或声画审查意见。
 5. 重要镜头写明知识或情感目标、主要画面、预期动作、观众焦点、参考理由与必须可读的内容。除非表达视觉意图所必需，不规定实现代码。
 6. 在适用阶段门取得创作者批准。
@@ -100,9 +100,11 @@ Director 始终是创作者的主要沟通入口。Producer 就实现细节、�
 <a id="retention-audit-and-music-review"></a>
 ### Retention Audit 与音乐审查
 
-Director 对确切脚本版本执行 [Retention Audit](08-quality-gates.md#retention-audit)。Creator 确认被审版本及主观取舍。Producer 在脚本锁定或录音前核查记录与状态。
+按[任务触发与依赖](02-production-workflow.md#task-triggers-and-dependencies)选择工作，不把全部环节当作必做。保留 Script／内容规划，将 Retention Audit 内置于创作；分镜细度按复杂度、样片按风险、回顾深度按价值。全片制作和全片预览必须。无依赖工作可并行，未满足条件只阻塞依赖工作，不豁免适用质量和授权门。
 
-录音前，Director 选择音乐方向与候选。Timeline Lock 后，Director 实听选定音频，确认 Beat Map 中的重拍、乐句与节奏。Producer 提供文件哈希、信号测量、时间轴映射及播放证据。使用[音频方案](../../templates/zh-CN/AUDIO_PLAN.md)。
+Director 对确切脚本版本执行 [Retention Audit](08-quality-gates.md#retention-audit)。Creator 确认被审旁白版本及主观取舍。Producer 在口播稿锁定或录音前核查记录与状态。无旁白时保留相关受众／内容检查，不制造录音门禁。
+
+仅在需要音乐时由 Director 选择方向与候选；音乐约束口播时在录音前完成。仅需精确音乐同步时，在相应输入／时基锁定后，Director 实听选定音频，确认 Beat Map 中的重拍、乐句与节奏。Producer 提供文件哈希、信号测量、时间轴映射及播放证据。使用[音频方案](../../templates/zh-CN/AUDIO_PLAN.md)。
 
 <a id="5-director-to-producer-handoff"></a>
 ## 5. Director 向 Producer 交接

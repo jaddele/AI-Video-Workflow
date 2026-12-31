@@ -3,31 +3,61 @@
 
 > English (canonical) | [简体中文](zh-CN/02-production-workflow.md)
 
-Deliver inspectable files at each stage before asking the Creator to confirm that stage's specific version. Multiple deliverables may be confirmed in one response if each stage and version is identified separately.
+For applicable work, deliver inspectable files before asking the Creator to confirm the specific version; reuse existing records instead of opening every stage. Multiple deliverables may be confirmed in one response if each stage and version is identified separately.
 
 Follow the root [AGENTS.md](../AGENTS.md). Portable Mode is the default: determine the stage from public standards and current project files; do not look for private memory. Only when the Creator authorizes a private remote for a personal task dependent on private memory and that repository's manifest explicitly enables it may [Personal Mode](19-personal-memory-integration.md) delegate recovery to the private repository. Recovery failure blocks only work dependent on that memory. It does not replace or relax the stage confirmations, locks or operation authorizations in this document.
 
 Roles follow [Director Read First](DIRECTOR_READ_FIRST.md). Use [production preflight](16-production-preflight.md) to check the current stage's inputs, permissions and required evidence. The Reviewer independently checks the agreed scope and records risks and acceptance conclusions; record honestly when review has not occurred. The Creator retains final decision authority.
 
+## Task triggers and dependencies
+
+The source decision calls this workflow “13 stages”, while its list contains more named items. Preserve that historical wording and the existing stage labels below; this table does not redefine or renumber them. Select work from the Brief and actual dependencies, not from a requirement to complete every row. State omitted work and its reason briefly in the existing project record; no separate skipped-stage report or extra approval is required.
+
+| Work | Trigger and dependency |
+|---|---|
+| Brief | Always required; establish audience, objective, delivery, limits and applicable work. |
+| Research | Trigger for facts, disputed claims or sources that need investigation; its unresolved findings block only dependent claims/work. Factual accuracy remains required. |
+| Script | Retain the content/script step. Narration requires a versioned recording script; otherwise use a concise content/text outline at the needed detail. |
+| Retention Audit | Built into content creation and revision; check audience understanding, promise and payoff without a separate review round or extra agent by default. Narration lock still requires the same-version review and closure below. |
+| Art Direction | Always establish visual direction. Prefer the most recent visual system explicitly accepted by the Creator, citing its version; inherit principles rather than mechanically copying shots. Changes need the applicable approval. |
+| Music preselection | Only when music is needed. Select rights and direction before dependent work; finish before recording when the selected music constrains narration. No BGM means no music-preselection dependency. |
+| Voice | Only when narration is used; recording depends on the approved script and applicable recording gates. No narration means no manufactured voice WAV/SRT or voice lock. |
+| Beat Map | Only when music participates in precise rhythm or synchronization; depends on the selected music version and the timebase/locked inputs actually used. Its confirmation blocks only motion/events tied to that map. |
+| Storyboard | Required at detail proportional to complexity: a simple shot sequence may suffice; complex motion needs states, focus, transitions and timing. Depend on locked narration/Beat Map only when those tasks are active. |
+| Tool Routing | Combine with existing project planning; reuse the verified stack. Replan only changed capabilities, dependencies, costs or limits. |
+| Assets & Audio | Trigger only for required assets, sound or processing, after the relevant direction and rights are known. |
+| Sample | Trigger for uncertain technology/visual language, integration risk or costly rework; choose a representative scope. Known low-risk work may go directly to full production within its approved scope. |
+| Full Production | Always required for the agreed full duration; depends on approved direction and the inputs actually used, plus a sample only when triggered. |
+| Full Preview | Always required; review the whole duration, continuity, facts, visuals, text and any audible content. A sample never replaces it. |
+| Render | Only for the final delivery specification; depends on accepted full preview, applicable technical checks and rendering authorization. |
+| Final Release | Trigger when actually preparing publication; check the release candidate and obtain separate publication authorization. |
+| Retrospective | A short default review in the existing record: outcome, important problem, reusable lesson and unknowns. Deeper time/cost/ROI analysis triggers only for a concrete decision and adequate evidence; do not require Creator timing. |
+
+Independent work may proceed in parallel: research, approved visual references, rights checks and existing-tool preparation may overlap when they do not depend on an unresolved decision. Narration timing waits for its locked recording; music-synchronized events wait for the relevant confirmed Beat Map. A failure blocks only its dependent tasks. Do not concurrently edit the same file or locked input.
+
+Skipping work does not waive factual correctness, rights, readability, applicable technical validation, whole-video review or Creator authority. Audio/device listening applies to audible content; silence does not require invented listening evidence. Narration always needs its approved version and timebase; it does not by itself require SRT. Existing Timeline Lock, hashes, manifests, subtitle normalization and deep-consumer checks apply when the selected path needs them. Choosing the formal production loader still requires every approval/input check in the consumer contract below; optional workflow tasks never weaken that API.
+
+The following delivery details apply only to triggered work.
+
 | Stage | Work | Primary owner | Deliverables | Required when requesting confirmation |
 |---|---|---|---|---|
 | 0 Brief | Topic, audience, platform, duration, goals | Director + Creator | `brief.md` | Direction, aspect ratio, target outputs and budget are clear |
 | 1 Research | Fact-checking, sources, disputed points | Director | Fact-check table in `script.md`; separate `research.md` for complex topics | Core facts have sources; disputed and unverified items are labeled |
-| 2 Script | Narration structure, hook, pacing, interaction points | Director + Creator | `script.md` | The script intended for recording has a version and enters independent review |
-| 2A Retention Audit | Independently review the script from the target audience's perspective | Director reviews; Creator confirms | Review record in `script.md` | Only same-version PASS, Creator confirmation and closure of required fixes allow narration lock and recording |
+| 2 Script | Narration structure, hook, pacing, interaction points | Director + Creator | `script.md` | The intended recording script has a version and includes built-in audience review |
+| 2A Retention Audit | Review the script from the target audience's perspective within creation | Director reviews; Creator confirms | Review record in `script.md` | Only same-version PASS, Creator confirmation and closure of required fixes allow narration lock and recording |
 | 3 Art Direction | Style, composition, color, materials, shot language | Director + Creator | `style-guide.md` | Style, readability at the target aspect ratio and shot requirements are clear |
-| 3A Music preselection | Confirm music style, candidates, emotional structure and authorization scope | Director + Creator | Pre-recording selection in `audio-plan.md` | Complete before recording |
-| 4 Voice | Human recording; export and correct SRT | Creator + Producer | `voice/`, `voice/timeline-lock.md` | Audio, timebase, SRT and lock record agree |
-| 4A Formal Beat Map | After WAV/SRT Timeline Lock, analyze selected music and manually listen for downbeats and phrases | Producer verifies and measures; Director listens and confirms | Beat Map and event table in `audio-plan.md` | Pause detailed motion work until Beat Map confirmation; authorized rough storyboards and preparation not tied to timecodes may continue |
-| 5 Storyboard | Build storyboard and Visual Rhythm Map from locked audio and Beat Map | Director designs; Producer maps timecodes and checks feasibility | `storyboard.md`; production handoff follows the [shots.json consumer contract](#shotsjson-downstream-consumer-contract) | Cover the locked duration; important visual nodes include state changes, audience focus, reading holds, transitions and beats or silence |
+| 3A Music preselection | Confirm music style, candidates, emotional structure and authorization scope | Director + Creator | Pre-recording selection in `audio-plan.md` | Complete before recording when selected music constrains narration |
+| 4 Voice | Narration version/timebase; export and correct SRT when needed by subtitles or the selected handoff | Creator + Producer | `voice/`, `voice/timeline-lock.md` | Audio, timebase, SRT and lock record agree |
+| 4A Formal Beat Map | After WAV/SRT Timeline Lock, analyze selected music and manually listen for downbeats and phrases | Producer verifies and measures; Director listens and confirms | Beat Map and event table in `audio-plan.md` | Pause only motion tied to the triggered Beat Map until confirmation; authorized rough storyboards and preparation not tied to timecodes may continue |
+| 5 Storyboard | Build storyboard at the needed detail, using locked audio and Beat Map only when active | Director designs; Producer maps timecodes and checks feasibility | `storyboard.md`; production handoff follows the [shots.json consumer contract](#shotsjson-downstream-consumer-contract) | Cover the locked duration; important visual nodes include state changes, audience focus, reading holds, transitions and beats or silence |
 | 6 Tool Routing | Choose the minimum viable tools and scope | Producer proposes; Director reviews | `tool-plan.md`, `dependency-manifest.csv` | Engines, dependencies, fees, preview limits and alternatives are clear; applicable approvals are recorded |
 | 7 Assets & Audio | Prepare illustrations, charts, screen recordings, live action, BGM, SFX and fonts; develop sound against locked voice | Director sets direction; Producer processes; Creator listens | `assets/`, `asset-manifest.csv`, `audio-plan.md` | Traceable provenance and licenses; reviewable music structure, SFX events and stems plan |
-| 8A Sample | Implement and review a representative segment | Producer implements; Director reviews; Creator confirms | `engine/`, `output/sample-vNN.mp4`, `review.md` | Expand to the full video only after passing the sample gate |
+| 8A Sample | Implement and review a representative segment | Producer implements; Director reviews; Creator confirms | `engine/`, `output/sample-vNN.mp4`, `review.md` | When a sample is triggered, pass its gate before dependent full-video expansion |
 | 8B Full production | Expand scenes, animation, shots and audiovisual synchronization | Producer | `engine/`, full-length preview candidate | Entire duration is reviewable; hand over to stage 9 |
-| 9 Full preview | Check narrative, key visuals, subtitles and audiovisual presentation | Director and Creator review; Producer supplies technical evidence | `output/preview-vNN.mp4`, `review.md` | Mobile Audio Review complete, required fixes closed and final-render authorization recorded |
+| 9 Full preview | Check narrative, key visuals, subtitles and audiovisual presentation | Director and Creator review; Producer supplies technical evidence | `output/preview-vNN.mp4`, `review.md` | Applicable Mobile Audio Review complete, required fixes closed and final-render authorization recorded |
 | 10 Render | Render, transcode and mix at final specifications | Producer | `output/master-vNN.mp4` | Master passes technical checks and may enter post-production |
 | 11 Final release version | Post-production in tools such as 剪映, subtitles, cover and final checks | Creator + Director + Producer | `output/release-vNN.mp4`, matching SRT if needed, cover, `review.md` | If final-candidate audio changes, recheck affected listening items. Confirm publication separately |
-| 12 Retrospective | Record time, cost, problems and reusable components | Director + Producer | [Retrospective](../templates/RETROSPECTIVE.md), [private episode cost ledger](05-cost-and-permission.md#episode-production-cost-ledger) | Review and authorization records archived; retrospective references the ledger summary |
+| 12 Retrospective | Default to a short outcome/problem/lesson review; analyze time and cost only when useful and evidenced | Director + Producer | [Retrospective](../templates/RETROSPECTIVE.md), [private episode cost ledger](05-cost-and-permission.md#episode-production-cost-ledger) | Archive applicable review/authorization; cite an existing ledger only when relevant |
 
 At closeout, verify agreed storage locations under [knowledge persistence](17-continuous-review-and-delivery.md#knowledge-persistence); public production does not require a private remote.
 
@@ -36,7 +66,9 @@ At closeout, verify agreed storage locations under [knowledge persistence](17-co
 
 For evidence collection after real project integration, full-length output acceptance and evidence levels, see [real project consumer integration and production evidence acceptance](22-real-consumer-acceptance.md). This section defines the data contract; that guide supplements actual consumption and deliverable evidence boundaries.
 
-When stage 5 hands work to Assets and the production project, use [`storyboard.py`](../timeline-engine/storyboard.py) to compile the main `storyboard.md` table and a complete v2 candidate spanning sample frame 0 through the end of the audio into derived `shots.json`. Supply the same-version storyboard, candidate directory, project-confirmed `lock_id` and frame rate. Production export must use `--require-approval` together with `--approval` (the project's formally approved Timeline Lock JSON), `--audio` (locked source PCM WAV) and `--srt` (locked working SRT). See [Timeline Engine](../timeline-engine/README.md#validate-existing-shotsjson) for arguments and revalidation commands.
+A project without narration/audio may use a lightweight storyboard with its declared project duration and timebase; it need not manufacture WAV/SRT or invoke the formal loader. If the formal loader is selected, all existing requirements below remain mandatory.
+
+When the project chooses the existing audio-backed shots.json production handoff, use [`storyboard.py`](../timeline-engine/storyboard.py) to compile the main `storyboard.md` table and a complete v2 candidate spanning sample frame 0 through the end of the audio into derived `shots.json`. Supply the same-version storyboard, candidate directory, project-confirmed `lock_id` and frame rate. Production export must use `--require-approval` together with `--approval` (the project's formally approved Timeline Lock JSON), `--audio` (locked source PCM WAV) and `--srt` (locked working SRT). See [Timeline Engine](../timeline-engine/README.md#validate-existing-shotsjson) for arguments and revalidation commands.
 
 **Top-level fields**
 
@@ -81,8 +113,8 @@ See [repository and episode directories](07-repository-structure.md) for filenam
 
 | Confirmation point | Evidence | What may proceed after passing |
 |---|---|---|
-| Sample | A representative 5–10 second segment against locked narration. Record source time range, aspect ratio, preview specifications and candidate version. The Creator confirms shot language, visual style, subtitle readability and key narration landing points. | Expand the full video under the confirmed tool plan and produce a full preview. |
-| Full preview | A low-cost full-length candidate. Review facts, narrative continuity, audiovisual presentation and subtitles throughout, important visuals and open issues. Record actual phone listening under [Mobile Audio Review](08-quality-gates.md#mobile-audio-review). | Start master rendering only when existing authorization covers final specifications, duration and cost. |
+| Sample | When risk triggers a sample, use a representative 5–10 second segment against the active project timebase and locked narration if present. Record source time range, aspect ratio, preview specifications and candidate version. The Creator confirms shot language, visual style, subtitle readability and key narration landing points. | Expand the full video under the confirmed tool plan and produce a full preview. |
+| Full preview | A low-cost full-length candidate. Review facts, narrative continuity, audiovisual presentation and subtitles throughout, important visuals and open issues. For audible content, record actual phone listening under [Mobile Audio Review](08-quality-gates.md#mobile-audio-review). | Start master rendering only when existing authorization covers final specifications, duration and cost. |
 | Final release version | Recheck encoding, frame rate, dimensions, audiovisual presentation, subtitles, cover and asset rights in the master or actual release file exported from 剪映. Provide version relationships between sources and deliverables. | Archive the accepted release version. For upload or publication, separately confirm platform, scope and operation. |
 
 For each review, record stage, candidate file, lock ID, Reviewer and independent verification scope, evidence, required fixes, revalidation results and Creator conclusion in `review.md`. Use “Pass / Revise and review again / Pause” as conclusions. Submit for acceptance only after all required fixes are closed. Changes create a new candidate version and require rechecking affected items and related upstream/downstream work; the current delivery candidate needs a new confirmation record. See [quality gates](08-quality-gates.md) for acceptance items and [cost and permission](05-cost-and-permission.md) for tool and cost authorization.
@@ -90,14 +122,14 @@ For each review, record stage, candidate file, lock ID, Reviewer and independent
 <a id="关键规则"></a>
 ## Key rules
 
-- **Complete Retention Audit and music preselection before recording.** Design detailed motion against post-recording locked WAV/SRT and the confirmed Beat Map. A short video may submit one low-cost preview as both sample and full preview, but both sets of acceptance items still need separate confirmation.
+- **Build Retention Audit into script creation; complete applicable narration gates before recording.** Preselect music before recording only when it constrains narration. Use locked WAV/SRT for active narration and a confirmed Beat Map only for precise music-linked motion. A short video may submit one low-cost preview as both sample and full preview, but both sets of acceptance items still need separate confirmation.
 - **Check audience interaction at the script stage.** By default, look for a prediction, judgement, choice or specific comment question naturally connected to the knowledge content, and design its reveal/feedback. Omit it when unsuitable; do not add interaction for its own sake. Newly added standards do not automatically reopen a completed, confirmed script.
 - **Reuse the local environment first.** Check composition, shots, rhythm and performance in a low-cost preview. Propose new tools in `tool-plan.md` with purpose, alternatives, cost, license and rollback method.
 
 <a id="连续镜头审查补充"></a>
 ## Additional continuous-shot review
 
-Before full-video expansion, the Director reviews representative consecutive shots and records transition intent and repetition. After full production, review continuously at 1× and record timecodes. Follow [continuous review and delivery checks](17-continuous-review-and-delivery.md).
+When a sample is triggered, before dependent full-video expansion the Director reviews representative consecutive shots and records transition intent and repetition. After full production, review continuously at 1× and record timecodes. Follow [continuous review and delivery checks](17-continuous-review-and-delivery.md).
 
 <a id="全局项目状态"></a>
 ## Global project state
