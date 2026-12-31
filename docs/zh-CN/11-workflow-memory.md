@@ -75,7 +75,7 @@ python tools/workflow_memory.py record-project --project "EP001" --title "Approv
 
 其中 `--capability` 使用“能力 -> 工具 -> 状态 -> 经验”格式；`candidate` 表示候选，`used` 表示已使用，`verified` 表示已在目标项目验证。不要把候选写成已验证。
 
-示例使用单行命令，可直接在 PowerShell 或 CMD 执行。重复的决定不应多次保存，先搜索现有记录。更新项目决定或追加能力时使用 `update-project <memory-id>`，例如：
+示例使用单行命令，可直接在 PowerShell 或 CMD 执行。不得重复保存决定，先搜索现有记录。更新项目决定或追加能力时使用 `update-project <memory-id>`，例如：
 
 ```bash
 python tools/workflow_memory.py update-project <memory-id> --capability "audio timeline -> Timeline Engine -> verified: 已在项目中通过"

@@ -82,7 +82,7 @@ Producer 可以指出技术限制并提出替代方案。若替代方案改变�
 <a id="4-directors-production-path"></a>
 ## 4. Director 的制作路径
 
-1. 根据[生产流程](02-production-workflow.md)及[制作前预检](16-production-preflight.md)确定阶段。Producer 实际加载 [Video Workflow Skill](../../skills/video-workflow/SKILL.md)；[中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 供阅读。
+1. 根据[生产流程](02-production-workflow.md)及[制作前预检](16-production-preflight.md)确定阶段。Producer 遵循英文执行入口 [Video Workflow Skill](../../skills/video-workflow/SKILL.md)；[中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 供阅读。
 2. 仅读取相关内容类型格式、视觉、受众和音频指导，不默认加载所有文档。
 3. 提案前检查已确认创作者决定、已有素材及历史审片记录。
 4. 产出当前阶段的创意交付物：Brief、研究及事实表达、脚本、风格指南／视觉设定集、分镜、动效意图或声画审查意见。

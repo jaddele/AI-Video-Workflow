@@ -27,7 +27,7 @@
       "canonical": "README.md",
       "zh_CN": "README.zh-CN.md",
       "canonical_sha256": "a9ee2ddeea33c5fb9be406531f34822b98348e7e844541a1927ca165ff4de7ab",
-      "translation_sha256": "a7ddee519de0eeacc623614bc52d583e8719933c10662acd59fd38541b91a688",
+      "translation_sha256": "888754ca7bcca59e3fefcc2e4a60d2dfd7238e2657df05985d49aabe123225bc",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -45,7 +45,7 @@
       "canonical": "docs/02-production-workflow.md",
       "zh_CN": "docs/zh-CN/02-production-workflow.md",
       "canonical_sha256": "f2f2eed4f356779712abe6527bedd927d1292432a08563ae72e3c74b97c6754b",
-      "translation_sha256": "26e7f9922b95c493a65e706814a03a873e760eb9a3d2e7bd2a98c7e7f40ac905",
+      "translation_sha256": "4776a38f0e588e8afc9b2ea9207e413bf0dbda8d37921d0cc23b71196c8de484",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -55,7 +55,7 @@
       "canonical": "docs/03-visual-language.md",
       "zh_CN": "docs/zh-CN/03-visual-language.md",
       "canonical_sha256": "7926b1c651403cf165c7aa22c63100efaa939c18bbc90d39a913bd248b5f579d",
-      "translation_sha256": "3528462bd8df8576a019dd8dddbc0e878829123e4b9be34c26f0dc54f3822c7d",
+      "translation_sha256": "059dbbf0ec29d2a074bf6679193451e7d839838d8b6616291993a5073f248dd5",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -73,7 +73,7 @@
       "canonical": "docs/05-cost-and-permission.md",
       "zh_CN": "docs/zh-CN/05-cost-and-permission.md",
       "canonical_sha256": "7cfe77fd460a05adbacedff9e28b42b7f312ed733912c9629b69bfbdc0953506",
-      "translation_sha256": "731b9687ea18e6d3977a21f02e1b5500447d94c29355713d16277471f5f233e6",
+      "translation_sha256": "68df734eb4b5256960ae012c9831fcb8a6147dae3b02abb4401074b0e9f00bbd",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -101,7 +101,7 @@
       "canonical": "docs/08-quality-gates.md",
       "zh_CN": "docs/zh-CN/08-quality-gates.md",
       "canonical_sha256": "07af2d93f810cdf9352495e4de11db9f9ed350bdb24342e194d30ebfc4dc252a",
-      "translation_sha256": "21f90fd0cd09827fdd2feae3b15b6e1de05fdf0c78c3b69db3d40fc3f37f9653",
+      "translation_sha256": "57f5da2e1c580a941dde4c8a612205364d607660d16cb16d77efc8983744b917",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -120,7 +120,7 @@
       "canonical": "docs/10-voice-and-timeline.md",
       "zh_CN": "docs/zh-CN/10-voice-and-timeline.md",
       "canonical_sha256": "70f6d972876068a2d73a714494f17e4eb179967e5c81ed6934239c928b036184",
-      "translation_sha256": "e70e58aa24e6a77db2f122c59590319dff943dda8fb0a66a5c035d35192c4588",
+      "translation_sha256": "3bcdadfc414f16cb10bdad9feb1796c5a795ad73d31c01d674c9d15cdfed0ee4",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -130,7 +130,7 @@
       "canonical": "docs/11-workflow-memory.md",
       "zh_CN": "docs/zh-CN/11-workflow-memory.md",
       "canonical_sha256": "d41ce58307b8bd1e8b2ba9560ec488f54c4a8ad1aeedf21e7f6c2534b0539ddb",
-      "translation_sha256": "3b31980389742955cfd2dc70787d2938650fc8fc4546ece8113346e7ecd3068c",
+      "translation_sha256": "8376237f24c09bc02634899ee7eadce443fd6ca5e03392f8bc45c43021eb7672",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -148,7 +148,7 @@
       "canonical": "docs/13-creator-voice-profile.md",
       "zh_CN": "docs/zh-CN/13-creator-voice-profile.md",
       "canonical_sha256": "f42aa92916038ffded0c41a1b995c03c59248cfb1a508b1d8c44413c451cf3a5",
-      "translation_sha256": "ae600b17d44d4dd704ff08f657fa3f34cb7e13e4eba8ff40aa5888a562da6054",
+      "translation_sha256": "ab4aa743f390d4e1215fae63321a9ef332fc5304eaaa00e48b983395ef6fee00",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -157,7 +157,7 @@
       "canonical": "docs/14-audio-direction-and-sound-design.md",
       "zh_CN": "docs/zh-CN/14-audio-direction-and-sound-design.md",
       "canonical_sha256": "6827b4ea93b8ed2163b000c669f55c70abc89791b7779998a3c8b9b38779cd35",
-      "translation_sha256": "4449f4369e5466f1736205a9c1493a17bc71edb9b3749d9d1359b91ea482228e",
+      "translation_sha256": "5497781983caaa4aacf903d5837527fe7412aa6a5ad13e52c2454ed0cab62062",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -166,7 +166,7 @@
       "canonical": "docs/15-handoff-integrity.md",
       "zh_CN": "docs/zh-CN/15-handoff-integrity.md",
       "canonical_sha256": "29b14f091f30baebde947eb74294c9b2b026c54bbd707c649a0a523e050e2847",
-      "translation_sha256": "1c00d4a794c7a1e55637068c4df6c458ea79b757c99d64f6b0318acd0ba91b31",
+      "translation_sha256": "e8dbded72ebdaf2ba824c86c67d85519e06f959cb82d7e40f45b3d54bd1d97f1",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -175,7 +175,7 @@
       "canonical": "docs/16-production-preflight.md",
       "zh_CN": "docs/zh-CN/16-production-preflight.md",
       "canonical_sha256": "2a563986cd8ae82bc4682dc282a8b87fa20050837c02f58761bfa6fe9116061b",
-      "translation_sha256": "9b6aec91704d9531f9088825d8d1f549173e798aa64acf3e9ab9a82411a01452",
+      "translation_sha256": "005e21ab862d40df865dd6977260a88c0d3eb7a95b3defd31fcc9656f6b8f579",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -193,7 +193,7 @@
       "canonical": "docs/18-knowledge-evolution-governance.md",
       "zh_CN": "docs/zh-CN/18-knowledge-evolution-governance.md",
       "canonical_sha256": "ace5a0db66fb146beee90f28694be2686a7ca27ca628074d63a8cf2964f639ae",
-      "translation_sha256": "a19fe237bf77ffcb28870284f140c40ac8c9fb6014dbf8286a53a8f418378183",
+      "translation_sha256": "e6d603687d1230ab3426781f65dda2276c935c347273fa5b5a242c45e3cb696f",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -229,7 +229,7 @@
       "canonical": "docs/DIRECTOR_READ_FIRST.md",
       "zh_CN": "docs/zh-CN/DIRECTOR_READ_FIRST.md",
       "canonical_sha256": "433c7a716846ff45e06d5c3c732714a5fb7be9429aa49a04a4d4d88e1ee20b36",
-      "translation_sha256": "c585aa4001ab3359e703d6e2d7f4f0a47a9828f9d7958a5ceb5dc31582a1a025",
+      "translation_sha256": "561c10eb70b5a369152cdc15961a854001cd638caef7c60baa7866f46363a4b2",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -302,7 +302,7 @@
       "canonical": "skills/video-reverse-analysis/references/report-format.md",
       "zh_CN": "skills/video-reverse-analysis/references/zh-CN/report-format.md",
       "canonical_sha256": "e00b3299ee8cb20712cf5d95a90fc2a816fd8ba3fe527602c97038c53e571119",
-      "translation_sha256": "f650627621fb245b8e8f8f9680f69a40a9ed662ad484e344c55a3d2a596b3357",
+      "translation_sha256": "0a4e22faeb2923bbb537317d7f4bbafb8ff617064f60be061ef14f12f1db92ba",
       "allowed_verbatim_cjk": [
         "简体中文",
         "蓝色方块居中，缓慢入画",
@@ -341,7 +341,7 @@
       "canonical": "templates/CREATOR_VOICE_PROFILE.md",
       "zh_CN": "templates/zh-CN/CREATOR_VOICE_PROFILE.md",
       "canonical_sha256": "a31cbee5d7c81eb5d57539276ac78bd9e82c0d4936fe8a3d6a0beaa721c2a5b6",
-      "translation_sha256": "805756b9d634506358843f555a1e65f85201727ef8130ecd9ce2d0d4afb127f3",
+      "translation_sha256": "fa16d144a5b22e7fb58ccc6328fe4b2a870c13f74c030250572b2a0d4ebcabc0",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -368,7 +368,7 @@
       "canonical": "templates/REVIEW.md",
       "zh_CN": "templates/zh-CN/REVIEW.md",
       "canonical_sha256": "66fd277a2b2291b9c35435c3efd0afaea89cf65c6276b00df39550ace485fe2f",
-      "translation_sha256": "737a482873a203bc033075a0fc5554152205d432f48f026354a9a063a6802db0",
+      "translation_sha256": "baa55ad14cc1719194e31ad0eb34c2ebaeaa4def5fd27927ca546d52cb6a83cd",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -415,7 +415,7 @@
       "canonical": "templates/TOOL_PLAN.md",
       "zh_CN": "templates/zh-CN/TOOL_PLAN.md",
       "canonical_sha256": "b1262cde2b89a3323ca2011cae1ba62c1d905d2abd471ffa2995a8c7262fd405",
-      "translation_sha256": "9e4f22a915e5c6eab2a22232194fc71b1aa064d819f3838f09d9733cd89bdcab",
+      "translation_sha256": "dd89cf6e99ace48dfb404d6b6dfa1ae523194059ef3266a2c424a66b02de15d0",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -433,7 +433,7 @@
       "canonical": "timeline-engine/README.md",
       "zh_CN": "timeline-engine/README.zh-CN.md",
       "canonical_sha256": "dbfd2cfdd946800201acaa953d6a8e72a7d4d63d61274d586926c17ab592b274",
-      "translation_sha256": "59e92fa1cd80437e7412e88175852905330f27246fa33531d7b5f903a93f8e25",
+      "translation_sha256": "5c71b20142a024470d7bb1c5ab5dd59d8ac37252570dd64ecab3217ca485a008",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

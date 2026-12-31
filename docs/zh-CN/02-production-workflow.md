@@ -26,7 +26,7 @@
 | 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Producer | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
 | 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director 与 Creator 审片，Producer 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 完成 Mobile Audio Review，必修项已关闭且最终渲染授权已记录 |
 | 10 Render | 最终规格渲染、转码、混音 | Producer | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
-| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | Creator + Director + Producer | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 最终候选音频如有变化，复验受影响的听审项目。发布动作另行确认 |
+| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | Creator + Director + Producer | `output/release-vNN.mp4`、按需配套的 SRT、封面、`review.md` | 最终候选音频如有变化，复验受影响的听审项目。发布动作另行确认 |
 | 12 Retrospective | 记录时间、成本、问题和可复用组件 | Director + Producer | [复盘记录](../../templates/zh-CN/RETROSPECTIVE.md)、[单期私有成本账本](05-cost-and-permission.md#episode-production-cost-ledger) | 审片和授权记录已归档，复盘引用账本摘要 |
 
 收官时按[知识持久化规则](17-continuous-review-and-delivery.md#knowledge-persistence)核对约定的存储位置；公开制作不要求配置私人远端。

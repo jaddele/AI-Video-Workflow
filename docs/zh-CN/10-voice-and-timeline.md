@@ -10,7 +10,7 @@
 <a id="1-lock-inputs"></a>
 ## 1. 锁定输入
 
-1. 将录音与原始 SRT 存在本期 `voice/`。录音版本使用 `voice/voice-vNN.<扩展名>`，原始字幕使用 `voice/source-vNN.srt`。分别保留已有版本。原始字幕的序号与时间戳保留，供对照。
+1. 将录音与原始 SRT 存在本期 `voice/`。录音版本使用 `voice/voice-vNN.<extension>`（`extension` 为文件扩展名），原始字幕使用 `voice/source-vNN.srt`。分别保留已有版本。原始字幕的序号与时间戳保留，供对照。
 2. 导出或整理可制作的 `voice/transcript-vNN.srt`。确认 SRT 对应同一录音，校对错字、时间原点、首尾与关键锚点。工作副本使用 UTF-8，按起点排序，保留唯一正整数序号。引擎输出 SRT 才重新连续编号。区间颠倒、超出录音和不可解析时间码需修正。单轨工作 SRT 的任意时间重叠必须在 Timeline Lock 前规范化，原始 SRT 保持只读。
 3. 测量并保存录音的原始精度时长，换算为毫秒后向上取整，得到分镜终点 `duration_ms`。时间零为锁定音频文件起点。剪映工程前导位移若存在，先在工作 SRT 统一纠正，并记录偏移。需要增加片头或片尾时，在锁定前确定录音时间轴中预留的静音范围。
 4. 把录音、工作 SRT、脚本版本、两份制作输入的 SHA-256、录音时长、帧率和批准人写入 [锁定模板](../../templates/zh-CN/TIMELINE_LOCK.md) 的单期副本 `voice/timeline-lock.md`。锁定编号 `lock_id` 使用 `L01`、`L02` 等，录音和 SRT 版本各自递增。同一锁定编号始终指向同一组输入。

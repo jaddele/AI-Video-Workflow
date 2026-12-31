@@ -129,7 +129,7 @@ Skill 可能位于 skills/video-workflow/ 或 .agents/skills/video-workflow/。�
 - 资产/许可、交接包状态、输出路径、资源上限和授权出处；
 - PASS / BLOCKED / UNVERIFIED 结论、未解决项和下一步。
 
-不需要收集无法取得的 Token、模型强度或墙钟数据。无法获取时写“不可获取/未测”，不要推测。
+不需要收集无法取得的 Token、推理强度或墙钟数据。无法获取时写“不可获取/未测”，不要推测。
 
 <a id="attention-and-scope-discipline"></a>
 ## 注意力与范围纪律

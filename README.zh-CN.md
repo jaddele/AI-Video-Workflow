@@ -62,7 +62,7 @@ python examples/synthetic-timeline/generate.py --v2 --output examples/synthetic-
 
 如需个性化上下文，在宿主中授权自己的私人 Git 远端，按[接入契约](docs/zh-CN/19-personal-memory-integration.md)维护远端清单。清单缺失或禁用时继续 Portable。远端不可用仅阻塞确实依赖私人上下文的工作。本机缓存不启用恢复。公共贡献与版本维护见[治理规范](docs/zh-CN/18-knowledge-evolution-governance.md)。
 
-其他入口：[公开未来路线图](docs/zh-CN/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/zh-CN/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/zh-CN/AUDIO_PLAN.md) · [创作者口播风格档案](docs/zh-CN/13-creator-voice-profile.md) · [风格档案模板](templates/zh-CN/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/zh-CN/04-resource-map.md) · [项目与失败记忆](docs/zh-CN/11-workflow-memory.md) · [观众互动与悬念设计](docs/zh-CN/12-audience-interaction-design.md) · [质量检查](docs/zh-CN/08-quality-gates.md) · [交接完整性校验](docs/zh-CN/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.zh-CN.md) · [隐私与许可证检查](PRIVACY_LICENSE_REVIEW.md) · [历史发布准备检查](RELEASE_READINESS.md) · [历史发布报告](FINAL_RELEASE_REPORT.md)。
+其他入口：[公开未来路线图](docs/zh-CN/FUTURE_DEVELOPMENT_BACKLOG.md) · [配乐分析与音效设计](docs/zh-CN/14-audio-direction-and-sound-design.md) · [音频方案模板](templates/zh-CN/AUDIO_PLAN.md) · [创作者口播风格档案](docs/zh-CN/13-creator-voice-profile.md) · [风格档案模板](templates/zh-CN/CREATOR_VOICE_PROFILE.md) · [选型资源地图](docs/zh-CN/04-resource-map.md) · [项目与失败记忆](docs/zh-CN/11-workflow-memory.md) · [观众互动与悬念设计](docs/zh-CN/12-audience-interaction-design.md) · [质量检查](docs/zh-CN/08-quality-gates.md) · [交接完整性校验](docs/zh-CN/15-handoff-integrity.md) · [交接清单模板](templates/HANDOFF_MANIFEST.csv) · [文件来源](MANIFEST.zh-CN.md) · [历史证据与声明导读](docs/zh-CN/HISTORICAL_MATERIALS.md)。
 
 维护者见 [代码审查与发布门](docs/zh-CN/20-code-review-and-release-gates.md)，记录 PR head、测试合并提交与实际 main Push 的各自证据。
 
@@ -85,7 +85,7 @@ Timeline Engine 的测试使用合成数据。真实口播录音和长素材的�
 
 创作者已选择 [MIT License](LICENSE) 授权本仓库自有内容。版权署名为 `Copyright (c) 2026 Jared`。Python、FFmpeg/ffprobe 和仅链接的候选工具保留各自的许可证；详见 [第三方声明](THIRD_PARTY_NOTICES.md)。能力目录中 9 个项目已复核上游 README/许可证，另 11 个仍为候选；复核不代表已经在本工作流中实测。
 
-浏览器视觉验收和 Skill 官方校验仍缺少公开验证证据。此前的验证范围见[历史发布报告](FINAL_RELEASE_REPORT.md)。
+浏览器视觉验收和 Skill 官方校验仍缺少公开验证证据。此前的验证范围见[历史证据导读](docs/zh-CN/HISTORICAL_MATERIALS.md)。
 
 
 <a id="production-approval-boundary"></a>

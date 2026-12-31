@@ -27,7 +27,7 @@
 - `startMs` 和 `endMs` 是音频及源 SRT 共用的毫秒时间，区间为 `[startMs, endMs)`；两个边界必须恰好落在采样点上，源音频必须足够长，`sampleRate` 必须等于源音频实际采样率。音频按采样点裁剪，不做重采样。
 - SRT 使用 UTF-8（可带 BOM），每个块由唯一正整数序号、`HH:MM:SS,mmm --> HH:MM:SS,mmm` 和至少一行文本组成，块间空行。支持长小时数及多行字幕，将样式标签当作普通文本。时间行不支持位置属性或 WebVTT 设置。整个文件须按起始时间排序，时间有效且无重叠。详见[锁定前字幕规范化](#pre-lock-subtitle-normalization)。完全位于区间外的字幕忽略；任何与区间相交但跨越任一边界的字幕会报错，须调整截取范围或源字幕。至少要选中一条完整字幕。输出重新从 1 编号，并在 JavaScript 和报告保留源序号。
 - `markersMs` 是按时间严格递增的数组，每项 `{ "name": "...", "timeMs": 0 }`，时间相对截取起点，范围 `[0, endMs - startMs)`，名称唯一。可省略或设为空数组。消费者应遍历数组，不依赖对象键顺序。
-- JavaScript 赋值给 `window.sampleTimeline`，包含 `lockId`、`durationMs`、有序 `markersMs` 和 `cues`；字幕含 `sourceId`、`cueId`、`startMs`、`endMs`、`text`。报告记录输入和产物哈希与采样区间。输出不会包含源文件路径或字幕正文在报告中。
+- JavaScript 赋值给 `window.sampleTimeline`，包含 `lockId`、`durationMs`、有序 `markersMs` 和 `cues`；字幕含 `sourceId`、`cueId`、`startMs`、`endMs`、`text`。报告记录输入和产物哈希与采样区间，不包含源文件路径或字幕正文。
 - 以上为 v1 兼容接口。四个输出先分别暂存、校验，再发布；可捕获的写入错误会回滚本次发布。同一路径的并发引擎写入会拒绝。旧接口的独立文件不构成原子事务：进程被强制终止可能留下部分文件、`.timeline-lock` 锁或 `*.timeline-*` 暂存备份。先确认进程已退出并核对原候选，再处理明确属于失败执行的残留；正式候选用下列 v2 接口。
 
 <a id="v2-exact-time-and-complete-candidates"></a>
