@@ -5,7 +5,7 @@
 
 - Project:
 
-Retain sample, full-preview and final-release history in one file. Add a candidate record per version, filling items under design-pack `docs/08-quality-gates.md`. Keep issue IDs stable across candidates; append revalidation records.
+Keep one review record for work actually performed: a sample only when risk-triggered, full preview always, final release when preparing publication. Fill applicable checks under `docs/08-quality-gates.md`; record unused voice, subtitles, BGM, Beat Map or SFX as inapplicable with a brief reason, without adding an enum or approval. Retain facts, rights, readability, continuity, required technical checks and Creator acceptance. Keep issue IDs stable and append revalidation evidence.
 
 <a id="候选记录"></a>
 ## Candidate record
@@ -33,7 +33,7 @@ Retain sample, full-preview and final-release history in one file. Add a candida
 
 ## Mobile Audio Review
 
-Listen to the actual full-preview candidate through built-in phone speakers. On candidate changes, reuse this record structure and recheck audio items affected in the final candidate.
+For audible content, listen to the actual full-preview candidate through built-in phone speakers and fill only checks for used tracks. For silent work, omit this listening table with the inapplicability reason in the existing record; do not fabricate PASS. No BGM/SFX or precise music synchronization means those corresponding items do not apply. Recheck affected active audio items after candidate changes.
 
 - Candidate video version and file:
 - Phone model / playback method (app/local player, volume, phone-speaker output):
@@ -54,12 +54,12 @@ Listen to the actual full-preview candidate through built-in phone speakers. On 
 - Creator conclusion/source (may reference same-version confirmation below):
 - Audio revisions/revalidation (candidate, affected intervals and rechecked items):
 
-Without actual phone-listening evidence retain `UNVERIFIED`. Without cross-device evidence that item remains `UNVERIFIED`.
+For applicable listening checks, absent actual phone evidence remains `UNVERIFIED`; absent required cross-device evidence also remains `UNVERIFIED`. Inactive items do not block unrelated work.
 
 <a id="问题与修订"></a>
 ## Issues and revisions
 
-`start_ms` / `end_ms` use source time for `lock_id`. Fill only start for a point; use `—` for global issues. If 剪映 post-production adds a new timebase, also record release-file time in evidence.
+`start_ms` / `end_ms` use the declared source/project timebase; record `lock_id` when the selected path requires it. Fill only start for a point; use `—` for global issues. If 剪映 post-production adds a new timebase, also record release-file time in evidence.
 
 | Issue ID | Candidate | shot_id | start_ms | end_ms | Problem and evidence | Priority | Revision and version | State |
 |---|---|---|---:|---:|---|---|---|---|

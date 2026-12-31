@@ -41,7 +41,7 @@
 
 导演入口为 [Director Read First](DIRECTOR_READ_FIRST.md)。制片实际执行入口为 [Video Workflow Skill](../../skills/video-workflow/SKILL.md)；[中文译本](../../skills/video-workflow/SKILL.zh-CN.md) 仅供阅读。涉及独立验收时记录审查者、核验范围与风险，创作者保留最终决定权。
 
-正式制作前，按当前阶段检查是否已有适用且获创作者确认的文件：
+先按[任务触发与依赖](02-production-workflow.md#task-triggers-and-dependencies)选择工作。只核对当前任务实际使用的输入，省略原因简记在现有记录，不增加审批或状态系统。无人声／音乐不制造对应输入，Beat Map 和样片仅触发时必须。某依赖 BLOCKED 不阻止无依赖任务。选择正式生产 loader 时，全部既有批准／输入校验保留。正式制作前检查适用且获创作者确认的文件：
 
 - Brief 与事实来源；
 - 定稿脚本；
@@ -83,7 +83,7 @@ Skill 可能位于 skills/video-workflow/ 或 .agents/skills/video-workflow/。�
 <a id="5-verify-inputs-lock-and-timebase"></a>
 ### 5. 核验输入、锁定和时间基准
 
-如果当前阶段依赖配音/字幕：
+有旁白时明确获批录音版本与项目时基；只有所选字幕、同步或正式交接路径需要时才执行下方详细锁定／源文件检查，不因存在旁白就要求未使用的 SRT：
 
 - 确认脚本版本、原始录音、原始 SRT、工作 SRT 和当前 lock_id；
 - 从实际文件重新计算录音与工作 SRT 的 SHA-256，与 voice/timeline-lock.md 核对；

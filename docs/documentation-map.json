@@ -100,8 +100,8 @@
     {
       "canonical": "docs/08-quality-gates.md",
       "zh_CN": "docs/zh-CN/08-quality-gates.md",
-      "canonical_sha256": "07af2d93f810cdf9352495e4de11db9f9ed350bdb24342e194d30ebfc4dc252a",
-      "translation_sha256": "57f5da2e1c580a941dde4c8a612205364d607660d16cb16d77efc8983744b917",
+      "canonical_sha256": "b8492931cb38e024606be63a13a7dea982a966ce427e8b243ac31a218f2b844e",
+      "translation_sha256": "f71a91c20cbebc9c1c4b999183f918577143b8c7ab5df8b5ce4a491d4256ecd1",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -119,8 +119,8 @@
     {
       "canonical": "docs/10-voice-and-timeline.md",
       "zh_CN": "docs/zh-CN/10-voice-and-timeline.md",
-      "canonical_sha256": "70f6d972876068a2d73a714494f17e4eb179967e5c81ed6934239c928b036184",
-      "translation_sha256": "3bcdadfc414f16cb10bdad9feb1796c5a795ad73d31c01d674c9d15cdfed0ee4",
+      "canonical_sha256": "438fbeb909c874a7c72dc2e7269523a6d9a6c68c17594e84616b2c755ba45fe3",
+      "translation_sha256": "bb39f8f199f40b2420b935e0613dd968c4d430c48b1cc29fa3ca03d76fd71f21",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -156,8 +156,8 @@
     {
       "canonical": "docs/14-audio-direction-and-sound-design.md",
       "zh_CN": "docs/zh-CN/14-audio-direction-and-sound-design.md",
-      "canonical_sha256": "6827b4ea93b8ed2163b000c669f55c70abc89791b7779998a3c8b9b38779cd35",
-      "translation_sha256": "5497781983caaa4aacf903d5837527fe7412aa6a5ad13e52c2454ed0cab62062",
+      "canonical_sha256": "80f1cfd7d09abaf13854952eb3a9e6c0d3a8413c0b015652020885918640afcf",
+      "translation_sha256": "72382b1f776104bc273134ee1487f0c1480138621b346a04f7cabae47a0072bf",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -174,8 +174,8 @@
     {
       "canonical": "docs/16-production-preflight.md",
       "zh_CN": "docs/zh-CN/16-production-preflight.md",
-      "canonical_sha256": "2a563986cd8ae82bc4682dc282a8b87fa20050837c02f58761bfa6fe9116061b",
-      "translation_sha256": "005e21ab862d40df865dd6977260a88c0d3eb7a95b3defd31fcc9656f6b8f579",
+      "canonical_sha256": "8eca326ed2a393f8cd961349fe6b5d1293111fb7f5e4fc9ec72fdcdceb456bb6",
+      "translation_sha256": "4f02c931c54f8c7067ab25b22d0a3f94f564a4a76fa0fa33f85b8904f1f2d37f",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -331,8 +331,8 @@
     {
       "canonical": "templates/AUDIO_PLAN.md",
       "zh_CN": "templates/zh-CN/AUDIO_PLAN.md",
-      "canonical_sha256": "f256f0abe95894fa600a166478515491d189b9f8f14eac48e813910d9f396d88",
-      "translation_sha256": "0bc72707e024085f39bca1e7bfbe8eb9f1d00347955db9fd7a6b2b5d7251b2c1",
+      "canonical_sha256": "aa1e33d3c1ed21ab8e6df0f4554d5553b0711faeef793c6534bd05d17c3c48a6",
+      "translation_sha256": "8e66f6b67f1218d90b9a7ca1e52fca15e3c44e51b22c3ef915c774bbf542d614",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -367,8 +367,8 @@
     {
       "canonical": "templates/RETROSPECTIVE.md",
       "zh_CN": "templates/zh-CN/RETROSPECTIVE.md",
-      "canonical_sha256": "34182eeec9580e3719c85cb8fb15c117543b0d957d0a742aa7c43965464df872",
-      "translation_sha256": "621abdfea38948bc5ee5edb2c42b1ef336045044a9697f72d67a648fcdc1c66d",
+      "canonical_sha256": "80aa0fef6480f4887eee2a154e06174df6fcb803e11f78b19c2962199cfac397",
+      "translation_sha256": "f0414f93bd72acec7b8675039d9c2ac4ca6d4a3b317e90637f0c0067f3d1f31c",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -376,8 +376,8 @@
     {
       "canonical": "templates/REVIEW.md",
       "zh_CN": "templates/zh-CN/REVIEW.md",
-      "canonical_sha256": "66fd277a2b2291b9c35435c3efd0afaea89cf65c6276b00df39550ace485fe2f",
-      "translation_sha256": "baa55ad14cc1719194e31ad0eb34c2ebaeaa4def5fd27927ca546d52cb6a83cd",
+      "canonical_sha256": "2f375013323ae259b678d6821e123d7a360f71134d539a05e35dd18c1a03b9b6",
+      "translation_sha256": "ced57bc1d70dca743dda1e1dcd705d2b55fa746b58ef04dc651ab057c30552c8",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -395,8 +395,8 @@
     {
       "canonical": "templates/STORYBOARD.md",
       "zh_CN": "templates/zh-CN/STORYBOARD.md",
-      "canonical_sha256": "1620ad4c403beaf73a3e2b1b97a55c8cee41911a186b383c28324db500b110bc",
-      "translation_sha256": "1c1a03591869fa10745f25b38c1713527f5f2655c89aa12c10dd0ef3e112803c",
+      "canonical_sha256": "6ee39ecb914f91bb4541dbf9bc88f4bfd929c70f67c9d09e25872fcac340c7ac",
+      "translation_sha256": "e9a981e7cacee789e645695535fabfb4d4fc2f9435345e4b753c0ca22766b42b",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

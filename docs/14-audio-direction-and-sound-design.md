@@ -6,6 +6,8 @@
 <a id="目标"></a>
 ## Goal
 
+Use this guide only for sound actually selected in the Brief. No BGM means no music search/preselection; no precise music synchronization means no formal Beat Map. Narration-only work needs its voice checks, not invented music/SFX. No audio means no sound plan, stems, loudness measurement or listening gate. Rights and applicable listening/technical acceptance remain mandatory for used sound.
+
 Let the agent handle most preparatory music/SFX work: analyze narration and candidate music, assess rhythm and emotion, propose music structure, match SFX to key visual actions and generate an initial mix. The Creator primarily reviews overall listening experience and direction instead of finding every track, beat and volume adjustment.
 
 **Sound serves narrative and visuals.** Not every sentence needs SFX, every cut a beat, or every moment audible music. Viewers must hear narration clearly and perceive rhythm, emotion and action when needed.
@@ -26,7 +28,7 @@ Let the agent handle most preparatory music/SFX work: analyze narration and cand
 <a id="输入"></a>
 ### Inputs
 
-- Locked voice WAV/MP3 and corresponding SRT.
+- Approved narration version/timebase when narration is used; locked WAV/SRT only when the selected subtitle, synchronization or formal handoff requires them. Otherwise use the declared project timebase and actual sound inputs.
 - Current script/storyboard, especially opening hook, data reveals, visual actions, transitions and ending.
 - Creator-supplied/authorized BGM/SFX directories or designated public asset sources.
 - Target platform, purpose, region, commercial publication status and attribution requirements.
@@ -34,7 +36,7 @@ Let the agent handle most preparatory music/SFX work: analyze narration and cand
 <a id="输出"></a>
 ### Outputs
 
-Recommended episode-project files:
+Retain only needed outputs in existing project records; the following are optional locations, not required separate files. Keep stems only for tracks actually used:
 
 - `audio-plan.md`: music analysis, preferred/alternative choices, section arrangement, SFX events, mixing plan and license status.
 - `sound-design/analysis/`: reviewable media information, waveform/rhythm analysis and machine reports.
@@ -46,7 +48,7 @@ For short projects, combine analysis/events in one document; do not create files
 <a id="二分析口播与叙事节奏"></a>
 ## II. Analyze narration and narrative rhythm
 
-Using locked voice and SRT as authority, extract:
+When narration is active, use locked voice and SRT as authority for needed observations below. Without narration, derive narrative nodes from the storyboard/project timebase and omit voice measurements:
 
 - Total duration, sample rate, channels, peaks, loudness and obvious silence intervals.
 - Narration sections, inter-sentence pauses, speech-rate changes and places needing space.
@@ -58,7 +60,7 @@ Prefer locked subtitles, storyboard and timeline. Do not rerun speech recognitio
 <a id="三分析候选-bgm"></a>
 ## III. Analyze candidate BGM
 
-Automatically extract as much as possible for each candidate:
+For a selected music task, measure only features needed for the decision with existing/approved tools. BPM/beat/phrase measurement and a confirmed formal Beat Map are required only when precise music-linked synchronization is intended. Background-only music still needs rights, masking, mix and listening checks. Available analysis features are:
 
 | Analysis | Purpose |
 |---|---|

@@ -6,6 +6,8 @@
 <a id="stage-acceptance-conditions"></a>
 ## 阶段通过条件
 
+以下检查按[任务触发](02-production-workflow.md#task-triggers-and-dependencies)适用。仅明确风险触发样片，全片制作和全片预览仍必须。旁白、字幕、音乐、Beat Map、SFX 和发布仅在启用时核对。不适用原因简记在现有审片记录，不制造输入、不把未运行检查写成 PASS。事实准确、权利、可读性、视觉连续性及适用技术／Creator 验收仍必须满足。
+
 | 阶段 | 必须检查 | 记录证据 |
 |---|---|---|
 | 样片 | 代表镜头符合美术指南，节奏、口播落点、字幕和技术标注可读。确认镜头、字体和效果在低成本本地路径可复现。 | 候选文件和版本、锁定编号、源时间范围、预览规格、关键节点抽帧或时码、创作者结论。 |
@@ -16,7 +18,7 @@
 
 ## Retention Audit
 
-Director 在锁定口播稿和开始录音前，独立审核拟录版本，并在 [脚本模板](../../templates/zh-CN/SCRIPT.md#retention-audit) 记录审核日期、原句或段落证据、修改及复核结果。Creator 确认同一版本的审核结论和主观取舍。
+Retention Audit 内置于内容创作／修订，默认不另开审查轮或增加 Agent。有旁白时，Director 在锁定和录音前审核拟录版本，并在[脚本模板](../../templates/zh-CN/SCRIPT.md#retention-audit)记录日期、原句／段落证据、修改和复核。Creator 确认同一版本与主观取舍。无旁白时对提纲／画面文字执行内容检查，不制造录音门禁。
 
 - 开场给出继续观看的理由。钩子依赖背景时，及时补足必要情境。
 - 中段有可辨认的新发现。抽象知识用具体示例、对比、动作或可观察结果讲清楚。
@@ -24,19 +26,19 @@ Director 在锁定口播稿和开始录音前，独立审核拟录版本，并�
 - 章节衔接建立可兑现的期待。悬念有线索和回收。结尾交付本期价值并视需要延伸。
 - 核对支撑叙事的事实、数字、适用边界及安全信息。
 
-只在同一版本的结论为 `PASS`、Creator 已确认且必修项全部关闭时放行。缺记录、版本不匹配、`REVISE`、待确认或必修项未关闭时，Producer 停止口播稿锁定与录音准备。Creator 同意的主观取舍可写入审核记录，事实与安全问题必须修复、复核后才能放行。录音和 SRT 的 Timeline Lock 依照 [真人配音与时间轴](10-voice-and-timeline.md) 在录音后另行核验。
+口播稿锁定只在同一版本的结论为 `PASS`、Creator 已确认且必修项全部关闭时放行。缺记录、版本不匹配、`REVISE`、待确认或必修项未关闭时，Producer 停止口播稿锁定与录音准备。Creator 同意的主观取舍可写入审核记录，事实与安全问题必须修复、复核后才能放行。录音和 SRT 的 Timeline Lock 依照 [真人配音与时间轴](10-voice-and-timeline.md) 在录音后另行核验。
 
 ## Music & Beat Map
 
-录音前在 [音频方案](../../templates/zh-CN/AUDIO_PLAN.md) 完成音乐方向、候选、情绪结构和权利预选。收到 WAV/SRT 并完成 Timeline Lock 后，Producer 核对实际音乐和锁定输入，给出节奏测量或带时间码的可核对证据。Director 听辨同一音乐版本的重拍、乐句和节奏感，并确认正式 Beat Map。没有确认记录时，只推进获准的粗分镜与非时码准备，暂停正式动效细化。音乐源版本、剪辑映射或 lock_id 变化时，复核受影响的节拍与视觉事件，再继续相关工作。
+启用音乐时在[音频方案](../../templates/zh-CN/AUDIO_PLAN.md)选择方向、候选、情绪结构与权利；仅音乐约束口播时须在录音前完成。只有精确音乐节奏／同步需要正式 Beat Map，并在所选音乐及适用输入／时基锁定后建立。Producer 提供测量或带时码可核对证据，Director 实听同版本并确认重拍、乐句与节奏。确认前只暂停依赖该图的动效，无依赖且获准工作继续。无 BGM 或无精确同步时不要求 Beat Map。音乐、映射或适用 `lock_id` 变化只使受影响证据／事件失效。
 
 ## Visual Rhythm Map
 
-Director 在 [分镜](../../templates/zh-CN/STORYBOARD.md#visual-rhythm-map) 记录重要节点的镜头或区间、初始与结束状态、观众焦点、文字与阅读停留、节拍或留白、转场意图和作用范围。Producer 按此落实并提交候选的对应时间码或帧证据。关键节点缺少意图或与已确认 Beat Map 冲突时，暂停对应镜头的正式实现。以信息揭示、观看节奏和可读性验收。
+按复杂度所需细度，Director 在 [分镜](../../templates/zh-CN/STORYBOARD.md#visual-rhythm-map) 记录重要节点的镜头或区间、初始与结束状态、观众焦点、文字与阅读停留、节拍或留白、转场意图和作用范围。Producer 按此落实并提交候选的对应时间码或帧证据。未启用 Beat Map 时使用叙事时序和阅读停留。关键节点缺少意图或与启用且已确认 Beat Map 冲突时，暂停对应镜头的正式实现。以信息揭示、观看节奏和可读性验收。
 
 ## Mobile Audio Review
 
-全片预览阶段在 [审片记录](../../templates/zh-CN/REVIEW.md#mobile-audio-review) 对实际候选进行手机扬声器试听，记录人声、BGM、重拍、SFX 与跨设备平衡。真实实听证据缺失时标 `UNVERIFIED`，手机音频项保持开放，暂停通过该候选的相应验收。技术测量、桌面监听、手机试听和 Creator 结论分别记录。最终候选音频变更后，复查受影响项目并更新相应验收记录。
+对有声音的内容，全片预览时在[审片记录](../../templates/zh-CN/REVIEW.md#mobile-audio-review)对实际候选做手机扬声器实听，只记录启用的人声、BGM、重拍、SFX 和跨设备项。缺必需实听证据保持 `UNVERIFIED`，暂停相应验收。无声项目、未使用音乐或 SFX 不产生这些听审义务；注明不适用，不写 PASS。技术测量、桌面实听、手机实听和 Creator 结论分别记录，音频改变后复核受影响项。
 
 <a id="a-content-and-narrative"></a>
 ## A. 内容与叙事
@@ -72,7 +74,7 @@ Director 在 [分镜](../../templates/zh-CN/STORYBOARD.md#visual-rhythm-map) 记
 
 <a id="d-audio-and-timeline"></a>
 ## D. 音频与时间轴
-- 画面是否依据已锁定真人配音时间轴制作？记录 `lock_id`，核对 `shot_id` 与 `cue_id` 的映射，以及修改后受影响的字幕、镜头和音轨。
+- 旁白启用时，画面是否使用获批录音版本和时基？所选路径需要锁定／字幕时，记录 `lock_id`，核对 `shot_id`／`cue_id` 映射，复验受影响字幕、镜头和音轨。
 - 是否有字幕错字、时间错位、断句不合理？
 - BGM 是否压住人声？
 - 音效是否强化动作，而非持续干扰？

@@ -6,6 +6,8 @@
 <a id="阶段通过条件"></a>
 ## Stage acceptance conditions
 
+Apply the [task triggers](02-production-workflow.md#task-triggers-and-dependencies) to every check below. A sample is required only for identified risk; full production and full preview remain required. Check narration, subtitles, music, Beat Map, SFX and release only when used. Briefly record inapplicability in the existing review; never invent inputs or report an unrun check as PASS. Factual accuracy, rights, readability, visual continuity and applicable technical/Creator acceptance remain required.
+
 | Stage | Required checks | Evidence to record |
 |---|---|---|
 | Sample | Representative shots follow the style guide; rhythm, narration landing points, subtitles and technical labels are readable. Confirm shots, fonts and effects are reproducible with the low-cost local route. | Candidate file/version, lock ID, source time range, preview specifications, key-node frames or timecodes, Creator conclusion. |
@@ -16,7 +18,7 @@ Reuse the review template by candidate in `review.md`. Each required fix needs i
 
 ## Retention Audit
 
-Before narration lock and recording, the Director independently reviews the intended recording version and records date, original-sentence/paragraph evidence, changes and recheck results in the [script template](../templates/SCRIPT.md#retention-audit). The Creator confirms the review conclusion and subjective trade-offs for that same version.
+Build Retention Audit into content creation/revision; do not require a separate round or extra agent by default. For narration, before lock and recording the Director reviews the intended recording version and records date, original-sentence/paragraph evidence, changes and rechecks in the [script template](../templates/SCRIPT.md#retention-audit). The Creator confirms the same version and subjective trade-offs. Without narration, apply the content checks to the outline/screen text without a recording gate.
 
 - The opening gives a reason to keep watching. Supply necessary context promptly when the hook depends on background.
 - The middle contains identifiable new discoveries. Explain abstract knowledge with concrete examples, comparisons, actions or observable results.
@@ -24,19 +26,19 @@ Before narration lock and recording, the Director independently reviews the inte
 - Section transitions establish expectations that can be fulfilled. Suspense has clues and payoff. The ending delivers this episode's value and extends it when appropriate.
 - Check the facts, numbers, applicability boundaries and safety information supporting the narrative.
 
-Proceed only with same-version `PASS`, Creator confirmation and all required fixes closed. For missing records, version mismatch, `REVISE`, pending confirmation or open required fixes, the Producer stops narration lock and recording preparation. Creator-approved subjective trade-offs may be recorded; factual and safety issues must be fixed and rechecked before proceeding. Verify recording/SRT Timeline Lock separately after recording under [human voice and timeline](10-voice-and-timeline.md).
+For narration lock, proceed only with same-version `PASS`, Creator confirmation and all required fixes closed. For missing records, version mismatch, `REVISE`, pending confirmation or open required fixes, the Producer stops narration lock and recording preparation. Creator-approved subjective trade-offs may be recorded; factual and safety issues must be fixed and rechecked before proceeding. Verify recording/SRT Timeline Lock separately after recording under [human voice and timeline](10-voice-and-timeline.md).
 
 ## Music & Beat Map
 
-Before recording, complete music direction, candidates, emotional structure and rights preselection in the [audio plan](../templates/AUDIO_PLAN.md). After receiving WAV/SRT and completing Timeline Lock, the Producer checks actual music and locked inputs and supplies rhythm measurements or verifiable timecoded evidence. The Director listens for downbeats, phrases and rhythm in the same music version and confirms the formal Beat Map. Without confirmation, proceed only with authorized rough storyboards and preparation not tied to timecodes; pause detailed motion work. If the music source, edit mapping or `lock_id` changes, recheck affected beats and visual events before resuming related work.
+When music is used, select its direction, candidates, emotional structure and rights in the [audio plan](../templates/AUDIO_PLAN.md); complete this before recording only when that music constrains narration. A formal Beat Map is needed only for precise music-linked rhythm/synchronization, after the selected music and applicable inputs/timebase are locked. The Producer supplies measurements or verifiable timecoded evidence; the Director listens to the same version and confirms downbeats, phrases and rhythm. Until confirmation, pause only motion dependent on that map; independent authorized work continues. Without BGM or precise synchronization, no Beat Map is required. Changes to music, mapping or applicable `lock_id` invalidate only affected evidence/events.
 
 ## Visual Rhythm Map
 
-In the [storyboard](../templates/STORYBOARD.md#visual-rhythm-map), the Director records important shots/ranges, initial/end states, audience focus, text/reading holds, beats/silence, transition intent and scope. The Producer implements this and supplies candidate timecode/frame evidence. Missing intent at key nodes or conflict with the confirmed Beat Map pauses formal implementation of those shots. Judge information reveal, viewing rhythm and readability.
+At detail proportional to complexity, in the [storyboard](../templates/STORYBOARD.md#visual-rhythm-map), the Director records important shots/ranges, initial/end states, audience focus, text/reading holds, beats/silence, transition intent and scope. The Producer implements this and supplies candidate timecode/frame evidence. Use narrative timing and reading holds when no Beat Map is active. Missing intent at key nodes or conflict with an active confirmed Beat Map pauses formal implementation of those shots. Judge information reveal, viewing rhythm and readability.
 
 ## Mobile Audio Review
 
-At full preview, listen to the actual candidate through phone speakers and record voice, BGM, downbeats, SFX and cross-device balance in the [review record](../templates/REVIEW.md#mobile-audio-review). Missing actual listening evidence means `UNVERIFIED`; the phone audio item remains open and corresponding candidate acceptance is paused. Record technical measurements, desktop listening, phone listening and Creator conclusions separately. After final-candidate audio changes, recheck affected items and update acceptance records.
+For audible content, at full preview listen to the actual candidate through phone speakers and record only active voice, BGM, downbeat, SFX and cross-device items in the [review record](../templates/REVIEW.md#mobile-audio-review). Missing required listening evidence remains `UNVERIFIED` and pauses its corresponding acceptance. A silent project, absent music or absent SFX does not create those listening obligations; note inapplicability, not PASS. Record technical measurements, desktop listening, phone listening and Creator conclusions separately. Recheck affected items after audio changes.
 
 <a id="a-内容与叙事"></a>
 ## A. Content and narrative
@@ -72,7 +74,7 @@ At full preview, listen to the actual candidate through phone speakers and recor
 
 <a id="d-音频与时间轴"></a>
 ## D. Audio and timeline
-- Are visuals built against the locked human narration timeline? Record `lock_id`, verify `shot_id`/`cue_id` mapping, and check subtitles, shots and tracks affected by changes.
+- For active narration, do visuals use its approved version and timebase? When the selected path needs a lock/subtitles, record `lock_id`, verify `shot_id`/`cue_id` mapping, and recheck affected subtitles, shots and tracks.
 - Are subtitles free of typos, timing errors and poor segmentation?
 - Does BGM mask the voice?
 - Do SFX reinforce actions instead of continually distracting?

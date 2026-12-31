@@ -41,7 +41,7 @@ Do not block an episode because an unrelated/optional item is UNVERIFIED. Do not
 
 Director entry: [Director Read First](DIRECTOR_READ_FIRST.md). Producer entry: [Video Workflow Skill](../skills/video-workflow/SKILL.md). For independent acceptance, record Reviewer, scope and risks; the Creator retains final authority.
 
-Before formal production, check applicable Creator-confirmed files for the current stage:
+First apply [task triggers and dependencies](02-production-workflow.md#task-triggers-and-dependencies). Check only inputs used by the current task; record omitted work/reasons in the existing record without an extra approval or status system. No voice/music means no fabricated voice/music input. Beat Map and sample are required only when triggered. Independent tasks continue when another dependency is BLOCKED. If the formal production loader is selected, retain all its existing approval/input validation. Before formal production, check applicable Creator-confirmed files:
 
 - Brief and factual sources;
 - Finalized script;
@@ -83,7 +83,7 @@ For each tool actually required now:
 <a id="5-核验输入锁定和时间基准"></a>
 ### 5. Verify inputs, lock and timebase
 
-When the stage depends on voice/subtitles:
+For narration, identify its approved version and project timebase. Run the following detailed lock/source checks only when the selected subtitle, synchronization or formal handoff path requires them; do not demand an unused SRT merely because narration exists:
 
 - Confirm script version, original recording, original SRT, working SRT and current `lock_id`;
 - Recompute actual audio/working-SRT SHA-256 and compare with `voice/timeline-lock.md`;

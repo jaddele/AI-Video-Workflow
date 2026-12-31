@@ -3,8 +3,10 @@
 
 > English (canonical) | [简体中文](zh-CN/AUDIO_PLAN.md)
 
+Use only for sound actually needed. Omit this plan entirely for silent work, or record why its unused sections do not apply in the existing project record. Voice version/timebase fields require narration; WAV/SRT lock fields apply only when the chosen path needs them. A requires music, B/C require precise music synchronization, and D applies only to planned sound/visual events. No extra approval is needed merely to omit unused sections. Retain rights, active audio quality and applicable Creator approval.
+
 - Project / version:
-- Locked voice and SRT:
+- Narration version/timebase; WAV/SRT lock if used:
 - Target platform and use:
 - Target duration:
 - Plan status: draft / pending review / confirmed / superseded
@@ -23,6 +25,8 @@
 <a id="a-录音前音乐预选"></a>
 ## A. Pre-recording music selection
 
+Select before dependent work; complete before recording only if music constrains narration.
+
 - Director-defined music style, emotional structure and narrative use:
 - Creator-confirmed candidate scope and authorization source (audition only / formal production permitted):
 
@@ -33,7 +37,7 @@
 <a id="b-录音后正式-beat-map"></a>
 ## B. Post-recording formal Beat Map
 
-Fill after WAV/SRT Timeline Lock. Follow the [timeline rules](../docs/10-voice-and-timeline.md); retain music-source to project-time mapping.
+Fill only for precise music synchronization, after the selected music version and applicable project timebase/inputs are locked. With narration, first complete WAV/SRT Timeline Lock under the [timeline rules](../docs/10-voice-and-timeline.md). Background music without precise synchronization needs no Beat Map. Retain music-source to project-time mapping for active events.
 
 - `lock_id` / WAV and working-SRT lock record:
 - Music file version and actual SHA-256:
@@ -52,7 +56,7 @@ Fill after WAV/SRT Timeline Lock. Follow the [timeline rules](../docs/10-voice-a
 |---|---|---|---|
 | | | | |
 
-The Director confirms section B after actual listening; algorithm results assist location. Until formal Beat Map confirmation, pause detailed motion work; authorized rough storyboards and preparation not tied to timecodes may continue. Recheck relevant events before further detail after music version, source/project mapping or `lock_id` changes.
+The Director confirms section B after actual listening; algorithm results assist location. Until a triggered formal Beat Map is confirmed, pause only its dependent motion; independent authorized work may continue. Recheck relevant events before further detail after music version, source/project mapping or `lock_id` changes.
 
 <a id="d-视觉执行验证"></a>
 ## D. Visual implementation validation
