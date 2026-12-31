@@ -171,6 +171,32 @@ class ApprovalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'exact WAV duration'):
             self.verify()
 
+    def test_approval_rejects_missing_and_unknown_fields(self):
+        self.build()
+        fields = self.record.copy()
+        for key in fields:
+            with self.subTest(missing=key):
+                self.record = fields.copy()
+                del self.record[key]
+                with self.assertRaisesRegex(ValueError, 'Invalid version 1 approval record fields'):
+                    self.verify()
+        self.record = dict(fields, unexpected=True)
+        with self.assertRaisesRegex(ValueError, 'Invalid version 1 approval record fields'):
+            self.verify()
+
+    def test_approval_rejects_wrong_source_hashes_and_lock_id(self):
+        self.build()
+        fields = self.record.copy()
+        for key, value, message in (
+            ('source_audio_sha256', '0' * 64, 'SHA-256 mismatch'),
+            ('source_srt_sha256', '0' * 64, 'SHA-256 mismatch'),
+            ('lock_id', 'different-lock', 'Candidate lockId'),
+        ):
+            with self.subTest(field=key):
+                self.record = dict(fields, **{key: value})
+                with self.assertRaisesRegex(ValueError, message):
+                    self.verify()
+
     def test_invalid_approval_timestamp_has_no_authority_effect(self):
         self.build()
         self.record['approved_at'] = '2000-01-01'

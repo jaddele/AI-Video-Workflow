@@ -283,8 +283,8 @@
     {
       "canonical": "examples/synthetic-timeline/README.md",
       "zh_CN": "examples/synthetic-timeline/zh-CN/README.md",
-      "canonical_sha256": "9bb965130b58e31da4632619ade1331c2cddb3984d8983fd10eae0f9da864268",
-      "translation_sha256": "1d2369c79dbc1c5982193e2fa008d634ccdf9adb57f8123096b99bc4c8784b8e",
+      "canonical_sha256": "cef292e2637c303b67f4dcbcd44cb1a81435ac992b6d991732c83cc916be2f2c",
+      "translation_sha256": "db35293ca7a5b9d07ef8a5f6e5ce179291bd5b61fbf4c35516f8df20da94953f",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

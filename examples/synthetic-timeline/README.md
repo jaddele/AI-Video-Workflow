@@ -26,6 +26,20 @@ Expect two subtitles, two shots and 90 frames. Shot ranges `[0, 38)` and `[38, 9
 
 For existing-output errors, choose a new directory. If media tools are missing, check both commands in the current terminal. For `--check`/`--check-output` failures, check candidate, lock ID, FPS and input hashes, using the same generation's files. Re-export edited storyboards before read-only checking.
 
+## Test-only approved v2 path
+
+The default `--v2` run remains unapproved: it writes no approval record and leaves `approval_sha256` null. To exercise the existing production consistency checks with a clearly synthetic fixture, use a new output directory:
+
+```
+python <repo>/examples/synthetic-timeline/generate.py --v2 --with-approval --output demo-v2-approved
+python <repo>/timeline-engine/timeline_lock.py --approval demo-v2-approved/approval.json --audio demo-v2-approved/synthetic.wav --srt demo-v2-approved/synthetic.srt --candidate demo-v2-approved/candidate-v01 --fps 30
+python <repo>/timeline-engine/storyboard.py --storyboard demo-v2-approved/storyboard.md --candidate demo-v2-approved/candidate-v01 --lock-id synthetic-example --fps 30 --require-approval --approval demo-v2-approved/approval.json --audio demo-v2-approved/synthetic.wav --srt demo-v2-approved/synthetic.srt --check-output demo-v2-approved/shots.json
+```
+
+`--with-approval` requires `--v2`; invalid combinations fail before creating outputs. The generator creates `approval.json` against the existing [approval Schema](../../resources/timeline-lock-approval.schema.json), explicitly labeling its approver and evidence as synthetic and using a fixed fixture timestamp. It runs Timeline Lock verification, exports and rechecks with `--require-approval`, calls `load_production_shots`, and directly consumes the returned shot intervals and Cue references. Expect `S01: [0, 38)` with `C0011`, `S02: [38, 90)` with `C0024`, and `SYNTHETIC_TESTED: loader consumed 2 shots; 90/90 frames; no rendering` in the output.
+
+The fixture proves consistency and loader-return consumption only at synthetic evidence level 4 (L4). It is not a real approver, Creator authorization, identity authentication, renderer or real full-production evidence level 6 (L6). Real production still requires the project's authorized approval process. Approval/input mismatches are rejected by the existing verifier/loader; existing output directories are never overwritten. Use the same run's authoritative inputs, retain validated snapshots or revalidate before use, and never substitute this test fixture for project approval.
+
 ## Production approval boundary
 
 
