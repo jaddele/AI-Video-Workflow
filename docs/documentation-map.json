@@ -1,0 +1,474 @@
+{
+  "format_version": 1,
+  "canonical_language": "en",
+  "localization": "zh-CN",
+  "baseline_commit": "2f3e4fc41aa6f3cabd64aa9fdcc9311099d3fea0",
+  "digest_format": "SHA-256 of UTF-8 file bytes with CRLF normalized to LF",
+  "pairs": [
+    {
+      "canonical": "AGENTS.md",
+      "zh_CN": "AGENTS.zh-CN.md",
+      "canonical_sha256": "aee0774543342f82c60abdb169e1843ad71e6bfd7f5a8552249a122d63fac7f6",
+      "translation_sha256": "d814de9e2e8de67b2791f922cfce11c2bb9e24334f8dd0914ab187a6c83c012c",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "MANIFEST.md",
+      "zh_CN": "MANIFEST.zh-CN.md",
+      "canonical_sha256": "a71aa824eb69713331c8a49def4cc0b070999c16961eb58921183d9a9e5bebbf",
+      "translation_sha256": "e54e8db1d7da6ffdfe341e2db8234be5dcd6552a35106426b71b900cff29e234",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "README.md",
+      "zh_CN": "README.zh-CN.md",
+      "canonical_sha256": "a9ee2ddeea33c5fb9be406531f34822b98348e7e844541a1927ca165ff4de7ab",
+      "translation_sha256": "888754ca7bcca59e3fefcc2e4a60d2dfd7238e2657df05985d49aabe123225bc",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/01-product-charter.md",
+      "zh_CN": "docs/zh-CN/01-product-charter.md",
+      "canonical_sha256": "5284557fb3aa27ef64add8ea7e406a2c5f55f5a293b53d633482a7021e6e0b3b",
+      "translation_sha256": "ad1c08e91cbb8330fb802d24205b9f5caa813cca21bdbc9663ec92e4021e4e0e",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/02-production-workflow.md",
+      "zh_CN": "docs/zh-CN/02-production-workflow.md",
+      "canonical_sha256": "f2f2eed4f356779712abe6527bedd927d1292432a08563ae72e3c74b97c6754b",
+      "translation_sha256": "4776a38f0e588e8afc9b2ea9207e413bf0dbda8d37921d0cc23b71196c8de484",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "docs/03-visual-language.md",
+      "zh_CN": "docs/zh-CN/03-visual-language.md",
+      "canonical_sha256": "7926b1c651403cf165c7aa22c63100efaa939c18bbc90d39a913bd248b5f579d",
+      "translation_sha256": "059dbbf0ec29d2a074bf6679193451e7d839838d8b6616291993a5073f248dd5",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/04-resource-map.md",
+      "zh_CN": "docs/zh-CN/04-resource-map.md",
+      "canonical_sha256": "577d5b79b51fd64b57ee6b090f0a6869e5743b48e6d93ed199c30481ce265053",
+      "translation_sha256": "cfee04a070769f453baab407171f5900aab54d62b238eb5cf54be49b3dbd2538",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/05-cost-and-permission.md",
+      "zh_CN": "docs/zh-CN/05-cost-and-permission.md",
+      "canonical_sha256": "7cfe77fd460a05adbacedff9e28b42b7f312ed733912c9629b69bfbdc0953506",
+      "translation_sha256": "68df734eb4b5256960ae012c9831fcb8a6147dae3b02abb4401074b0e9f00bbd",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "docs/06-engine-routing.md",
+      "zh_CN": "docs/zh-CN/06-engine-routing.md",
+      "canonical_sha256": "2f841f5884a30df47705acfff97b71f63bf850a91f9d2ebcb108d06c30896154",
+      "translation_sha256": "e6d1b122912142074100ecea0366b570ab98c4b688017b513d81464ee480c398",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/07-repository-structure.md",
+      "zh_CN": "docs/zh-CN/07-repository-structure.md",
+      "canonical_sha256": "33da8821398ce1d240db2f3f49d3b9590fd0432e911c997ee5199e7f4147ab44",
+      "translation_sha256": "b02ea1abd885710a998fff262d8729ddb8c96705810e932ceafce077b1f987be",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/08-quality-gates.md",
+      "zh_CN": "docs/zh-CN/08-quality-gates.md",
+      "canonical_sha256": "07af2d93f810cdf9352495e4de11db9f9ed350bdb24342e194d30ebfc4dc252a",
+      "translation_sha256": "57f5da2e1c580a941dde4c8a612205364d607660d16cb16d77efc8983744b917",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "docs/09-license-and-attribution.md",
+      "zh_CN": "docs/zh-CN/09-license-and-attribution.md",
+      "canonical_sha256": "4d4d756a89d52c1bdc07474d9b99f8f9feede8f422a181a4594a7735bdb06303",
+      "translation_sha256": "df6b82a55f88aa3bd359e579958aef3255ae23f88b81a4bc4fbd333bb38c0122",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/10-voice-and-timeline.md",
+      "zh_CN": "docs/zh-CN/10-voice-and-timeline.md",
+      "canonical_sha256": "70f6d972876068a2d73a714494f17e4eb179967e5c81ed6934239c928b036184",
+      "translation_sha256": "3bcdadfc414f16cb10bdad9feb1796c5a795ad73d31c01d674c9d15cdfed0ee4",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "docs/11-workflow-memory.md",
+      "zh_CN": "docs/zh-CN/11-workflow-memory.md",
+      "canonical_sha256": "d41ce58307b8bd1e8b2ba9560ec488f54c4a8ad1aeedf21e7f6c2534b0539ddb",
+      "translation_sha256": "8376237f24c09bc02634899ee7eadce443fd6ca5e03392f8bc45c43021eb7672",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/12-audience-interaction-design.md",
+      "zh_CN": "docs/zh-CN/12-audience-interaction-design.md",
+      "canonical_sha256": "c95c8a343856b44af8f6b3c8cee0ae6a5978dac50b1d682ad63a26f92952f0bb",
+      "translation_sha256": "5e62c22c3aed46c8f4e7f140108e4d24fa983b569a87af8cb0932dc8f04fc0d4",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/13-creator-voice-profile.md",
+      "zh_CN": "docs/zh-CN/13-creator-voice-profile.md",
+      "canonical_sha256": "f42aa92916038ffded0c41a1b995c03c59248cfb1a508b1d8c44413c451cf3a5",
+      "translation_sha256": "ab4aa743f390d4e1215fae63321a9ef332fc5304eaaa00e48b983395ef6fee00",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/14-audio-direction-and-sound-design.md",
+      "zh_CN": "docs/zh-CN/14-audio-direction-and-sound-design.md",
+      "canonical_sha256": "6827b4ea93b8ed2163b000c669f55c70abc89791b7779998a3c8b9b38779cd35",
+      "translation_sha256": "5497781983caaa4aacf903d5837527fe7412aa6a5ad13e52c2454ed0cab62062",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/15-handoff-integrity.md",
+      "zh_CN": "docs/zh-CN/15-handoff-integrity.md",
+      "canonical_sha256": "29b14f091f30baebde947eb74294c9b2b026c54bbd707c649a0a523e050e2847",
+      "translation_sha256": "e8dbded72ebdaf2ba824c86c67d85519e06f959cb82d7e40f45b3d54bd1d97f1",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/16-production-preflight.md",
+      "zh_CN": "docs/zh-CN/16-production-preflight.md",
+      "canonical_sha256": "2a563986cd8ae82bc4682dc282a8b87fa20050837c02f58761bfa6fe9116061b",
+      "translation_sha256": "005e21ab862d40df865dd6977260a88c0d3eb7a95b3defd31fcc9656f6b8f579",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/17-continuous-review-and-delivery.md",
+      "zh_CN": "docs/zh-CN/17-continuous-review-and-delivery.md",
+      "canonical_sha256": "7bfa30b95c21bb8cec3487df9db6c8bf47687085a8a7ee08198b888e0c3070eb",
+      "translation_sha256": "f1bd16372b8a2ecf47e48b191d37056765bc299361a26cdf5540b2979041b839",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/18-knowledge-evolution-governance.md",
+      "zh_CN": "docs/zh-CN/18-knowledge-evolution-governance.md",
+      "canonical_sha256": "ace5a0db66fb146beee90f28694be2686a7ca27ca628074d63a8cf2964f639ae",
+      "translation_sha256": "e6d603687d1230ab3426781f65dda2276c935c347273fa5b5a242c45e3cb696f",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/19-personal-memory-integration.md",
+      "zh_CN": "docs/zh-CN/19-personal-memory-integration.md",
+      "canonical_sha256": "97e0caf40cf162ef66f5057bc5a950afcb91f37e16118e9c0d1f5e5d9674e3f2",
+      "translation_sha256": "f675f50707e3fa6b93e068d2926178eacb46eaed2f6128cf3ec08eb46a9af775",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/20-code-review-and-release-gates.md",
+      "zh_CN": "docs/zh-CN/20-code-review-and-release-gates.md",
+      "canonical_sha256": "cf41a4a95a1af5c51d2ce4209ef228cedcafef090cad887f7bc38467897ca087",
+      "translation_sha256": "7d3fbb1811fd379be7f0dc22ae2f789f20c606e0c08cffdbaa6505450f300bf7",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/21-install-and-verify.md",
+      "zh_CN": "docs/zh-CN/21-install-and-verify.md",
+      "canonical_sha256": "9506b4a624be49748417be215c12d9cd6f8288cbdeb4eca13d846015c43c6f73",
+      "translation_sha256": "62f66e50001c19a059fbbbe6eb005454b627019d608128764329c935281ed953",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/DIRECTOR_READ_FIRST.md",
+      "zh_CN": "docs/zh-CN/DIRECTOR_READ_FIRST.md",
+      "canonical_sha256": "433c7a716846ff45e06d5c3c732714a5fb7be9429aa49a04a4d4d88e1ee20b36",
+      "translation_sha256": "561c10eb70b5a369152cdc15961a854001cd638caef7c60baa7866f46363a4b2",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/DOCUMENTATION_INDEX.md",
+      "zh_CN": "docs/zh-CN/DOCUMENTATION_INDEX.md",
+      "canonical_sha256": "a925f9bb4fb84185a14acfbd19ac5ff9e8381a5596279761a05b741e5322bf66",
+      "translation_sha256": "943e699afc1280138ad3367399d2f3362f3239ddd6ee3e82a3c915b42d779241",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/DOCUMENTATION_LANGUAGE_POLICY.md",
+      "zh_CN": "docs/zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md",
+      "canonical_sha256": "e01e3b2970458106bab1f5bfb7bd72aca2fa7048411820029db0767bd3673701",
+      "translation_sha256": "57215e17a591a73935346f488bc93b21968a86e4214fe9e9ddc28a91655b1648",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "docs/FUTURE_DEVELOPMENT_BACKLOG.md",
+      "zh_CN": "docs/zh-CN/FUTURE_DEVELOPMENT_BACKLOG.md",
+      "canonical_sha256": "ff7683a7eb59f6dab588c056d167fec628fd19e9f4457184ac75e93ddce41dd0",
+      "translation_sha256": "26e31307ea870be5e4d7b3cd577b20deceab8eb1a48189bab0fc084303fc68fb",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "docs/HISTORICAL_MATERIALS.md",
+      "zh_CN": "docs/zh-CN/HISTORICAL_MATERIALS.md",
+      "canonical_sha256": "c8f5d27cbd5a4b4a18b321068d29c4346d5fa6920bd8e7547fdac6f602a3113a",
+      "translation_sha256": "eb0c69412c976f1e8f9fc2cdd783cff06994da7250ab0404bf3969bddbbf066d",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "examples/synthetic-timeline/README.md",
+      "zh_CN": "examples/synthetic-timeline/zh-CN/README.md",
+      "canonical_sha256": "9bb965130b58e31da4632619ade1331c2cddb3984d8983fd10eae0f9da864268",
+      "translation_sha256": "1d2369c79dbc1c5982193e2fa008d634ccdf9adb57f8123096b99bc4c8784b8e",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "examples/synthetic-timeline/storyboard-v2.md",
+      "zh_CN": "examples/synthetic-timeline/zh-CN/storyboard-v2.md",
+      "canonical_sha256": "b88b6cc42dca498dc9f9aee0b5019cd284fdd56025658eb2a0f46905c6c56f4f",
+      "translation_sha256": "c1afdb02565a2eae572b15722b19766216b7908630d394496728247f1e06309d",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "skills/video-reverse-analysis/SKILL.md",
+      "zh_CN": "skills/video-reverse-analysis/SKILL.zh-CN.md",
+      "canonical_sha256": "451c40f6c78728d7e0f3040725a217b69db75b428434d5c356f6bb3c94c25d19",
+      "translation_sha256": "6fb7c350aa0108f771062315a9a53eaf66f9a520e4802103e2e840d2dfbcf2bc",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "skills/video-reverse-analysis/references/report-format.md",
+      "zh_CN": "skills/video-reverse-analysis/references/zh-CN/report-format.md",
+      "canonical_sha256": "e00b3299ee8cb20712cf5d95a90fc2a816fd8ba3fe527602c97038c53e571119",
+      "translation_sha256": "0a4e22faeb2923bbb537317d7f4bbafb8ff617064f60be061ef14f12f1db92ba",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "蓝色方块居中，缓慢入画",
+        "蓝色方块",
+        "蓝色方决"
+      ]
+    },
+    {
+      "canonical": "skills/video-workflow/SKILL.md",
+      "zh_CN": "skills/video-workflow/SKILL.zh-CN.md",
+      "canonical_sha256": "8038bf4f028c1ab72de79997c8c55de2d4984c1812f2775828b1a8b58b152535",
+      "translation_sha256": "c0826c4f3609117fec1e6fb0554474be539814fc0043fc219ed1d1bfe1628135",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/AUDIO_PLAN.md",
+      "zh_CN": "templates/zh-CN/AUDIO_PLAN.md",
+      "canonical_sha256": "f256f0abe95894fa600a166478515491d189b9f8f14eac48e813910d9f396d88",
+      "translation_sha256": "0bc72707e024085f39bca1e7bfbe8eb9f1d00347955db9fd7a6b2b5d7251b2c1",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/CODE_RELEASE_SIGNOFF.md",
+      "zh_CN": "templates/zh-CN/CODE_RELEASE_SIGNOFF.md",
+      "canonical_sha256": "932d1b02e736283ce2b4ad053db370c63f0c3c75eee02a32c5ad03476438566f",
+      "translation_sha256": "72ecaa2e75b6f69661e12240ebc225d94e43ff2711a9c2e0e65beb52cd38f6ae",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/CREATOR_VOICE_PROFILE.md",
+      "zh_CN": "templates/zh-CN/CREATOR_VOICE_PROFILE.md",
+      "canonical_sha256": "a31cbee5d7c81eb5d57539276ac78bd9e82c0d4936fe8a3d6a0beaa721c2a5b6",
+      "translation_sha256": "fa16d144a5b22e7fb58ccc6328fe4b2a870c13f74c030250572b2a0d4ebcabc0",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/PREFLIGHT_REPORT.md",
+      "zh_CN": "templates/zh-CN/PREFLIGHT_REPORT.md",
+      "canonical_sha256": "cee962085d20d51afe6c811920a85e74a01b72e91c5b276bb25fce1a9216a467",
+      "translation_sha256": "765ef1dc77e0caf91150077410e1165d899d74b1335de9407c21c5b79c13f7f0",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/RETROSPECTIVE.md",
+      "zh_CN": "templates/zh-CN/RETROSPECTIVE.md",
+      "canonical_sha256": "34182eeec9580e3719c85cb8fb15c117543b0d957d0a742aa7c43965464df872",
+      "translation_sha256": "621abdfea38948bc5ee5edb2c42b1ef336045044a9697f72d67a648fcdc1c66d",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/REVIEW.md",
+      "zh_CN": "templates/zh-CN/REVIEW.md",
+      "canonical_sha256": "66fd277a2b2291b9c35435c3efd0afaea89cf65c6276b00df39550ace485fe2f",
+      "translation_sha256": "baa55ad14cc1719194e31ad0eb34c2ebaeaa4def5fd27927ca546d52cb6a83cd",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "templates/SCRIPT.md",
+      "zh_CN": "templates/zh-CN/SCRIPT.md",
+      "canonical_sha256": "837db01858c7a06b61ebd198b4f20f9bc3b74454cece249a9cb0fc84a8981d77",
+      "translation_sha256": "9fb737faf1cdfc5ea4b42ef13f1f83cec5fb02d619f3124cff4ae640c20c1f07",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/STORYBOARD.md",
+      "zh_CN": "templates/zh-CN/STORYBOARD.md",
+      "canonical_sha256": "1620ad4c403beaf73a3e2b1b97a55c8cee41911a186b383c28324db500b110bc",
+      "translation_sha256": "1c1a03591869fa10745f25b38c1713527f5f2655c89aa12c10dd0ef3e112803c",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/STYLE_GUIDE.md",
+      "zh_CN": "templates/zh-CN/STYLE_GUIDE.md",
+      "canonical_sha256": "9898308aeddaa12a5f16e3f565b15aa66d3aec05204143e55a0d365fcf92a524",
+      "translation_sha256": "4d89f8f8b17e450790ae8547e6f984c9338fa776ed492e25e61dfe3c12bed293",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/TIMELINE_LOCK.md",
+      "zh_CN": "templates/zh-CN/TIMELINE_LOCK.md",
+      "canonical_sha256": "2c527278ab6ab50038fbdb2ff3e6e0fbb2b6c5adfe19aa3710e746980a0aef3f",
+      "translation_sha256": "859a80d48455b91f839b70d432709029e3e1ee52be137eefa46e6f111e739a27",
+      "allowed_verbatim_cjk": [
+        "简体中文",
+        "剪映"
+      ]
+    },
+    {
+      "canonical": "templates/TOOL_PLAN.md",
+      "zh_CN": "templates/zh-CN/TOOL_PLAN.md",
+      "canonical_sha256": "b1262cde2b89a3323ca2011cae1ba62c1d905d2abd471ffa2995a8c7262fd405",
+      "translation_sha256": "dd89cf6e99ace48dfb404d6b6dfa1ae523194059ef3266a2c424a66b02de15d0",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "templates/VIDEO_BRIEF.md",
+      "zh_CN": "templates/zh-CN/VIDEO_BRIEF.md",
+      "canonical_sha256": "f8c779b8635c781840b1247603d46c2e85d9b1d765d2f169497370bac798f807",
+      "translation_sha256": "567ba10d4b8dd94133db18af6da1d84b82e69d7742ad719cdec1ff08eeb5ac62",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
+      "canonical": "timeline-engine/README.md",
+      "zh_CN": "timeline-engine/README.zh-CN.md",
+      "canonical_sha256": "dbfd2cfdd946800201acaa953d6a8e72a7d4d63d61274d586926c17ab592b274",
+      "translation_sha256": "5c71b20142a024470d7bb1c5ab5dd59d8ac37252570dd64ecab3217ca485a008",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "path": "FINAL_RELEASE_REPORT.md",
+      "reason": "Historical release preparation snapshot (2026-12-16)",
+      "sha256": "6ae8b4dd76c6a222951dbf7a886bc6f2d0d7e07b8369937f6c16b44fb98d7c14"
+    },
+    {
+      "path": "PRIVACY_LICENSE_REVIEW.md",
+      "reason": "Historical privacy and license inspection (2026-12-16)",
+      "sha256": "18fcf29a20562f97b1bbc71713a6ac85760b8378c846aa79f3b984ccdfe49b2d"
+    },
+    {
+      "path": "RELEASE_READINESS.md",
+      "reason": "Historical release readiness snapshot (2026-12-16)",
+      "sha256": "f9443fba2a4a2262e1e1566eb82d50539e3a4d2c7c9c8a6356d61134547c7032"
+    },
+    {
+      "path": "REVIEW_MATRIX.md",
+      "reason": "Remediation evidence snapshot; includes dated 2026-12-29 test results",
+      "sha256": "85f37abe2eeb71183dffb9b5acfc45b436a921b3e61fd5f29ae23846a78824d8"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "reason": "Third-party licensing and copyright notice; preserve original",
+      "sha256": "b2442a9871634e235a9275f7ed710229464e024d3425e13aae23b0958e6ac10b"
+    },
+    {
+      "path": "LICENSE",
+      "reason": "Original MIT license and copyright notice",
+      "sha256": "c40093698c95e8042502d49e837cc85c0cb03212a0362e7989294cf6911b2f35"
+    }
+  ]
+}

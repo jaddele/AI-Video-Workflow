@@ -1,5 +1,7 @@
 # Future Development Backlog
 
+> English (canonical) | [简体中文](zh-CN/FUTURE_DEVELOPMENT_BACKLOG.md)
+
 > Visibility: PUBLIC. This file is a sanitized product roadmap for repository contributors and users; it is not a private developer memory.
 > Status: deferred / discovery only. Entries are candidate directions, not implementation commitments.
 > Privacy rule: do not add the creator's personal identity, private preferences, full conversation summaries, private project details, credentials, or developer-only instructions here. Use authorized private storage for permitted records; never store credentials here.

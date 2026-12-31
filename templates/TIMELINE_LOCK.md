@@ -1,27 +1,30 @@
-# 录音与字幕锁定记录
+<a id="录音与字幕锁定记录"></a>
+# Recording and subtitle lock record
 
-- 本期项目：
-- 当前有效 `lock_id`：
+> English (canonical) | [简体中文](zh-CN/TIMELINE_LOCK.md)
 
-按设计包 `docs/10-voice-and-timeline.md` 执行。每次锁定追加一条记录，保留已有音频、字幕与历史锁定。路径以单期目录为基准。制作输入的 SHA-256 对应实际文件内容。
+- Episode project:
+- Current valid `lock_id`:
+
+Follow design-pack `docs/10-voice-and-timeline.md`. Append a record per lock, preserving existing audio, subtitles and historical locks. Paths are relative to episode root. Production-input SHA-256 covers actual file contents.
 
 ## L01
 
-| 字段 | 记录 |
+| Field | Record |
 |---|---|
-| 状态 | 待确认 / 已锁定 / 已被新版取代 |
-| 脚本版本 | |
-| 制作录音路径 / 版本 / SHA-256 | `voice/voice-v01.<扩展名>` |
-| 原始精度时长（秒）/ `duration_ms` / 帧率 | |
-| 剪映原始 SRT 路径及来源 | `voice/source-v01.srt` |
-| 工作 SRT 路径 / 版本 / SHA-256 | `voice/transcript-v01.srt` |
-| 首尾与关键锚点核对 | |
-| 统一偏移值（毫秒）、字幕拆合或重叠说明 | |
-| 取代的锁定及受影响镜头 / 候选 | |
-| 创作者确认 / 日期 / 记录出处 | |
-| 批准侧车 JSON / SHA-256 / 权威证据出处（如采用） | 参见 `timeline-engine/README.md` |
-| 规范化 Cue 映射 / 原始及工作 SRT SHA-256 / 编辑复核 | |
+| Status | Pending confirmation / locked / superseded |
+| Script version | |
+| Production recording path / version / SHA-256 | `voice/voice-v01.<extension>` |
+| Original-precision duration (seconds) / `duration_ms` / frame rate | |
+| Original 剪映 SRT path and provenance | `voice/source-v01.srt` |
+| Working SRT path / version / SHA-256 | `voice/transcript-v01.srt` |
+| Endpoints and key anchors checked | |
+| Shared offset (milliseconds), subtitle splits/merges or overlap notes | |
+| Superseded lock and affected shots / candidates | |
+| Creator confirmation / date / record source | |
+| Approval sidecar JSON / SHA-256 / authoritative evidence source if used | See `timeline-engine/README.md` |
+| Normalized Cue mapping / original and working SRT SHA-256 / editorial review | |
 
-| 原字幕序号或旧锁定 / cue_id | 新 cue_id | 变动原因与源时间范围 | 需复验的镜头或交付物 |
+| Original sequence or old lock / cue_id | New cue_id | Reason and source range | Shots/deliverables to revalidate |
 |---|---|---|---|
 | | | | |

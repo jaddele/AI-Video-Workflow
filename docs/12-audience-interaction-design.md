@@ -1,171 +1,194 @@
-# 12｜观众互动与悬念设计
+<a id="12观众互动与悬念设计"></a>
+# 12 | Audience interaction and suspense design
 
-本文件规范短视频中如何让观众在观看过程中主动思考、预测、补全和期待。这里的“互动”不等于一定要让观众点赞或评论：**让观众在脑中接上你故意没有一次说完的那半句话，也是一种互动。**
+> English (canonical) | [简体中文](zh-CN/12-audience-interaction-design.md)
 
-核心目标是制造有价值的信息缺口，让观众愿意继续看下去；不是故意把内容讲得含糊，更不是用悬念掩盖内容不足。
+This document defines how short videos invite viewers to think, predict, complete and anticipate while watching. “Interaction” does not necessarily mean likes or comments: **letting viewers mentally complete the half-sentence you deliberately left unfinished is interaction too.**
 
-## 一、心理机制：让观众意识到自己还缺一块信息
+The goal is a valuable information gap that makes viewers want to continue, not deliberate vagueness or suspense used to conceal thin content.
 
-### 1. 信息缺口与好奇心
+<a id="一心理机制让观众意识到自己还缺一块信息"></a>
+## I. Psychological mechanisms: make the missing information apparent
 
-George Loewenstein 的信息缺口理论认为，当人意识到“自己已经知道什么”与“自己还想知道什么”之间存在具体差距时，会产生好奇心，并倾向于寻找缺失的信息。
+<a id="1-信息缺口与好奇心"></a>
+### 1. Information gaps and curiosity
 
-对短视频脚本的启发：
+George Loewenstein's information-gap theory describes curiosity arising when people recognize a specific gap between what they know and what they want to know, motivating a search for missing information.
 
-- 先给观众足够的背景，让他知道问题发生在哪里。
-- 再指出一个具体、可理解、且看起来有机会弄明白的缺口。
-- 暂时不把关键因果、结果或转折全部说完。
-- 逐步给出线索，让观众在心里形成猜测。
-- 在合适的时机揭晓，满足前面建立的期待。
+Implications for short-video scripts:
 
-不是“什么都不告诉观众”，而是让观众清楚地知道自己还差哪一块。
+- Provide enough background for viewers to locate the problem.
+- Identify a specific, understandable gap that appears possible to resolve.
+- Temporarily withhold part of the key cause, outcome or turn.
+- Reveal clues gradually so viewers form a hypothesis.
+- Reveal the answer at an appropriate time, fulfilling the expectation.
 
-### 2. 预测与反馈
+The point is not to tell viewers nothing, but to make the missing piece clear.
 
-先让观众对结果作出预测，再展示真实结果，观众就不只是接收信息，而是在检验自己的判断。
+<a id="2-预测与反馈"></a>
+### 2. Prediction and feedback
 
-例如：“你觉得这时候电机还会继续转吗？”随后展示结果，并解释原因。问题必须有足够线索，答案也必须有解释，不能只是为了拖延而暂停。
+Ask viewers to predict a result before showing it. They then test their judgement rather than only receive information.
 
-### 3. 预期反转
+For example: “Do you think the motor will keep turning now?” Then show the result and explain why. The question needs sufficient clues and the answer needs an explanation; do not pause merely to delay.
 
-先建立一个合理预期，再展示一个真实但不符合直觉的结果，能让观众重新注意内容。
+<a id="3-预期反转"></a>
+### 3. Reversing expectations
 
-例如：“你可能以为屏幕亮了，就说明整块板子的供电没问题。但电机不转，恰恰可能说明另一条供电路径出了问题。”
+Establish a reasonable expectation, then show a true but counterintuitive result to renew attention.
 
-反转必须建立在事实和上下文上，不要故意制造错误认知再纠正。
+For example: “You might think a lit screen means power is fine across the board. But a motor that won't turn could point to a different power path.”
 
-### 4. 自我代入
+The reversal must rest on facts and context. Do not deliberately create a false belief just to correct it.
 
-把抽象问题改写成观众能想象自己正在经历的场景：
+<a id="4-自我代入"></a>
+### 4. Personal involvement
 
-- “如果现在让你排查，你第一步会查哪里？”
-- “你是不是也遇到过，明明安装成功了，项目却还是跑不起来？”
-- “如果只给你一个主控板，你会怎么分配这些任务？”
+Reframe an abstract issue as a situation viewers can imagine experiencing:
 
-问题越具体，观众越容易在脑中作答。泛泛地问“你怎么看”通常很难形成有效参与。
+- “If you were troubleshooting now, what would you check first?”
+- “Have you installed something successfully, only to find the project still won't run?”
+- “With just one controller board, how would you assign these tasks?”
 
-以上是脚本设计的心理学参考，不是保证完播或评论的公式。信息缺口过大、迟迟不兑现，反而容易让观众失去耐心。
+Specific questions are easier to answer mentally. A generic “What do you think?” rarely creates effective participation.
 
-## 二、核心结构：铺垫—留缺口—给线索—回收
+These are psychological references for script design, not formulas guaranteeing completion or comments. An overly large gap or delayed payoff can instead exhaust patience.
 
-建议优先使用这条叙事链：
+<a id="二核心结构铺垫留缺口给线索回收"></a>
+## II. Core structure: setup—gap—clues—payoff
 
-1. **铺垫**：给出场景、现象或常识，让观众拥有理解问题的基础。
-2. **留缺口**：暂时不说全，指出真正值得追问的部分。
-3. **给线索**：通过画面、实验、对比或半句话逐步缩小答案范围。
-4. **回收**：揭晓原因、结果或关键判断，兑现开头的期待。
-5. **再留尾巴（可选）**：在本期核心价值已经交付后，提出一个自然延伸的问题，承接下一期或邀请观众讨论。
+Prefer this narrative chain:
 
-一条 1–3 分钟的视频，通常围绕一个主要信息缺口展开就够了。结尾可以再留一个更小的延伸问题，但不要同时开出太多悬念。
+1. **Setup:** give a scene, observation or familiar fact that enables understanding.
+2. **Gap:** hold something back temporarily and identify what is worth asking.
+3. **Clues:** narrow the answer through visuals, experiments, comparisons or an unfinished sentence.
+4. **Payoff:** reveal the cause, result or key judgement, fulfilling the opening promise.
+5. **Further hook (optional):** after delivering the episode's core value, pose a natural extension for the next episode or discussion.
 
-## 三、可用的悬念与互动手法
+A 1–3 minute video usually needs only one main information gap. A smaller extension may remain at the end; do not open too many mysteries at once.
 
-### 1. 半句话：说到关键处先停一下
+<a id="三可用的悬念与互动手法"></a>
+## III. Available suspense and interaction techniques
 
-先给结论的一半，把真正的原因留到后面。
+<a id="1-半句话说到关键处先停一下"></a>
+### 1. An unfinished sentence: pause at the key point
 
-- “但真正麻烦的，还不是它能不能运行……”
-- “看起来问题出在电机，实际上我们应该先检查的，是……”
-- “这一步如果跳过去，后面即使代码写对了，也可能……”
+Give half the conclusion and leave the real reason for later.
 
-停顿后要尽快给线索或进入下一画面，不要只靠语气拖时长。
+- “But the real difficulty isn't whether it can run…”
+- “It looks like the motor is at fault. What we should check first is…”
+- “Skip this step, and even correct code may later…”
 
-### 2. 先给现象，不立即解释原因
+Follow the pause promptly with a clue or the next visual; do not stretch duration with delivery alone.
 
-先展示结果或故障，让观众自己寻找因果。
+<a id="2-先给现象不立即解释原因"></a>
+### 2. Show the observation before explaining its cause
 
-- “屏幕亮着，电机却不转。你觉得问题更可能出在哪里？”
-- “ROS 2 已经安装完成，为什么工作空间还是构建失败？”
-- “同样一块主控板，为什么有时能运行，有时却会花屏？”
+Show a result or failure first and let viewers look for causality.
 
-### 3. 先给结论，暂缓关键解释
+- “The screen is lit, but the motor won't turn. Where is the problem more likely to be?”
+- “ROS 2 is installed, so why does the workspace still fail to build?”
+- “Why does the same controller board sometimes work and sometimes show a corrupted display?”
 
-先告诉观众一个反常识结论，再让后面的内容解释它为什么成立。
+<a id="3-先给结论暂缓关键解释"></a>
+### 3. State the conclusion and delay its key explanation
 
-- “一个板子确实可以同时跑多个任务，但这不等于一个板子就能替代所有模块。”
-- “这次视频最耗时间的可能不是渲染，而是每个镜头都要重新做决定。”
+Give a counterintuitive conclusion, then explain why it holds.
 
-### 4. 给选择，让观众先站队
+- “One board can run multiple tasks, but that doesn't mean one board replaces every module.”
+- “The biggest time cost in this video may be deciding every shot again, not rendering.”
 
-给两个真实可行的选项，让观众先选，再揭示取舍。
+<a id="4-给选择让观众先站队"></a>
+### 4. Offer a choice before revealing trade-offs
 
-- “如果是你，会先查驱动供电，还是先查主控输出？”
-- “你会把任务放在一个板子上调度，还是拆到两个板子上？”
+Offer two genuinely feasible options and let viewers choose first.
 
-不要把其中一个选项故意设计得很蠢，也不要把复杂工程问题伪装成只有一个绝对答案。
+- “Would you check driver power or controller output first?”
+- “Would you schedule the tasks on one board or split them across two?”
 
-### 5. 结尾留尾巴
+Do not deliberately make one option foolish or disguise a complex engineering decision as having one absolute answer.
 
-本期问题解决后，再打开下一层问题：
+<a id="5-结尾留尾巴"></a>
+### 5. Leave an ending hook
 
-- “单板多任务解决的是调度问题。可当多个模块要共享摄像头、电机和通信接口时，又该怎么协调？这才是下一步。”
-- “我们已经让 ROS 2 工作空间成功构建了，但真正把节点连起来之后，还会遇到另一类问题。”
+After solving this episode's problem, open the next layer:
 
-结尾尾巴应来自本期内容自然延伸出的新问题，而不是突然切换到无关话题。
+- “Single-board multitasking handles scheduling. But how should several modules share a camera, motors and communication interfaces? That's the next step.”
+- “The ROS 2 workspace now builds, but connecting the nodes brings another class of problems.”
 
-## 四、写进脚本的设计字段
+The hook should naturally extend this episode instead of abruptly switching to an unrelated subject.
 
-每期不必全部填写，但如果使用悬念或互动，至少明确：
+<a id="四写进脚本的设计字段"></a>
+## IV. Design fields for the script
 
-- **核心问题/信息缺口**：观众看完最想知道什么？
-- **铺垫信息**：观众必须先知道什么，才能理解这个缺口？
-- **暂时保留的信息**：这一刻刻意不说透的是什么？
-- **观众的心理动作**：预测、补全、判断、选择，还是自我代入？
-- **口播原句**：如何自然地提出问题或留半句话？
-- **画面线索**：用什么画面、实验、对比或文字强化信息缺口？
-- **揭晓位置**：在哪个镜头或时间点兑现？
-- **结尾尾巴（可选）**：本期交付之后，还留下什么延伸问题？
-- **评论引导（可选）**：如果需要观众留言，具体希望他们回答什么？
+Not every field is mandatory each episode, but when using suspense or interaction, make at least these elements explicit:
 
-互动可以只发生在观众脑中，不必每次都要求评论。只有当评论能带来真实反馈、经验交流或下一期选题时，才明确邀请留言。
+- **Core question/information gap:** what will viewers most want to know?
+- **Setup information:** what must they know to understand the gap?
+- **Temporarily withheld information:** what is deliberately not fully explained yet?
+- **Mental action:** prediction, completion, judgement, choice or personal involvement?
+- **Exact narration:** how is the question or unfinished sentence phrased naturally?
+- **Visual clue:** what visual, experiment, comparison or text reinforces the gap?
+- **Reveal location:** which shot or time pays it off?
+- **Ending hook (optional):** what extension remains after this episode delivers?
+- **Comment prompt (optional):** what specific answer is requested?
 
-## 五、技术科普示例
+Interaction may occur entirely in the viewer's mind. Invite comments explicitly only when they can yield real feedback, shared experience or a future topic.
 
-### 示例 A｜FreeRTOS 与单板方案
+<a id="五技术科普示例"></a>
+## V. Technical education examples
 
-- **铺垫**：“有人问，能不能用 FreeRTOS 分配任务，这样就只用一个板子？”
-- **留缺口**：“答案是可以，但这里有个很容易被忽略的区别……”
-- **线索**：画面把 CPU 任务调度、GPIO、内存、外设资源分成几层。
-- **回收**：“FreeRTOS 能帮助一个 MCU 调度多个任务，但它不会凭空增加算力、引脚、内存，也不能自动解决实时性和资源冲突。”
-- **结尾尾巴**：“所以真正要判断的不是‘能不能只用一块板’，而是这些任务是否适合放在同一个资源边界里。”
+<a id="示例-afreertos-与单板方案"></a>
+### Example A | FreeRTOS and a single-board design
 
-### 示例 B｜ROS 2 工作空间
+- **Setup:** “Could FreeRTOS assign the tasks so we only need one board?”
+- **Gap:** “Yes, but there's an easily overlooked distinction…”
+- **Clue:** visually separate CPU scheduling, GPIO, memory and peripheral resources into layers.
+- **Payoff:** “FreeRTOS helps an MCU schedule multiple tasks, but it doesn't create computing power, pins or memory, or automatically resolve real-time requirements and resource conflicts.”
+- **Ending hook:** “The real question is whether these tasks belong within the same resource boundary, not merely whether one board can be used.”
 
-- **铺垫**：“ROS 2 装好了，工作空间也创建了，为什么一到构建就出问题？”
-- **留缺口**：“很多人第一反应是代码写错了，但有时候，问题甚至还没走到编译这一步。”
-- **线索**：依次展示工作空间、依赖、构建三个阶段。
-- **回收**：解释依赖解析与 rosdep 初始化的先后关系。
-- **结尾尾巴**：“依赖装好只是让项目有了构建条件，接下来节点之间如何通信，才是 ROS 2 真正有意思的部分。”
+<a id="示例-bros-2-工作空间"></a>
+### Example B | ROS 2 workspace
 
-### 示例 C｜视频制作流程
+- **Setup:** “ROS 2 is installed and the workspace exists. Why does building fail?”
+- **Gap:** “The first suspicion is often bad code, but sometimes the process hasn't even reached compilation.”
+- **Clue:** show workspace, dependencies and build as successive stages.
+- **Payoff:** explain the ordering relationship between dependency resolution and rosdep initialization.
+- **Ending hook:** “Installing dependencies makes building possible. How nodes communicate next is where ROS 2 becomes really interesting.”
 
-- **铺垫**：“我们从昨晚做到今天，一期视频花了大半天。”
-- **留缺口**：“但最耗时间的，可能不是你以为的动画渲染。”
-- **线索**：快速切过脚本修改、素材选择、镜头返工和渲染时间。
-- **回收**：指出重复决策、缺少可复用组件或返工才是本次实际瓶颈（必须以项目记录为证）。
-- **结尾尾巴**：“下一次，我们不急着换更强的工具，先看看哪些决策根本不该重复做。”
+<a id="示例-c视频制作流程"></a>
+### Example C | Video production workflow
 
-## 六、使用边界：悬念要兑现，不要吊胃口
+- **Setup:** “We worked from last night into today; one video took more than half a day.”
+- **Gap:** “But the biggest time cost may not be the animation rendering you expect.”
+- **Clue:** quickly show script changes, asset choices, shot rework and rendering time.
+- **Payoff:** identify repeated decisions, missing reusable components or rework as the actual bottleneck, supported by project records.
+- **Ending hook:** “Next time, before changing to a more powerful tool, let's see which decisions shouldn't need repeating.”
 
-- 不要为了留悬念而隐瞒本期最核心的答案；若答案留到下一期，本期仍应交付一个完整、有用的结果。
-- 不要先制造一个错误印象，再用“反转”强行吸引注意。
-- 不要堆叠多个没有回收的开放问题。
-- 不要用“最后一个秘密”“看到最后你就懂了”等空洞承诺代替具体信息。
-- 不要在安全、操作步骤或关键风险上故意省略必要信息。
-- 不要把每个视频都做成悬疑片；问题、节奏和信息密度要服务于知识本身。
-- 如果主题本身没有自然的信息缺口，就直接讲清楚，不必硬造悬念。
+<a id="六使用边界悬念要兑现不要吊胃口"></a>
+## VI. Boundaries: suspense needs payoff
 
-## 七、审片检查
+- Do not hide the episode's core answer for suspense. If an answer carries to the next episode, this one still needs a complete, useful result.
+- Do not create a false impression and force a “twist” to attract attention.
+- Do not pile up unresolved open questions.
+- Do not replace specific information with empty promises such as “the final secret” or “watch to the end.”
+- Never deliberately omit necessary safety information, operational steps or key risks.
+- Not every video needs to be a mystery; questions, pacing and information density serve the knowledge itself.
+- If the topic has no natural information gap, explain it directly without manufactured suspense.
 
-- 开头是否让观众知道正在面对什么问题？
-- 留下的缺口是否具体、可理解、值得知道？
-- 观众是否获得了足够线索，可以尝试预测或补全？
-- 是否在合适的位置兑现了前面建立的期待？
-- 结尾尾巴是否自然延伸，而不是故意截断核心答案？
-- 互动是否发生在观众的理解过程中，而不是只剩下“评论区告诉我”？
-- 是否避免了误导、空洞悬念和不必要的拖时长？
+<a id="七审片检查"></a>
+## VII. Review checklist
 
-## 参考
+- Does the opening identify the problem viewers face?
+- Is the gap specific, understandable and worth resolving?
+- Are there enough clues to attempt prediction or completion?
+- Are established expectations fulfilled at an appropriate point?
+- Does the ending hook extend naturally instead of cutting off the core answer?
+- Does interaction occur during understanding, beyond “tell me in the comments”?
+- Does the video avoid misleading claims, empty suspense and unnecessary delay?
 
-- George Loewenstein, “The Psychology of Curiosity: A Review and Reinterpretation,” *Psychological Bulletin*, 1994, 116(1), 75–98. 文章提出信息缺口视角：好奇心可以由人意识到知识或理解上的缺口而产生。它是理论框架，不是短视频完播率的保证。  
+<a id="参考"></a>
+## References
+
+- George Loewenstein, “The Psychology of Curiosity: A Review and Reinterpretation,” *Psychological Bulletin*, 1994, 116(1), 75–98. The article presents the information-gap perspective: curiosity may arise from awareness of a gap in knowledge or understanding. This is a theoretical framework, not a guarantee of short-video completion rate.\
   https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf

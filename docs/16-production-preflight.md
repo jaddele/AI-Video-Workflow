@@ -1,128 +1,145 @@
-# 16｜制作前预检与阶段启动
+<a id="16制作前预检与阶段启动"></a>
+# 16 | Production preflight and stage startup
 
-## 目的与原则
+> English (canonical) | [简体中文](zh-CN/16-production-preflight.md)
 
-在每期开始、跨 Agent/设备交接、首次调用制作工具、扩大制作范围或开始新一轮渲染前，确认当前项目状态、输入来源、工具环境和授权范围。目标是尽早发现真实阻塞，不把“当前目录没找到”误报成“工具不存在”，也不把“文件存在”误报成 Skill 已加载或已激活。
+<a id="目的与原则"></a>
+## Purpose and principles
 
-本流程是轻量检查表，不是要求每次重新扫描整台电脑或完整重读仓库。只检查当前阶段真正依赖的输入、工具和权限。默认不新增依赖、不安装、不下载、不联网、不修改用户配置。确实需要远程状态或网络检索时，将其作为单独操作按 docs/05-cost-and-permission.md 核对范围；任何可能触发安装、下载、云端调用或全局修改的检查都必须先停下来确认。
+Before an episode starts, cross-agent/device handoff, first production-tool call, scope expansion or a new render round, confirm project state, input provenance, tool environment and authorization. Detect actual blockers early without equating “not in this directory” with “tool does not exist,” or “file exists” with a loaded/activated Skill.
 
-这是正式制作的预检，不是 [Standalone Analysis](../skills/video-reverse-analysis/SKILL.md#standalone-analysis) 的启动条件。Portable Mode 以公开规范和项目文件为输入，不定位私人仓库。仅对已申请[远端接入](19-personal-memory-integration.md) 且确实依赖私人上下文的任务，将未恢复的必需记忆记为 `BLOCKED`；现有项目输入、权限和阶段确认的要求不变。
+This is a lightweight checklist, not a requirement to rescan the computer or reread the whole repository. Check only current-stage inputs, tools and permissions. By default, add no dependencies, install/download nothing, use no network and change no user configuration. If remote state or network search is necessary, treat it as a separate operation under `docs/05-cost-and-permission.md`. Any check that may install, download, call cloud services or make global changes must pause for confirmation first.
 
-## 结果状态
+This preflight applies to formal production, not [Standalone Analysis](../skills/video-reverse-analysis/SKILL.md#standalone-analysis) startup. Portable Mode uses public standards/project files without locating private repositories. Only for tasks requesting [remote integration](19-personal-memory-integration.md) and actually depending on private context, mark unrecovered required memory `BLOCKED`; project input, permission and stage-confirmation requirements remain unchanged.
 
-| 状态 | 含义 | 处理 |
+<a id="结果状态"></a>
+## Result states
+
+| State | Meaning | Handling |
 |---|---|---|
-| PASS | 当前阶段所有必需前置条件均有证据 | 在已批准范围内继续 |
-| BLOCKED | 已确认有必需文件缺失、哈希不符、工具不可用、授权不足或输入冲突 | 停止依赖该条件的工作，报告具体原因 |
-| UNVERIFIED | 尚无足够证据判断某项条件，不代表失败 | 不得声称通过；仅继续不依赖该项的、已授权且可逆的准备工作，或请求补证 |
+| PASS | Evidence supports every required prerequisite for the current stage | Continue within approved scope |
+| BLOCKED | Confirmed required-file absence, hash mismatch, unavailable tool, insufficient authorization or input conflict | Stop work dependent on that condition and report the specific reason |
+| UNVERIFIED | Insufficient evidence to judge a condition; not necessarily failure | Do not claim success; continue only authorized reversible preparation independent of it, or request evidence |
 
-不得因为一个无关或可选项 UNVERIFIED 就阻断整期；也不得把真正的必需条件缺失降级为 UNVERIFIED 以便继续。
+Do not block an episode because an unrelated/optional item is UNVERIFIED. Do not downgrade an actual missing prerequisite to UNVERIFIED to proceed.
 
-## 预检顺序
+<a id="预检顺序"></a>
+## Preflight order
 
-### 1. 确认仓库、项目和工作区
+<a id="1-确认仓库项目和工作区"></a>
+### 1. Confirm repository, project and workspace
 
-- 确认仓库根目录、单期工作目录、当前分支和 HEAD。
-- 检查 Git 工作区状态，识别未提交改动和未跟踪文件；不覆盖、不清理、不重置用户已有内容。
-- 确认当前任务所处阶段、目标候选版本、输入文件位置和输出目录。
-- 如单独获授权参考本地缓存，核对当前项目状态、核对日期、当前 lock_id、权威文件或决定及其版本。尚未锁定时标记「未锁定」。标记过时快照及替代证据，当前项目产物与已确认决定优先。详细引用留在本机私有记录。
-- 若不在 Git 仓库内，明确记录，不要假设当前目录就是项目根目录。
-- 默认不执行 git fetch；只有任务确实依赖远程最新状态时，才将其作为单独的网络操作核对并记录。
+- Confirm repository root, episode directory, branch and HEAD.
+- Check Git status for uncommitted/untracked work; do not overwrite, clean or reset existing user content.
+- Confirm current stage, target candidate version, inputs and output directory.
+- If local cache reference is separately authorized, check current project state, verification date, `lock_id`, authoritative files/decisions and versions. Mark “unlocked” before lock. Label stale snapshots and replacement evidence; current artifacts and confirmed decisions prevail. Detailed references stay in local private records.
+- If outside a Git repository, record that explicitly instead of assuming the current directory is project root.
+- Do not `git fetch` by default. Only when the task depends on latest remote state, check and record it as a separate network operation.
 
-### 2. 确认导演交付与角色边界
+<a id="2-确认导演交付与角色边界"></a>
+### 2. Confirm Director deliverables and role boundaries
 
-导演入口为 [Director Read First](DIRECTOR_READ_FIRST.md)。制片入口为 [Video Workflow Skill](../skills/video-workflow/SKILL.md)。涉及独立验收时记录审查者、核验范围与风险，创作者保留最终决定权。
+Director entry: [Director Read First](DIRECTOR_READ_FIRST.md). Producer entry: [Video Workflow Skill](../skills/video-workflow/SKILL.md). For independent acceptance, record Reviewer, scope and risks; the Creator retains final authority.
 
-正式制作前，按当前阶段检查是否已有适用且获创作者确认的文件：
+Before formal production, check applicable Creator-confirmed files for the current stage:
 
-- Brief 与事实来源；
-- 定稿脚本；
-- 美术/风格指南；
-- 对应镜头的分镜与动效意图；
-- 适用的声音方向、资产/许可约束；
-- 本阶段验收标准、输出路径和已批准范围。
-- 核对适用于当前阶段的 [P0 阶段门](08-quality-gates.md#阶段通过条件)，记录结论及证据。未到阶段的项目留待对应阶段确认。
+- Brief and factual sources;
+- Finalized script;
+- Art/style guide;
+- Storyboard and motion intent for relevant shots;
+- Applicable sound direction and asset/license constraints;
+- Stage acceptance criteria, output path and approved scope.
+- Check applicable [P0 stage gates](08-quality-gates.md#stage-acceptance-conditions), recording conclusions/evidence. Leave later-stage items for their stages.
 
-导演决定内容表达、视觉概念、构图、焦点、镜头与动效语义、节奏和审美取舍；制片负责技术实现与证据。若缺少会影响当前工作的导演决定，制片必须先请求补充。只有在明确授权下，才可制作标记为“技术可行性验证”的小样；它不能被当作已批准设计或正式样片。
+The Director decides expression, visual concept, composition, focus, shot/motion semantics, rhythm and aesthetic trade-offs; the Producer handles technical implementation/evidence. Missing Director decisions affecting current work must be requested first. Only explicit authorization permits a small “technical feasibility validation” prototype; it is not an approved design or formal sample.
 
-### 3. 分别记录 Skill 的存在、发现和运行状态
+<a id="3-分别记录-skill-的存在发现和运行状态"></a>
+### 3. Record Skill existence, discovery and runtime states separately
 
-不要混用以下状态：
+Do not conflate:
 
-- FILE_EXISTS：磁盘上有 Skill 文件；
-- DISCOVERED：当前 Agent/会话的 Skill 列表能发现它；
-- LOADED：当前会话有证据表明已读取/加载指令；
-- ACTIVATED：有证据表明本任务按该 Skill 执行。
+- FILE_EXISTS: Skill files exist on disk;
+- DISCOVERED: current agent/session Skill list discovers it;
+- LOADED: current-session evidence shows instructions were read/loaded;
+- ACTIVATED: evidence shows the task executed under this Skill.
 
-文件存在不等于已发现；读取文件不自动证明运行时激活。若环境没有独立激活回执，应如实写 UNVERIFIED，不要编造成功状态。若 Skill 被安装到 .agents/skills/，应将其文件哈希与仓库源文件比对；哈希不一致时，标记该执行入口版本不匹配，在确认更新前不得声称已使用仓库最新规则。不要擅自覆盖安装副本或修改用户级配置。
+File existence does not establish discovery; reading does not automatically prove runtime activation. Without a separate activation receipt, record UNVERIFIED honestly. If installed in `.agents/skills/`, compare its file hashes with repository sources. On mismatch, label entry-point version mismatch and do not claim current repository rules were used before confirming an update. Do not overwrite installed copies or change user-level configuration without authorization.
 
-Skill 可能位于 skills/video-workflow/ 或 .agents/skills/video-workflow/。读取文档时必须先定位仓库根目录，再使用仓库根目录下的 docs/ 和 templates/ 路径；不要把 ../../docs 相对于安装副本拼接，否则会落到错误目录。
+The Skill may be in `skills/video-workflow/` or `.agents/skills/video-workflow/`. Locate repository root before resolving `docs/` and `templates/`. Do not resolve `../../docs` against an installed copy, which would point to the wrong directory.
 
-### 4. 解析工具路径，不要只看 PATH
+<a id="4-解析工具路径不要只看-path"></a>
+### 4. Resolve tool paths beyond PATH
 
-对本阶段确实需要的工具逐项核对：
+For each tool actually required now:
 
-1. 先检查本期 tool-plan.md 或已核验的工具记录中是否有准确路径和版本。
-2. 再检查 PATH 命令解析结果。
-3. 再检查已知的项目本地入口（例如项目 node_modules/.bin/）、已记录的用户缓存或明确配置路径。
-4. 对找到的准确路径直接读取版本/帮助信息；检查命令是否可能自动安装、下载浏览器、访问云端或修改全局配置。
-5. 仅在上述有依据的位置均未找到时，才将工具标记为 NOT_FOUND。
+1. Check exact path/version in episode `tool-plan.md` or verified tool records first.
+2. Check PATH command resolution.
+3. Check known project-local entries such as `node_modules/.bin/`, recorded user caches or explicitly configured paths.
+4. Read version/help at the exact discovered path; check for automatic installs, browser downloads, cloud access or global changes.
+5. Mark NOT_FOUND only after all evidence-based locations above fail.
 
-“PATH 中未找到”只代表命令解析失败，不代表磁盘上不存在或本地环境不可用。不要为寻找一个工具扫描整块磁盘，也不要用 npx、包管理器临时下载或自动初始化来“试试看”。如果准确路径存在且版本可用，可在工具计划中记录后继续；如果必需工具确实无法解析，标记 BLOCKED 并停止依赖该工具的阶段。
+“Not in PATH” means command resolution failed, not that the tool is absent or the environment unusable. Do not scan whole disks, temporarily download through `npx`/package managers or auto-initialize just to try it. If an exact path and usable version exist, record them and continue. If a required tool truly cannot be resolved, mark BLOCKED and stop its dependent stage.
 
-### 5. 核验输入、锁定和时间基准
+<a id="5-核验输入锁定和时间基准"></a>
+### 5. Verify inputs, lock and timebase
 
-如果当前阶段依赖配音/字幕：
+When the stage depends on voice/subtitles:
 
-- 确认脚本版本、原始录音、原始 SRT、工作 SRT 和当前 lock_id；
-- 从实际文件重新计算录音与工作 SRT 的 SHA-256，与 voice/timeline-lock.md 核对；
-- 核对录音时长、采样率、声道、帧率、时间零、SRT 首尾、关键锚点、错字/术语和时间码；
-- 原始录音与原始 SRT 保持不变；工作字幕另存。任何输入改变都创建新版本/新锁定，不得覆盖旧证据；
-- 分镜和时间轴产物必须明确引用同一个有效 lock_id。
+- Confirm script version, original recording, original SRT, working SRT and current `lock_id`;
+- Recompute actual audio/working-SRT SHA-256 and compare with `voice/timeline-lock.md`;
+- Check duration, sample rate, channels, frame rate, time zero, SRT endpoints, key anchors, typos/terms and timecodes;
+- Preserve original recording/SRT; save working subtitles separately. Any input change creates a new version/lock without overwriting old evidence;
+- Storyboards and timeline artifacts explicitly reference the same valid `lock_id`.
 
-全轨波形或整体偏移检查通过，不等于关键动作与具体口播词的同步已经验证。对需要精确同步的动作，必须记录实际口播落点、对应帧/镜头和测量证据；无法测量时明确标为未验证，不得声称达到一帧精度。
+Passing whole-track waveform/overall-offset checks does not validate synchronization of key actions to specific spoken words. For precise actions, record actual spoken landing points, corresponding frames/shots and measurements. If unmeasurable, label unverified; never claim one-frame precision.
 
-### 6. 核对资产与权利
+<a id="6-核对资产与权利"></a>
+### 6. Check assets and rights
 
-- 只检查创作者提供或明确授权的位置，不扫描整块磁盘。
-- 确认素材用途：正式画面、风格参考、结构参考或待批准候选，不要混用。
-- 对计划实际使用的素材核验来源、许可证、署名和使用范围。
-- 检查素材是否可用于计划中的动画：是否有透明通道/独立图层、是否需要抠图重建、标题/进度条等是否已烘焙进图片。扁平参考图不自动等于可直接制作的分层资产。
-- 未获批准的候选不得进入正式画面；缺少权利证据的素材不得作为已授权素材使用。
+- Inspect only Creator-supplied or explicitly authorized locations, not whole disks.
+- Distinguish actual production assets, style references, structural references and pending candidates.
+- Verify provenance, licenses, attribution and usage scope for planned assets.
+- Check animation suitability: alpha/separate layers, cutout/reconstruction needs, and baked-in titles/progress bars. A flat reference image is not automatically a production-ready layered asset.
+- Unapproved candidates must not enter formal visuals; assets without rights evidence must not be treated as authorized.
 
-### 7. 确认范围、授权、资源与输出路径
+<a id="7-确认范围授权资源与输出路径"></a>
+### 7. Confirm scope, authorization, resources and output paths
 
-- 对照 tool-plan.md 核对工具、版本、命令、输入、输出、缓存、费用、磁盘和时间上限。
-- 明确当前授权覆盖的是准备、样片、全片预览、母版还是发布；不同阶段不可互相推定。
-- 检查目标输出路径不存在，或明确采用新版本路径；禁止静默覆盖。
-- 对长时间或高分辨率渲染，按计划检查可用磁盘、临时目录和单次耗时上限。
-- 如果检查或命令可能触发依赖安装、浏览器下载、模型下载、云端调用、上传、用户级配置修改，先停下来确认授权。
+- Check tools, versions, commands, inputs, outputs, caches, cost, disk and time caps against `tool-plan.md`.
+- State whether authorization covers preparation, sample, full preview, master or publication; do not infer one stage from another.
+- Ensure the output path is absent or explicitly use a new version path; no silent overwrite.
+- For long/high-resolution renders, check available disk, temporary directories and per-run time caps under the plan.
+- If a check/command may install dependencies, download browsers/models, call cloud services, upload or alter user configuration, stop and confirm authorization first.
 
-### 8. 多文件交接验证
+<a id="8-多文件交接验证"></a>
+### 8. Verify multi-file handoffs
 
-按 [交接完整性规范](15-handoff-integrity.md) 和 [交接清单](../templates/HANDOFF_MANIFEST.csv) 执行，并引用其核验结论。交接回执或 ZIP 预检未通过时停止依赖该包的工作。
+Follow [handoff integrity](15-handoff-integrity.md) and the [handoff manifest](../templates/HANDOFF_MANIFEST.csv), citing their conclusions. Stop dependent work if the receipt or ZIP preflight fails.
 
-## 预检记录
+<a id="预检记录"></a>
+## Preflight record
 
-将 [预检模板](../templates/PREFLIGHT_REPORT.md) 复制到单期工作目录，记录以下证据。
+Copy the [preflight template](../templates/PREFLIGHT_REPORT.md) into the episode directory and record:
 
-- 项目/阶段/候选版本、仓库根目录、分支、HEAD 和工作区状态；
-- 导演交付物版本与创作者确认范围；
-- Skill 的四种状态及证据；
-- 当前阶段必需工具的准确路径、版本与解析方式；
-- 输入文件、lock_id、SHA-256 和媒体参数；
-- 资产/许可、交接包状态、输出路径、资源上限和授权出处；
-- PASS / BLOCKED / UNVERIFIED 结论、未解决项和下一步。
+- Project/stage/candidate, repository root, branch, HEAD and workspace state;
+- Director deliverable versions and Creator-confirmed scope;
+- Four Skill states and evidence;
+- Required tools' exact paths, versions and resolution methods;
+- Inputs, `lock_id`, SHA-256 and media parameters;
+- Assets/licenses, handoff status, outputs, resource caps and authorization source;
+- PASS / BLOCKED / UNVERIFIED conclusion, open items and next steps.
 
-不需要收集无法取得的 Token、模型强度或墙钟数据。无法获取时写“不可获取/未测”，不要推测。
+Do not collect unavailable token, reasoning-effort or wall-clock data. Write “unavailable/unmeasured” instead of guessing.
 
-## 注意力与范围纪律
+<a id="注意力与范围纪律"></a>
+## Attention and scope discipline
 
-- 每次运行只推进一个明确的当前阶段目标；先解决当前阻塞，不顺手启动无关的仓库重构、工具试验或新功能。
-- 生产对话优先服务当前视频制作；仓库改进应在明确的开发任务中进行。生产中发现的改进点先记入回顾/待办，除非它直接阻断当前阶段且创作者同意，否则不临时切换注意力。
-- 只读取当前阶段需要的文件与少量相关记忆；不完整扫描仓库、不重复读取已核验资料、不对相同关键词重复搜索。
-- 一次预检只核对当前阶段真正需要的工具和授权；不因后续阶段尚未准备而提前扩展工作。
+- Advance one clear current-stage goal per run. Resolve current blockers without starting unrelated refactors, tool experiments or features.
+- Production conversations serve the current video first; repository improvements belong in explicit development tasks. Log discovered improvements in retrospective/backlog; do not switch unless they directly block the stage and the Creator agrees.
+- Read only stage-required files and a few relevant memories; avoid full repository scans, repeated verified reads and duplicate keyword searches.
+- Check only current-stage tools/permissions; do not expand work because later stages are unprepared.
 
-## 阶段启动规则
+<a id="阶段启动规则"></a>
+## Stage startup rule
 
-预检只对当前阶段和当前候选有效。脚本、锁定输入、工程、依赖版本、输出规格或授权范围发生变化时，重新检查受影响项。样片通过只授权进入明确批准的下一阶段，不自动授权全片渲染、母版、上传或发布。
+Preflight applies only to the current stage/candidate. Recheck affected items after changes to script, locked inputs, project, dependencies, output specifications or authorization. Sample acceptance permits only the explicitly approved next stage; it does not automatically authorize full rendering, masters, upload or publication.

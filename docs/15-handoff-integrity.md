@@ -1,74 +1,85 @@
-# 15｜交接包完整性与锁定来源校验
+<a id="15交接包完整性与锁定来源校验"></a>
+# 15 | Handoff package integrity and locked-source verification
 
-## 目的
+> English (canonical) | [简体中文](zh-CN/15-handoff-integrity.md)
 
-在导演、制片、审查者、创作者或不同工作环境之间传递项目材料时，避免必需文件缺失、文件内容被意外替换，以及锁定记录与实际输入不一致。
+<a id="目的"></a>
+## Purpose
 
-本流程使用仓库已有文件、SHA-256 和系统已有 ZIP 工具。**当前不要求安装新依赖，也不新增专用校验程序。** 只有重复项目证明手工流程仍然容易出错时，才评估是否需要小型自动化。
+Prevent missing required files, accidental content replacement and mismatches between lock records and actual inputs when handing project material between Directors, Producers, Reviewers, Creators or work environments.
 
-## 三种校验不可混为一谈
+Use existing repository files, SHA-256 and system ZIP tools. **No new dependency or dedicated validator is currently required.** Consider small automation only when repeated projects show the manual process remains error-prone.
 
-| 校验 | 回答的问题 | 典型方法 |
+<a id="三种校验不可混为一谈"></a>
+## Three distinct checks
+
+| Check | Question answered | Typical method |
 |---|---|---|
-| 文件清单校验 | 预期文件是否全部存在，有没有未登记的额外文件？ | 对照 HANDOFF_MANIFEST.csv |
-| 文件内容校验 | 解包后的文件是否与交接时登记的内容完全一致？ | 每个文件的字节数与 SHA-256 |
-| 压缩包结构校验 | ZIP 是否损坏，能否完整读取？ | 系统已有 7z t、unzip -t 或 Python 标准库 zipfile.testzip() |
+| File inventory | Are all expected files present, with no unregistered extras? | Compare HANDOFF_MANIFEST.csv |
+| File content | Are extracted files byte-identical to the registered handoff content? | Per-file byte count and SHA-256 |
+| Archive structure | Is the ZIP intact and fully readable? | Existing `7z t`, `unzip -t` or Python standard-library `zipfile.testzip()` |
 
-ZIP CRC/结构检查不能替代 SHA-256 内容清单；SHA-256 也不能证明文件内容正确或安全。三者用途不同。
+ZIP CRC/structure checks do not replace the SHA-256 content manifest. SHA-256 does not establish content correctness or safety. Each check serves a different purpose.
 
-## 交接清单
+<a id="交接清单"></a>
+## Handoff manifest
 
-复制 templates/HANDOFF_MANIFEST.csv 到单期目录，文件名固定为 HANDOFF_MANIFEST.csv。
+Copy `templates/HANDOFF_MANIFEST.csv` into the episode directory with the fixed filename `HANDOFF_MANIFEST.csv`.
 
-每一行描述交接包中的一个普通文件，字段含义：
+Each row describes one regular file in the package:
 
-- path：相对交接包根目录的路径，使用 / 分隔；禁止绝对路径、盘符、空路径和 .. 路径段。
-- required：true 或 false。必需文件缺失即交接失败；可选文件缺失应明确记录。
-- role：该文件在本次交接中的用途。
-- lock_id：相关时间轴锁定编号；不适用时留空。
-- size_bytes：文件实际字节数，不使用四舍五入后的 KB/MB。
-- sha256：文件内容的 64 位十六进制 SHA-256，小写记录。
-- notes：可选说明，不写私人凭据或无关个人信息。
+- `path`: relative to package root, using `/`; absolute paths, drive letters, empty paths and `..` segments are prohibited.
+- `required`: `true` or `false`. A missing required file fails handoff; explicitly record missing optional files.
+- `role`: this file's purpose in the handoff.
+- `lock_id`: relevant timeline lock ID; blank if not applicable.
+- `size_bytes`: actual bytes, not rounded KB/MB.
+- `sha256`: lowercase 64-digit hexadecimal SHA-256 of file contents.
+- `notes`: optional notes without private credentials or unrelated personal information.
 
-清单自身不在清单中登记，避免自引用。清单必须随交接包一起传递。发送方须在 ZIP 之外的交接回执中提供最终 ZIP 文件的字节数和 SHA-256，供接收方预检时比对。清单中的 SHA-256 用于校验包内单个文件。
+Do not list the manifest itself, avoiding self-reference. Include it with the package. The sender must provide final ZIP byte count and SHA-256 in a receipt outside the ZIP for receiver preflight comparison. Manifest hashes validate individual internal files.
 
-## 交接前检查
+<a id="交接前检查"></a>
+## Sender checks
 
-1. 明确交接范围、接收方、目的和本次有效的 lock_id。
-2. 根据任务列出必需文件；不要只列“整个文件夹”，要列出接收方实际需要的文件。
-3. 确认每个必需文件都存在，路径位于交接根目录内。
-4. 计算每个文件的字节数与 SHA-256，并写入清单。哈希必须从最终将被打包的文件直接计算，不从旧日志复制。
-5. 检查锁定来源：音频、工作 SRT 的实际 SHA-256 应与对应 voice/timeline-lock.md 和 Timeline Engine 配置一致；引用同一 lock_id 的时间轴产物必须明确对应这组输入。
-6. 生成 ZIP 后，用本机已有工具检查 ZIP 结构，并记录 ZIP 自身的字节数与 SHA-256。
-7. 将清单、压缩包和交接回执一起交付。回执可用交接消息提供，应标注 ZIP 文件名、字节数、SHA-256、清单版本、锁定编号和本次交付范围。
+1. Define handoff scope, recipient, purpose and current valid `lock_id`.
+2. List task-required files individually, not just “the whole folder.”
+3. Confirm every required file exists within the handoff root.
+4. Calculate each file's bytes and SHA-256 and write the manifest. Hash the actual final files to be packaged; do not copy old log values.
+5. Verify locked sources: actual audio/working-SRT SHA-256 must match `voice/timeline-lock.md` and Timeline Engine configuration. Artifacts sharing a `lock_id` must explicitly map to those inputs.
+6. After creating the ZIP, check structure with existing tools and record the ZIP's own bytes and SHA-256.
+7. Deliver manifest, archive and receipt together. A handoff message may serve as receipt; identify ZIP filename, bytes, SHA-256, manifest version, lock ID and delivery scope.
 
-## 接收方检查
+<a id="接收方检查"></a>
+## Receiver checks
 
-1. 收到 ZIP 后，先计算 ZIP 文件自身的 SHA-256。
-2. 将计算结果与发送方在交接回执中提供的 ZIP SHA-256 比对。回执缺失、回执缺少 ZIP SHA-256 或哈希不一致时，预检失败。
-3. 列出 ZIP 内部成员并检查路径和 ZIP 结构。成员路径须位于交接包根目录内。发现绝对路径、盘符路径、路径穿越（如 `..` 路径段）、重复路径或多个成员指向同一目标路径时，预检失败。
-4. 读取交接清单并对照 ZIP 成员列表，确认每个必需文件都有对应的普通文件。记录缺失的可选文件。发现未登记的文件时，先报告并确认范围。
-5. 以上预检全部通过后，才允许解压到新的空目录。任一预检失败时，标记为 HANDOFF BLOCKED，报告原因，不得解压或覆盖现有目录。
-6. 解压后，对照清单逐项验证文件字节数、SHA-256 和适用的 `lock_id`。重新计算锁定输入的 SHA-256，并与锁定记录和 Timeline Engine 配置交叉核对。
-7. 预检及解压后核验全部通过，才标记为 HANDOFF VERIFIED。核验失败时标记为 HANDOFF BLOCKED，报告涉及的文件、预期值和实际值，停止依赖该包的后续制作。
+1. Compute the received ZIP's SHA-256 first.
+2. Compare it with the sender's receipt. A missing receipt, missing ZIP SHA-256 or mismatch fails preflight.
+3. List ZIP members and inspect paths/structure. Member paths must remain within package root. Absolute paths, drive-letter paths, traversal such as `..`, duplicate paths or members resolving to the same destination fail preflight.
+4. Compare manifest against members and confirm each required file is a regular file. Record missing optional files. Report unregistered files and confirm scope first.
+5. Extract into a new empty directory only after all preflight checks pass. Any preflight failure means HANDOFF BLOCKED: report the reason; do not extract or overwrite an existing directory.
+6. After extraction, verify every file's bytes, SHA-256 and applicable `lock_id`. Recompute locked-input hashes and cross-check lock records and Timeline Engine configuration.
+7. Mark HANDOFF VERIFIED only after both preflight and post-extraction checks pass. On failure, mark HANDOFF BLOCKED, report affected files and expected/actual values, and stop dependent production.
 
-## 哈希不一致的排查顺序
+<a id="哈希不一致的排查顺序"></a>
+## Hash mismatch investigation order
 
-1. 确认比较的是同一文件路径、同一版本和同一锁定编号。
-2. 检查文件是否在生成清单后被重新导出、编辑、转码或换行符转换。
-3. 检查哈希是否来自源文件、工作副本、解包文件或渲染产物中的正确对象。
-4. 检查是否把 ZIP 哈希误当成内部文件哈希，或把文件大小误当成哈希证据。
-5. 重新从实际文件计算；不要手动改写期望哈希来“消除”差异。
-6. 若源文件确实改变，创建新版本/新锁定记录并重新生成受影响产物；保留旧记录用于追溯。
+1. Confirm the same path, version and lock ID are being compared.
+2. Check whether files were re-exported, edited, transcoded or line-ending-converted after manifest generation.
+3. Confirm the hash covers the intended source, working copy, extracted file or render artifact.
+4. Check for confusing ZIP hashes with internal file hashes or file size with hash evidence.
+5. Recompute from actual files; never manually change expected hashes to “remove” differences.
+6. If the source changed, create a new version/lock and regenerate affected outputs; preserve old records for traceability.
 
-## 失败处理
+<a id="失败处理"></a>
+## Failure handling
 
-- 必需文件缺失、哈希不符、ZIP 损坏、锁定输入不一致：阻断交接。
-- 可选文件缺失：允许继续，但必须在交接报告说明。
-- 清单外文件：先分类并确认是否属于交接范围。
-- 无法确定来源或用途：保留并请求澄清，不删除。
-- 交接失败后重新打包时，生成新的清单/包版本，不覆盖旧交付记录。
+- Missing required file, hash mismatch, damaged ZIP or inconsistent locked input: block handoff.
+- Missing optional file: may proceed, but document it in the handoff report.
+- Unlisted file: classify and confirm inclusion first.
+- Unknown provenance/purpose: preserve and request clarification; do not delete.
+- Repackaging after failure creates new manifest/package versions without overwriting earlier delivery records.
 
-## 当前实现边界
+<a id="当前实现边界"></a>
+## Current implementation boundary
 
-本规范定义交接流程和证据格式，不代表仓库已经提供自动清单生成器或验证器。首轮使用系统已有 ZIP 检查、SHA-256 工具和人工清单核对。只有收集到多次真实交接失败样本后，才评估是否开发自动化；若开发，必须先证明现有系统工具不足，并使用合成测试夹具验证缺文件、内容篡改、额外文件、路径穿越、重复路径和 ZIP 损坏等情况。
+This standard defines process and evidence formats; it does not claim an automated manifest generator or validator exists. Initially use system ZIP/SHA-256 tools and manual inventory comparison. Evaluate automation only after collecting multiple real handoff failures. If developed, first demonstrate existing tools are insufficient and use synthetic fixtures for missing files, altered contents, extra files, traversal, duplicate paths and ZIP damage.

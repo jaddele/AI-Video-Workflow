@@ -1,51 +1,62 @@
-# 创作者口播风格档案
+<a id="创作者口播风格档案"></a>
+# Creator narration style profile
 
-- 档案版本：
-- 状态：草稿 / 待校准 / approved / archived
-- 建立日期：
-- 最近校准日期：
-- 样本来源（只记录文件名或用户指定范围，不复制原文）：
-- 使用范围：全部口播 / 技术科普 / 个人叙事 / 其他
-- 创作者确认：
+> English (canonical) | [简体中文](zh-CN/CREATOR_VOICE_PROFILE.md)
 
-## 一句话描述
-（用可观察的写作特征描述，不写人格标签。）
+- Profile version:
+- Status: draft / pending calibration / approved / archived
+- Creation date:
+- Latest calibration date:
+- Sample sources (filenames or user-defined scope only; do not copy originals):
+- Usage scope: all narration / technical education / personal narrative / other
+- Creator confirmation:
 
-## 语气与表达距离
-- 默认语气：
-- 面向观众的关系：
-- 口语化程度：
-- 情绪表达强度：
+<a id="一句话描述"></a>
+## One-sentence description
+(Describe observable writing features, not personality labels.)
 
-## 句子节奏
-- 常见句长：
-- 长短句如何交替：
-- 停顿、重复和强调方式：
-- 适合口播的断句习惯：
+<a id="语气与表达距离"></a>
+## Tone and distance
+- Default tone:
+- Relationship to audience:
+- Conversational level:
+- Emotional intensity:
 
-## 词汇与修辞
-- 常用表达习惯：
-- 技术概念解释方式：
-- 比喻 / 反问 / 对照的使用程度：
-- 幽默与网络用语的边界：
+<a id="句子节奏"></a>
+## Sentence rhythm
+- Typical sentence length:
+- Alternation of long/short sentences:
+- Pauses, repetition and emphasis:
+- Speech-friendly segmentation:
 
-## 叙事习惯
-- 常用开场方式：
-- 如何提出问题或建立信息缺口：
-- 如何解释复杂内容：
-- 如何转场：
-- 如何收束与留尾巴：
+<a id="词汇与修辞"></a>
+## Vocabulary and rhetoric
+- Common expression habits:
+- Technical explanation approach:
+- Use of metaphor / rhetorical questions / contrasts:
+- Boundaries for humor and internet language:
 
-## 明确避免
-- 不喜欢的套话：
-- 不喜欢的营销表达：
-- 不希望出现的语气或修辞：
-- 其他禁忌：
+<a id="叙事习惯"></a>
+## Narrative habits
+- Typical openings:
+- Introducing questions/information gaps:
+- Explaining complexity:
+- Transitions:
+- Closing and further hooks:
 
-## 本期可调整项
-（记录当前选题、平台或受众要求带来的临时变化。）
+<a id="明确避免"></a>
+## Explicitly avoid
+- Disliked stock phrases:
+- Disliked marketing language:
+- Unwanted tone/rhetoric:
+- Other exclusions:
 
-## 校准记录
-| 日期 | 试稿/项目 | 创作者反馈 | 修改内容 |
+<a id="本期可调整项"></a>
+## Episode-specific adjustments
+(Record temporary changes for current topic, platform or audience.)
+
+<a id="校准记录"></a>
+## Calibration record
+| Date | Trial / project | Creator feedback | Changes |
 |---|---|---|---|
 | | | | |

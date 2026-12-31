@@ -1,95 +1,103 @@
-# 02｜生产流程与阶段门
+<a id="02生产流程与阶段门"></a>
+# 02 | Production workflow and stage gates
 
-每阶段先交付可检查文件，再由创作者对该阶段的具体版本确认。可在同一次回复中确认多份交付物，逐项写明阶段与版本即可。
+> English (canonical) | [简体中文](zh-CN/02-production-workflow.md)
 
-遵循根目录 [AGENTS.md](../AGENTS.md)。默认使用 Portable Mode，按公开规范与当前项目文件确定阶段；不查找私人记忆。只有创作者为依赖私人记忆的个人任务授权私人远端且该仓库清单明确启用时，才按 [Personal Mode](19-personal-memory-integration.md) 交由私人仓库指导恢复。恢复失败只阻断依赖该记忆的工作，不替代或放宽本文件的阶段确认、锁定与操作授权。
+Deliver inspectable files at each stage before asking the Creator to confirm that stage's specific version. Multiple deliverables may be confirmed in one response if each stage and version is identified separately.
 
-角色以 [Director Read First](DIRECTOR_READ_FIRST.md) 为准。按 [制作前预检](16-production-preflight.md) 核对当前阶段的输入、权限和必需证据。Reviewer 对约定范围做独立检查，标明风险和验收结论；未执行时如实记录。Creator 保留最终决定权。
+Follow the root [AGENTS.md](../AGENTS.md). Portable Mode is the default: determine the stage from public standards and current project files; do not look for private memory. Only when the Creator authorizes a private remote for a personal task dependent on private memory and that repository's manifest explicitly enables it may [Personal Mode](19-personal-memory-integration.md) delegate recovery to the private repository. Recovery failure blocks only work dependent on that memory. It does not replace or relax the stage confirmations, locks or operation authorizations in this document.
 
-| 阶段 | 工作内容 | 主要负责人 | 交付物 | 提交确认时应具备 |
+Roles follow [Director Read First](DIRECTOR_READ_FIRST.md). Use [production preflight](16-production-preflight.md) to check the current stage's inputs, permissions and required evidence. The Reviewer independently checks the agreed scope and records risks and acceptance conclusions; record honestly when review has not occurred. The Creator retains final decision authority.
+
+| Stage | Work | Primary owner | Deliverables | Required when requesting confirmation |
 |---|---|---|---|---|
-| 0 Brief | 选题、受众、平台、时长、目标 | Director + Creator | `brief.md` | 方向、画幅、目标输出与预算已明确 |
-| 1 Research | 事实核验、来源、争议点 | Director | `script.md` 的事实核查表，复杂选题另用 `research.md` | 核心事实有出处，争议与未核验项有标注 |
-| 2 Script | 口播结构、钩子、节奏、互动点 | Director + Creator | `script.md` | 拟录脚本有版本号，进入独立审核 |
-| 2A Retention Audit | 以目标观众视角独立审核脚本 | Director 审核，Creator 确认 | `script.md` 审核记录 | 同版本 PASS、Creator 确认且必修项已关闭，才可锁定口播稿和开始录音 |
-| 3 Art Direction | 画风、构图、色彩、材质、镜头语言 | Director + Creator | `style-guide.md` | 风格、目标画幅下的可读性和镜头需求明确 |
-| 3A 音乐预选 | 确认音乐风格、候选、情绪结构及授权范围 | Director + Creator | `audio-plan.md` 录前预选 | 录音前完成 |
-| 4 Voice | 真人录音，导出并校订 SRT | Creator + Producer | `voice/`、`voice/timeline-lock.md` | 音频、时间基准、SRT 与锁定记录一致 |
-| 4A 正式 Beat Map | WAV/SRT 完成 Timeline Lock 后分析所选音乐，人工听辨重拍和乐句 | Producer 核验与测量，Director 听辨确认 | `audio-plan.md` Beat Map 与事件表 | Beat Map 确认前暂停正式动效细化，允许已授权的粗分镜和非时码准备 |
-| 5 Storyboard | 依据锁定音频和 Beat Map 完成分镜与 Visual Rhythm Map | Director 设计，Producer 映射时码与核对可行性 | `storyboard.md`，制作交接见 [shots.json 下游消费契约](#shotsjson-下游消费契约) | 覆盖锁定时长，重要视觉节点含状态变化、观众焦点、阅读停留、转场和节拍或留白 |
-| 6 Tool Routing | 确定最小可行工具与范围 | Producer 提案，Director 审查 | `tool-plan.md`、`dependency-manifest.csv` | 引擎、依赖、费用、预览限额和替代方案明确，适用的审批已记录 |
-| 7 Assets & Audio | 准备插画、图表、录屏、实拍、BGM、音效、字体，并依据锁定人声形成声音方案 | Director 定方向，Producer 处理，Creator 审听 | `assets/`、`asset-manifest.csv`、`audio-plan.md` | 素材来源和许可可追踪；配乐结构、音效事件和 stems 方案可审 |
-| 8A 样片 | 实现一个代表性片段并审片 | Producer 实现，Director 审片，Creator 确认 | `engine/`、`output/sample-vNN.mp4`、`review.md` | 通过样片门后扩展全片 |
-| 8B 全片制作 | 扩展场景、动画、镜头和音画同步 | Producer | `engine/`、全片预览候选 | 全时长可审，交给第 9 阶段 |
-| 9 全片预览 | 检查叙事、重点画面、字幕、音画 | Director 与 Creator 审片，Producer 提供技术证据 | `output/preview-vNN.mp4`、`review.md` | 完成 Mobile Audio Review，必修项已关闭且最终渲染授权已记录 |
-| 10 Render | 最终规格渲染、转码、混音 | Producer | `output/master-vNN.mp4` | 母版技术检查通过，可进入后期 |
-| 11 最终发布版 | 剪映等后期、字幕、封面、最终检查 | Creator + Director + Producer | `output/release-vNN.mp4`、按需同名 SRT、封面、`review.md` | 最终候选音频如有变化，复验受影响的听审项目。发布动作另行确认 |
-| 12 Retrospective | 记录时间、成本、问题和可复用组件 | Director + Producer | [复盘记录](../templates/RETROSPECTIVE.md)、[单期私有成本账本](05-cost-and-permission.md#单期制作成本账本) | 审片和授权记录已归档，复盘引用账本摘要 |
+| 0 Brief | Topic, audience, platform, duration, goals | Director + Creator | `brief.md` | Direction, aspect ratio, target outputs and budget are clear |
+| 1 Research | Fact-checking, sources, disputed points | Director | Fact-check table in `script.md`; separate `research.md` for complex topics | Core facts have sources; disputed and unverified items are labeled |
+| 2 Script | Narration structure, hook, pacing, interaction points | Director + Creator | `script.md` | The script intended for recording has a version and enters independent review |
+| 2A Retention Audit | Independently review the script from the target audience's perspective | Director reviews; Creator confirms | Review record in `script.md` | Only same-version PASS, Creator confirmation and closure of required fixes allow narration lock and recording |
+| 3 Art Direction | Style, composition, color, materials, shot language | Director + Creator | `style-guide.md` | Style, readability at the target aspect ratio and shot requirements are clear |
+| 3A Music preselection | Confirm music style, candidates, emotional structure and authorization scope | Director + Creator | Pre-recording selection in `audio-plan.md` | Complete before recording |
+| 4 Voice | Human recording; export and correct SRT | Creator + Producer | `voice/`, `voice/timeline-lock.md` | Audio, timebase, SRT and lock record agree |
+| 4A Formal Beat Map | After WAV/SRT Timeline Lock, analyze selected music and manually listen for downbeats and phrases | Producer verifies and measures; Director listens and confirms | Beat Map and event table in `audio-plan.md` | Pause detailed motion work until Beat Map confirmation; authorized rough storyboards and preparation not tied to timecodes may continue |
+| 5 Storyboard | Build storyboard and Visual Rhythm Map from locked audio and Beat Map | Director designs; Producer maps timecodes and checks feasibility | `storyboard.md`; production handoff follows the [shots.json consumer contract](#shotsjson-downstream-consumer-contract) | Cover the locked duration; important visual nodes include state changes, audience focus, reading holds, transitions and beats or silence |
+| 6 Tool Routing | Choose the minimum viable tools and scope | Producer proposes; Director reviews | `tool-plan.md`, `dependency-manifest.csv` | Engines, dependencies, fees, preview limits and alternatives are clear; applicable approvals are recorded |
+| 7 Assets & Audio | Prepare illustrations, charts, screen recordings, live action, BGM, SFX and fonts; develop sound against locked voice | Director sets direction; Producer processes; Creator listens | `assets/`, `asset-manifest.csv`, `audio-plan.md` | Traceable provenance and licenses; reviewable music structure, SFX events and stems plan |
+| 8A Sample | Implement and review a representative segment | Producer implements; Director reviews; Creator confirms | `engine/`, `output/sample-vNN.mp4`, `review.md` | Expand to the full video only after passing the sample gate |
+| 8B Full production | Expand scenes, animation, shots and audiovisual synchronization | Producer | `engine/`, full-length preview candidate | Entire duration is reviewable; hand over to stage 9 |
+| 9 Full preview | Check narrative, key visuals, subtitles and audiovisual presentation | Director and Creator review; Producer supplies technical evidence | `output/preview-vNN.mp4`, `review.md` | Mobile Audio Review complete, required fixes closed and final-render authorization recorded |
+| 10 Render | Render, transcode and mix at final specifications | Producer | `output/master-vNN.mp4` | Master passes technical checks and may enter post-production |
+| 11 Final release version | Post-production in tools such as 剪映, subtitles, cover and final checks | Creator + Director + Producer | `output/release-vNN.mp4`, matching SRT if needed, cover, `review.md` | If final-candidate audio changes, recheck affected listening items. Confirm publication separately |
+| 12 Retrospective | Record time, cost, problems and reusable components | Director + Producer | [Retrospective](../templates/RETROSPECTIVE.md), [private episode cost ledger](05-cost-and-permission.md#episode-production-cost-ledger) | Review and authorization records archived; retrospective references the ledger summary |
 
-收官时按[知识持久化规则](17-continuous-review-and-delivery.md#knowledge-persistence)核对约定的存储位置；公开制作不要求配置私人远端。
+At closeout, verify agreed storage locations under [knowledge persistence](17-continuous-review-and-delivery.md#knowledge-persistence); public production does not require a private remote.
 
-## shots.json 下游消费契约
+<a id="shotsjson-下游消费契约"></a>
+## shots.json downstream consumer contract
 
-第 5 阶段向 Assets 和制作工程交接时，用 [`storyboard.py`](../timeline-engine/storyboard.py) 将 `storyboard.md` 主表与从第 0 个采样帧到音频末尾的完整 v2 候选编译为派生文件 `shots.json`。交接时同时提供同版本的分镜、候选目录、项目确认的 `lock_id` 和帧率。生产导出须使用 `--require-approval`，并一并传入 `--approval`（项目正式批准的 Timeline Lock JSON）、`--audio`（已锁定的源 PCM WAV）、`--srt`（已锁定的工作 SRT）。参数和复验命令见 [Timeline Engine](../timeline-engine/README.md#校验已有的-shotsjson)。
+When stage 5 hands work to Assets and the production project, use [`storyboard.py`](../timeline-engine/storyboard.py) to compile the main `storyboard.md` table and a complete v2 candidate spanning sample frame 0 through the end of the audio into derived `shots.json`. Supply the same-version storyboard, candidate directory, project-confirmed `lock_id` and frame rate. Production export must use `--require-approval` together with `--approval` (the project's formally approved Timeline Lock JSON), `--audio` (locked source PCM WAV) and `--srt` (locked working SRT). See [Timeline Engine](../timeline-engine/README.md#validate-existing-shotsjson) for arguments and revalidation commands.
 
-**顶层字段**
+**Top-level fields**
 
-| 字段 | 下游用途 |
+| Field | Downstream use |
 |---|---|
-| `schemaVersion` | 选择读取规则。当前编译输出 v2，历史文件可为 v1。 |
-| `lock_id`、`source_hashes` | `lock_id` 关联分镜和候选的时间轴锁定，生产校验同时核对批准记录。候选提供的 `source_hashes` 含源 WAV 的 `audioSha256` 与工作 SRT 的 `srtSha256`。 |
-| `sample_rate`、`sample_count` | 候选的每秒采样帧数和每声道采样数。`sample_count` 不乘声道数，确切秒数为 `sample_count / sample_rate`。 |
-| `fps`、`duration_ms`、`total_frames` | `fps` 用正整数 `numerator`、`denominator` 表示有理数帧率，可精确表示 `30000/1001`。毫秒覆盖长度为 `ceil(sample_count * 1000 / sample_rate)`，整片显示帧数为 `ceil(sample_count * fps / sample_rate)`。 |
-| `shots` | 按主表时间顺序输出的镜头数组，用于定位帧、关联字幕和分镜制作备注。 |
-| `cue_id_namespace`、`candidate_manifest_sha256`、`approval_sha256` | v2 要求这三项。`cue_id_namespace` 固定为 `sourceCueId`，两个摘要分别对应候选 `artifacts/manifest.json` 与批准 JSON 的文件字节。未传入批准输入时，`approval_sha256` 为 `null`。 |
+| `schemaVersion` | Select reading rules. The current compiler emits v2; historical files may be v1. |
+| `lock_id`, `source_hashes` | `lock_id` associates the storyboard and candidate with the timeline lock; production validation also checks the approval record. Candidate `source_hashes` contains `audioSha256` for the source WAV and `srtSha256` for the working SRT. |
+| `sample_rate`, `sample_count` | Candidate sample frames per second and samples per channel. `sample_count` is not multiplied by the channel count; exact seconds are `sample_count / sample_rate`. |
+| `fps`, `duration_ms`, `total_frames` | `fps` uses positive integer `numerator` and `denominator` for a rational frame rate, representing `30000/1001` exactly. Millisecond coverage is `ceil(sample_count * 1000 / sample_rate)`; displayed frames for the full video are `ceil(sample_count * fps / sample_rate)`. |
+| `shots` | Shots in main-table time order, used to locate frames and associate subtitles and production notes. |
+| `cue_id_namespace`, `candidate_manifest_sha256`, `approval_sha256` | All three are required in v2. `cue_id_namespace` is fixed to `sourceCueId`; the two digests cover the file bytes of candidate `artifacts/manifest.json` and approval JSON respectively. Without approval inputs, `approval_sha256` is `null`. |
 
-**镜头边界与 Cue**
+**Shot boundaries and Cues**
 
-- `shot_id`、`start_ms`、`end_ms`、`cue_ids` 来自主表。镜头 ID 在表内唯一，毫秒区间为左闭右开的 `[start_ms, end_ms)`，按表顺序无缝覆盖 `[0, duration_ms)`，无重叠。
-- `start_frame`、`end_frame` 由编译器派生。每个毫秒边界 `t` 投影为 `min(total_frames, ceil(t * fps / 1000))`，每个镜头至少有一帧。这些左闭右开区间连续覆盖 `[0, total_frames)`。制作工程直接使用已编译的帧边界与 `total_frames`。
-- 用 `cue_ids` 查候选 `artifacts/timeline.json` 中 `cues[].sourceCueId`。工作 SRT 序号左补零至至少四位并加 `C` 前缀，例如序号 11 对应 `C0011`。候选的局部 `cueId` 属于另一套编号。编译器用 `sourceStartMs`、`sourceEndMs` 取与镜头有正长度交集的所有源 Cue，镜头右端最多取确切音频时长。列表按源时间排列，同一 Cue 可以跨镜头，无交集时主表填写 `—`，导出为空数组。字幕显示时段取候选中对应 Cue 的局部时码 `startMs` 和 `endMs`。
+- `shot_id`, `start_ms`, `end_ms` and `cue_ids` come from the main table. Shot IDs are unique within the table. Millisecond ranges are half-open `[start_ms, end_ms)`, covering `[0, duration_ms)` seamlessly in table order without overlap.
+- The compiler derives `start_frame` and `end_frame`. Each millisecond boundary `t` projects to `min(total_frames, ceil(t * fps / 1000))`; every shot has at least one frame. These half-open ranges continuously cover `[0, total_frames)`. Production uses compiled frame boundaries and `total_frames` directly.
+- Resolve `cue_ids` against `cues[].sourceCueId` in candidate `artifacts/timeline.json`. Working SRT sequence numbers are left-padded to at least four digits and prefixed with `C`; sequence 11 becomes `C0011`. The candidate's local `cueId` uses a different namespace. Using `sourceStartMs` and `sourceEndMs`, the compiler selects every source Cue with a positive-length intersection with the shot, clipping the shot's right edge to the exact audio duration. The list follows source time order; a Cue may span shots. With no intersection, put `—` in the main table; export produces an empty array. Subtitle display intervals use the corresponding candidate Cue's local `startMs` and `endMs`.
 
-**读取、验证和接入**
+**Reading, validation and integration**
 
-1. [shots.json Schema](../resources/shots.schema.json) 用于校验字段、类型和版本结构。它支持读取 v1 和 v2。v1 没有 v2 的三项绑定字段，未提供批准输入时，CLI 会把当前重编译结果投影为 v1 再比较，旧文件须完全匹配（包括 Cue 顺序）才能通过 `--check-output` 只读复验。生产消费要求带批准摘要的 v2。
-2. 在下游 Python 适配器中调用 `load_production_shots(path, board, candidate, lock_id, fps, approval=approval, audio=audio, srt=srt)`。将仓库的 `timeline-engine/` 加入模块搜索路径后，从 `storyboard` 导入该函数。以项目确认的交接记录选取参数，文件及目录使用 `Path`，帧率使用精确的 `Fraction`（如 `Fraction("30000/1001")`）。`path` 是待消费的导出文件，`board`、`candidate`、`approval`、`audio`、`srt` 指向该次交接的分镜、完整候选、批准 JSON、源 WAV 与工作 SRT。
-3. 加载器要求 v2 和非空批准摘要，按上述权威输入重编译，再严格比较解析后的完整 JSON 数据，包括字段、值、类型及数组顺序。跨文件核验包括候选清单和文件摘要、锁定编号、源 WAV/SRT 摘要、采样规格、确切时长、帧率、候选 PCM 与源 PCM 的一致性，以及工作 SRT 的 Cue 映射和候选派生产物。批准人的身份和权限由项目批准流程确认。
-4. 缺输入、读取失败或校验报错时，停止依赖该交接的制作并查明差异，待权威输入确认后重新导出或复验。成功后直接消费函数返回的数据，避免重新读取未核验的 `shots.json`。配套候选与媒体应使用已验证的版本，文件变化时重新核验。
-5. 适配器用返回的 `fps` 和 `total_frames` 设置工程时间基准，按 `shots` 顺序把镜头放在 `start_frame`，长度取 `end_frame - start_frame`。按 `shot_id` 回查分镜中的镜头描述、素材、屏幕文字和音效安排，按源 Cue ID 关联字幕。Remotion、HyperFrames 或 GSAP 可由下游项目适配。仓库提供分镜编译与加载校验，目前没有内置渲染器或官方生产消费者，实际接入须经项目验收。
+1. The [shots.json Schema](../resources/shots.schema.json) validates fields, types and version structure and supports v1 and v2. v1 lacks the three v2 binding fields. Without approval inputs, the CLI projects the current recompiled result to v1 before comparison; a legacy file must match exactly, including Cue order, to pass read-only `--check-output` validation. Production consumption requires v2 with an approval digest.
+2. In a downstream Python adapter, call `load_production_shots(path, board, candidate, lock_id, fps, approval=approval, audio=audio, srt=srt)`. Add the repository's `timeline-engine/` to the module search path and import the function from `storyboard`. Select arguments from the project-confirmed handoff record; use `Path` for files/directories and exact `Fraction` for frame rate, such as `Fraction("30000/1001")`. `path` is the export to consume; `board`, `candidate`, `approval`, `audio` and `srt` identify that handoff's storyboard, complete candidate, approval JSON, source WAV and working SRT.
+3. The loader requires v2 and a non-null approval digest, recompiles against those authoritative inputs, and strictly compares the entire parsed JSON, including fields, values, types and array order. Cross-file checks include candidate manifest and file digests, lock ID, source WAV/SRT digests, sampling specifications, exact duration, frame rate, candidate/source PCM equality, working SRT Cue mapping and candidate derived artifacts. The project's approval process establishes the approver's identity and authority.
+4. On missing inputs, read failures or validation errors, stop production dependent on that handoff and investigate the difference; re-export or revalidate after confirming authoritative inputs. On success, consume the function's returned data directly instead of rereading unvalidated `shots.json`. Use validated versions of the associated candidate and media, and revalidate when files change.
+5. The adapter sets the project timebase from returned `fps` and `total_frames`, places shots in `shots` order at `start_frame`, and uses `end_frame - start_frame` as duration. Use `shot_id` to retrieve storyboard descriptions, assets, screen text and SFX arrangements; associate subtitles by source Cue ID. A downstream project may adapt Remotion, HyperFrames or GSAP. This repository supplies storyboard compilation and loading validation, but has no built-in renderer or official production consumer. Actual integration requires project acceptance.
 
-[合成示例](../examples/synthetic-timeline/README.md#v2-候选与分镜) 用 3 秒 440 Hz 测试音和两条字幕生成并复验 v2 候选及分镜导出。30 fps 下两个镜头分别覆盖 `[0, 38)` 与 `[38, 90)`。示例的 `approval_sha256` 为 `null`，验证范围限于合成候选、镜头导出及其只读复验。生产批准与实际渲染需要项目证据。
+The [synthetic example](../examples/synthetic-timeline/README.md#v2-candidate-and-storyboard) generates and revalidates a v2 candidate and storyboard export from three seconds of 440 Hz test tone and two subtitles. At 30 fps, its two shots cover `[0, 38)` and `[38, 90)`. Its `approval_sha256` is `null`; validation covers only the synthetic candidate, shot export and read-only revalidation. Production approval and actual rendering require project evidence.
 
-## 交接完整性门（跨 Agent、目录或设备传递时适用）
+<a id="交接完整性门跨-agent目录或设备传递时适用"></a>
+## Handoff integrity gate (across agents, directories or devices)
 
-当交接包含多个文件、压缩包、锁定音频/字幕或可继续制作的工程时，按 [交接包完整性与锁定来源校验](15-handoff-integrity.md) 执行。交接前生成 HANDOFF_MANIFEST.csv；接收方在新目录完成 ZIP 结构、必需文件、文件大小、SHA-256 和 lock_id 交叉核验后，才能将状态标记为 HANDOFF VERIFIED。任一必需文件缺失、哈希不符或锁定来源不一致，状态为 HANDOFF BLOCKED，停止依赖该包的后续制作。简单的单文件交接可在交接说明中直接注明文件版本与哈希，无需为了形式增加 ZIP。
+When a handoff includes multiple files, an archive, locked audio/subtitles or a project that can resume production, follow [handoff package integrity and locked-source verification](15-handoff-integrity.md). Generate HANDOFF_MANIFEST.csv before handoff. The receiver may mark HANDOFF VERIFIED only after checking ZIP structure, required files, file sizes, SHA-256 and `lock_id` in a new directory. A missing required file, hash mismatch or inconsistent locked source means HANDOFF BLOCKED; stop subsequent production dependent on the package. For a simple single-file handoff, state its version and hash in the handoff note; do not add a ZIP merely for formality.
 
+Optional Creator narration style calibration and private profiles follow [Creator voice profiles](13-creator-voice-profile.md) and the [profile template](../templates/CREATOR_VOICE_PROFILE.md). Never commit original samples or completed profiles to the public repository.
 
-可选的创作者口播风格校准与私有档案见 [创作者口播风格档案](13-creator-voice-profile.md) 和 [档案模板](../templates/CREATOR_VOICE_PROFILE.md)。原始样本和已填写档案不得提交公开仓库。
+Music candidate analysis, BGM scheduling, SFX event tables, mixing and license records follow [audio direction and sound design](14-audio-direction-and-sound-design.md) and the [audio plan template](../templates/AUDIO_PLAN.md).
 
-配乐候选分析、BGM 时间安排、SFX 事件表、混音与许可记录见 [配乐分析与音效设计](14-audio-direction-and-sound-design.md) 和 [音频方案模板](../templates/AUDIO_PLAN.md)。
+See [repository and episode directories](07-repository-structure.md) for filenames and template mapping; [human voice and timeline](10-voice-and-timeline.md) for audio/SRT versions, timecodes and revision rules; and [audience interaction and suspense](12-audience-interaction-design.md) for script information gaps, suspense, mental participation and ending hooks.
 
-文件命名与模板映射见 [仓库与单期目录](07-repository-structure.md)。音频与 SRT 的版本、时码和改版规则见 [真人配音与时间轴](10-voice-and-timeline.md)。脚本中的信息缺口、悬念、观众心理参与和结尾尾巴见 [观众互动与悬念设计](12-audience-interaction-design.md)。
+<a id="三个审片确认点"></a>
+## Three review confirmation points
 
-## 三个审片确认点
-
-| 确认点 | 证据 | 通过后可推进 |
+| Confirmation point | Evidence | What may proceed after passing |
 |---|---|---|
-| 样片 | 锁定录音下的 5–10 秒代表片段。记录来源时间范围、画幅、预览规格和候选版本。创作者确认镜头语言、画面风格、字幕可读性与口播关键落点。 | 按已确认工具计划扩展全片，制作全片预览。 |
-| 全片预览 | 低成本全时长候选。审查事实、叙事连续性、全片音画与字幕、重要画面和未关闭问题。对候选按 [Mobile Audio Review](08-quality-gates.md#mobile-audio-review) 记录手机实听。 | 在已有授权覆盖最终规格、时长和费用的前提下开始母版渲染。 |
-| 最终发布版 | 对母版或剪映实际导出的发布文件复查编码、帧率、尺寸、音画、字幕、封面和素材权利。需提供源文件与交付物的版本关联。 | 归档已通过的发布版。如需上传或公开，再确认平台、范围与操作。 |
+| Sample | A representative 5–10 second segment against locked narration. Record source time range, aspect ratio, preview specifications and candidate version. The Creator confirms shot language, visual style, subtitle readability and key narration landing points. | Expand the full video under the confirmed tool plan and produce a full preview. |
+| Full preview | A low-cost full-length candidate. Review facts, narrative continuity, audiovisual presentation and subtitles throughout, important visuals and open issues. Record actual phone listening under [Mobile Audio Review](08-quality-gates.md#mobile-audio-review). | Start master rendering only when existing authorization covers final specifications, duration and cost. |
+| Final release version | Recheck encoding, frame rate, dimensions, audiovisual presentation, subtitles, cover and asset rights in the master or actual release file exported from 剪映. Provide version relationships between sources and deliverables. | Archive the accepted release version. For upload or publication, separately confirm platform, scope and operation. |
 
-每次在 `review.md` 记录阶段、候选文件、锁定编号、审查者（Reviewer）及独立核验范围、证据、必修问题、复验结果和创作者结论。结论用「通过 / 修改后再审 / 暂停」。必修项全部关闭后提交通过申请。候选有变更时生成新版本，复查受影响的条目及相关上下游；当前待交付版本需要新的确认记录。具体验收项见 [质量验收](08-quality-gates.md)，工具和费用授权见 [成本与权限](05-cost-and-permission.md)。
+For each review, record stage, candidate file, lock ID, Reviewer and independent verification scope, evidence, required fixes, revalidation results and Creator conclusion in `review.md`. Use “Pass / Revise and review again / Pause” as conclusions. Submit for acceptance only after all required fixes are closed. Changes create a new candidate version and require rechecking affected items and related upstream/downstream work; the current delivery candidate needs a new confirmation record. See [quality gates](08-quality-gates.md) for acceptance items and [cost and permission](05-cost-and-permission.md) for tool and cost authorization.
 
-## 关键规则
+<a id="关键规则"></a>
+## Key rules
 
-- **先完成 Retention Audit 和音乐预选，再录音。** 用录后锁定的 WAV/SRT 和已确认的 Beat Map 设计正式动效。较简短的视频可将低成本预览同时提交为样片和全片预览，仍分别确认两组验收项。
-- **脚本阶段检查观众互动。** 默认寻找一个与知识内容自然结合的预测、判断、选择或具体评论问题，并设计揭晓/反馈；不适合时允许不加，不为互动而互动。已完成并确认的脚本不因新增规范而自动返工。
-- **先复用本地环境。** 先在低成本预览中检查构图、镜头、节奏和性能。新增工具按 `tool-plan.md` 申报用途、替代方案、成本、许可与回滚方式。
+- **Complete Retention Audit and music preselection before recording.** Design detailed motion against post-recording locked WAV/SRT and the confirmed Beat Map. A short video may submit one low-cost preview as both sample and full preview, but both sets of acceptance items still need separate confirmation.
+- **Check audience interaction at the script stage.** By default, look for a prediction, judgement, choice or specific comment question naturally connected to the knowledge content, and design its reveal/feedback. Omit it when unsuitable; do not add interaction for its own sake. Newly added standards do not automatically reopen a completed, confirmed script.
+- **Reuse the local environment first.** Check composition, shots, rhythm and performance in a low-cost preview. Propose new tools in `tool-plan.md` with purpose, alternatives, cost, license and rollback method.
 
-## 连续镜头审查补充
+<a id="连续镜头审查补充"></a>
+## Additional continuous-shot review
 
-全片扩展前由 Director 审核代表性连续镜头，记录转场意图和重复情况。全片完成后执行 1× 连续审片并登记时间码。执行办法见[连续审片与交付检查](17-continuous-review-and-delivery.md)。
+Before full-video expansion, the Director reviews representative consecutive shots and records transition intent and repetition. After full production, review continuously at 1× and record timecodes. Follow [continuous review and delivery checks](17-continuous-review-and-delivery.md).
 
-## 全局项目状态
+<a id="全局项目状态"></a>
+## Global project state
 
-Producer 协调资源并维护项目状态表，Director 核对创意决定和批准范围，逐项记录内容、视觉、音频、技术、交付的当前版本、负责人、批准范围、阻塞和下一步。每次交接核对各工作流及依赖，避免局部任务挤占其他任务。具体门禁见[连续审片规范](17-continuous-review-and-delivery.md)。
+The Producer coordinates resources and maintains the project state table; the Director checks creative decisions and approved scope. Record current versions, owners, approval scope, blockers and next steps for content, visuals, audio, technology and delivery. At each handoff, check all workstreams and dependencies so a local task does not crowd out others. See [continuous review rules](17-continuous-review-and-delivery.md) for the specific gates.

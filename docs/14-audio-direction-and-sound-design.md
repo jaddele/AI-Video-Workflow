@@ -1,160 +1,178 @@
-# 14｜配乐分析与音效设计
+<a id="14配乐分析与音效设计"></a>
+# 14 | Audio direction and sound design
 
-## 目标
+> English (canonical) | [简体中文](zh-CN/14-audio-direction-and-sound-design.md)
 
-让 Agent 承担配乐和音效工作的主要前期劳动：分析口播与候选音乐、判断节奏和情绪走势、提出配乐结构、为关键视觉动作匹配音效，并生成初版混音。创作者主要审查整体听感和方向，而不是逐首找歌、逐个找鼓点、逐项调音量。
+<a id="目标"></a>
+## Goal
 
-**声音服务于叙事和画面。** 不要求每句话配音效，不要求每个切点都踩鼓点，也不要求音乐始终有存在感。关键是让观众听清口播，并在需要时感受到节奏、情绪和动作。
+Let the agent handle most preparatory music/SFX work: analyze narration and candidate music, assess rhythm and emotion, propose music structure, match SFX to key visual actions and generate an initial mix. The Creator primarily reviews overall listening experience and direction instead of finding every track, beat and volume adjustment.
 
-## 工作边界
+**Sound serves narrative and visuals.** Not every sentence needs SFX, every cut a beat, or every moment audible music. Viewers must hear narration clearly and perceive rhythm, emotion and action when needed.
 
-- 默认使用已有音乐和音效素材，不调用 AI 生成音乐或音效。
-- 优先搜索创作者明确提供的本地素材库和已获授权的素材来源；不要默认扫描整个磁盘。
-- 如果创作者有剪辑软件会员素材库，可使用创作者主动导出的素材或明确授权的文件；不要抓取、绕过或自动化访问受限账号内容。会员身份不自动证明每一项素材都允许跨平台、商业或广告用途。
-- Agent 应先给出 **一个首选方案和一个备选方案**，而不是让创作者从几十首音乐中筛选。
-- 对有明确版权、商业使用、地区或署名限制的素材，先核验适用范围；不能确认时标记为待确认，不得当作可发布素材。
-- 音乐生成、付费 API、大型模型或云端处理均不属于默认流程；确有必要时说明原因、费用和替代方案，取得授权后再做。
+<a id="工作边界"></a>
+## Work boundaries
 
-## 一、输入与输出
+- Default to existing music and SFX assets, without AI generation of music or SFX.
+- Search explicitly supplied local libraries and authorized sources first; do not scan the whole disk by default.
+- For editing-software subscription libraries, use proactively exported assets or explicitly authorized files. Do not scrape, bypass or automate access to restricted accounts. Membership does not establish cross-platform, commercial or advertising permission for every asset.
+- Present **one preferred and one alternative plan**, rather than making the Creator filter dozens of tracks.
+- Verify copyright, commercial-use, regional and attribution restrictions first. Mark unclear applicability pending; do not treat such material as publishable.
+- Music generation, paid APIs, large models and cloud processing are outside the default workflow. When necessary, explain purpose, fees and alternatives and obtain authorization first.
 
-### 输入
+<a id="一输入与输出"></a>
+## I. Inputs and outputs
 
-- 已锁定的人声 WAV/MP3 与对应 SRT。
-- 当前脚本和分镜，尤其是开场钩子、数据揭晓、视觉动作、转场和结尾。
-- 创作者提供或授权使用的 BGM/SFX 文件夹，或指定的公开素材来源。
-- 目标平台、用途、地区、是否商业发布及署名要求。
+<a id="输入"></a>
+### Inputs
 
-### 输出
+- Locked voice WAV/MP3 and corresponding SRT.
+- Current script/storyboard, especially opening hook, data reveals, visual actions, transitions and ending.
+- Creator-supplied/authorized BGM/SFX directories or designated public asset sources.
+- Target platform, purpose, region, commercial publication status and attribution requirements.
 
-建议在单期项目中保存：
+<a id="输出"></a>
+### Outputs
 
-- audio-plan.md：配乐分析、首选与备选、段落安排、音效事件表、混音方案和许可状态。
-- sound-design/analysis/：可复核的媒体信息、波形/节奏分析及机器生成报告。
-- sound-design/stems/：voice、bgm、sfx 和 mix 等独立音轨。
-- sound-design/credits.md：素材来源、作者、许可证、署名文本和核验状态。
+Recommended episode-project files:
 
-若项目很短，可以把分析和事件表合并在一份文件中，不为目录完整而制造额外文件。
+- `audio-plan.md`: music analysis, preferred/alternative choices, section arrangement, SFX events, mixing plan and license status.
+- `sound-design/analysis/`: reviewable media information, waveform/rhythm analysis and machine reports.
+- `sound-design/stems/`: separate tracks such as voice, bgm, sfx and mix.
+- `sound-design/credits.md`: sources, authors, licenses, attribution text and verification status.
 
-## 二、分析口播与叙事节奏
+For short projects, combine analysis/events in one document; do not create files merely to complete a directory structure.
 
-先以锁定的人声和 SRT 为准，提取：
+<a id="二分析口播与叙事节奏"></a>
+## II. Analyze narration and narrative rhythm
 
-- 总时长、采样率、声道、峰值、响度及明显静音区间。
-- 口播段落、句间停顿、语速变化和需要留白的地方。
-- 重要叙事节点：开场钩子、问题提出、信息缺口、解释段、反转、数据揭晓、结尾。
-- 需要被声音强调的视觉事件：镜头穿越、物体落下、按钮按下、纸张翻页、数字锁定等。
+Using locked voice and SRT as authority, extract:
 
-优先使用已锁定字幕、分镜和时间轴，不必为获取同样的时间信息重复跑一遍语音识别。只有在需要词级对齐或现有字幕明显不准确时，才考虑额外的语音对齐工具。
+- Total duration, sample rate, channels, peaks, loudness and obvious silence intervals.
+- Narration sections, inter-sentence pauses, speech-rate changes and places needing space.
+- Key narrative nodes: hook, problem, information gap, explanation, reversal, data reveal, ending.
+- Visual events needing sound emphasis: camera passes, falling objects, button presses, page turns, numbers locking into place.
 
-## 三、分析候选 BGM
+Prefer locked subtitles, storyboard and timeline. Do not rerun speech recognition for the same timing information. Consider additional alignment tools only for word-level alignment or clearly inaccurate existing subtitles.
 
-对每个候选音乐文件，尽可能自动提取：
+<a id="三分析候选-bgm"></a>
+## III. Analyze candidate BGM
 
-| 分析项 | 用途 |
+Automatically extract as much as possible for each candidate:
+
+| Analysis | Purpose |
 |---|---|
-| 时长、格式、采样率、声道 | 判断是否适合片长及后续处理 |
-| 综合响度、真峰值、动态范围 | 预估混音余量和响度变化 |
-| BPM、节拍时间点、起拍/重拍 | 寻找可用的节奏锚点，不强制每个画面踩拍 |
-| 起伏、段落边界、能量曲线 | 识别开场、推进、高潮、舒缓和收尾的可用区间 |
-| 人声/旋律密度、频谱特征 | 判断是否会遮挡口播或分散注意力 |
-| 情绪与风格标签 | 作为筛选线索，最终仍需听审 |
+| Duration, format, sample rate, channels | Assess fit for video length and processing |
+| Integrated loudness, true peak, dynamic range | Estimate mixing headroom and loudness variation |
+| BPM, beat timestamps, pickup/downbeats | Find rhythm anchors without forcing every visual onto a beat |
+| Variation, section boundaries, energy curve | Find usable opening, buildup, climax, calm and closing intervals |
+| Vocal/melodic density, spectral features | Assess narration masking or distraction |
+| Emotion/style labels | Filtering clues, still subject to listening review |
 
-自动分析是辅助证据，不是审美结论。BPM 可能出现倍速/半速误判，结构边界可能偏移，情绪标签也可能不准确。Agent 应给出关键时间点和可试听区间，不应把模型标签直接当成“这首歌适合本片”的证明。
+Automatic analysis is supporting evidence, not an aesthetic conclusion. BPM may be doubled/halved incorrectly, boundaries may drift and emotional tags may be wrong. Supply key timestamps and audition ranges; model labels alone do not prove a track fits the video.
 
-### 候选评分
+<a id="候选评分"></a>
+### Candidate assessment
 
-围绕本期叙事判断，不使用脱离场景的“最好听”排名：
+Judge against this episode's narrative, not a context-free “best sounding” ranking:
 
-- 开场是否能在前几秒建立必要的能量和注意力？
-- 是否给人声留出频谱与响度空间？
-- 中段是否支持解释，而不是持续催促？
-- 数据揭晓或视觉高潮是否有合适的节奏落点？
-- 后半段是否允许舒缓、回味或收束？
-- 是否适合循环、裁切、淡入淡出，且不会出现突兀的音乐断点？
-- 权利、署名、商业用途和平台范围是否清楚？
+- Can the opening establish needed energy/attention within the first seconds?
+- Does it leave spectral/loudness room for voice?
+- Does the middle support explanation without constant urgency?
+- Are there suitable landing points for data reveals or visual climaxes?
+- Can the latter part relax, resonate or close?
+- Can it loop, trim and fade without jarring musical breaks?
+- Are rights, attribution, commercial use and platform scope clear?
 
-最终输出一个首选和一个备选，并说明选择理由与风险。若所有候选都不合适，再提出补充搜索方向。
+Deliver one preferred and one alternative choice with rationale and risks. If none fit, propose additional search directions.
 
-## 四、自动提出配乐结构
+<a id="四自动提出配乐结构"></a>
+## IV. Propose music structure automatically
 
-Agent 应结合脚本和分镜生成初版时间安排，而不是把整首 BGM 从头铺到尾：
+Generate an initial schedule from script/storyboard instead of laying an entire BGM track under everything:
 
-1. **开场**：根据钩子选择更有辨识度的起音、节拍或短暂音乐切入。注意不要压住第一句口播。
-2. **信息建立**：降低音乐密度或音量，为概念解释和关键信息留出空间。
-3. **推进段**：在确有必要时利用节拍、低频或渐强支持镜头运动和叙事推进。
-4. **关键揭晓**：可短暂收掉音乐、留白，或让一个节奏点与视觉落点同步；不必每次都加重鼓点。
-5. **中后段**：根据内容转为舒缓、稳定的背景，不要为了维持刺激而持续堆叠能量。
-6. **结尾**：让音乐自然收束，避免在口播尚未完成时突然切断。
+1. **Opening:** choose a distinctive onset, beat or brief music entrance for the hook without masking the first spoken sentence.
+2. **Information setup:** reduce density/volume to leave room for concepts and key information.
+3. **Progression:** when needed, use beats, low frequencies or crescendos to support camera movement and narrative progress.
+4. **Key reveal:** briefly withdraw music, leave silence or synchronize a rhythm point to a visual landing; not every reveal needs a heavy beat.
+5. **Middle/later sections:** shift to calmer, steadier backing as content requires, without endlessly stacking energy for stimulation.
+6. **Ending:** close naturally without abruptly cutting music before narration finishes.
 
-如果一首音乐已经能覆盖整段叙事，优先通过裁切、音量自动化和淡入淡出解决，不要无理由增加第二首曲目。
+If one track covers the narrative, prefer trimming, volume automation and fades over adding another track without a reason.
 
-## 五、音效设计：按事件，而不是按句子
+<a id="五音效设计按事件而不是按句子"></a>
+## V. Design SFX by event, not sentence
 
-只为有明确视觉动作、叙事转折或信息强调的时刻安排音效。常见类别：
+Assign SFX only to clear visual actions, narrative turns or information emphasis. Common categories:
 
-- **动作音效**：点击、落下、翻页、滑动、机械启动、物体碰撞。
-- **转场音效**：短促 whoosh、吸入、空间掠过或环境切换。
-- **强调音效**：低频冲击、轻微提示音、短促上扬或静音后的单点声音。
-- **环境层**：房间底噪、机械运转、雨声等，只有在能建立场景时才使用。
+- **Action:** clicks, falls, page turns, slides, mechanical starts, collisions.
+- **Transition:** brief whooshes, suction, spatial passes or environment changes.
+- **Emphasis:** low-frequency impacts, subtle notifications, short rises or a single sound after silence.
+- **Ambience:** room tone, machinery, rain and similar layers only when they establish a setting.
 
-每个音效必须说明它强化了什么。避免连续 whoosh、无意义点击声、每个字幕都配提示音，以及与画面动作不同步的声音。
+Explain what every effect reinforces. Avoid continuous whooshes, meaningless clicks, notifications for every subtitle and sounds out of sync with action.
 
-音效事件表至少记录：
+The SFX event table records at least:
 
-- cue_id 与源时间点；
-- 对应镜头/口播事件；
-- 音效类型与叙事目的；
-- 选用素材及来源；
-- 起止时间、淡入淡出和相对电平；
-- 许可与署名状态；
-- 是否需要创作者审听。
+- `cue_id` and source time;
+- corresponding shot/narration event;
+- effect type and narrative purpose;
+- selected asset and provenance;
+- start/end, fades and relative level;
+- license/attribution status;
+- whether Creator listening review is needed.
 
-Agent 应自动完成第一轮匹配和摆放；只有声音风格有明显分歧或素材权利不明时才向创作者提问。
+The agent performs the first matching/placement pass automatically. Ask the Creator only about clear sound-style disagreements or unclear asset rights.
 
-## 六、混音与交付
+<a id="六混音与交付"></a>
+## VI. Mixing and delivery
 
-- 保留 voice、BGM、SFX 独立音轨，并输出一份合成试听版。
-- 以人声清晰为优先，按口播活动区间自动降低 BGM；静音区间可适度恢复音乐。
-- 通过自动化曲线、淡入淡出和必要的限幅控制峰值，不要求创作者逐段手动调音量。
-- 不把单一 LUFS 数字当作所有平台的通用标准。结合目标平台、内容类型和交付要求测量综合响度、真峰值和动态范围。
-- 音效不应盖过关键词、数字或重要口播；关键动作的声音落点要与画面一致。
-- 输出独立音轨、混音母线、素材清单和可追溯的时间表。后续只改一个音效时，应能局部替换和重新混音。
+- Retain separate voice, BGM and SFX tracks and output a combined audition mix.
+- Prioritize intelligibility; duck BGM during speech and allow moderate recovery during silence.
+- Use automation, fades and necessary limiting for peaks without requiring the Creator to adjust every segment manually.
+- Do not treat one LUFS value as universal across platforms. Measure integrated loudness, true peak and dynamic range against platform, content and delivery needs.
+- SFX must not mask keywords, numbers or important narration; key action sounds align with visuals.
+- Deliver separate tracks, mix bus, asset manifest and traceable schedule. A later single-effect change should allow local replacement/remixing.
 
-## 七、工具路线：先轻后重
+<a id="七工具路线先轻后重"></a>
+## VII. Tool route: lightweight first
 
-当前仓库不增加必需音频依赖。默认路线：
+The repository adds no mandatory audio dependency. Default route:
 
-1. **FFprobe / FFmpeg**：媒体信息、波形/静音检查、响度与峰值测量、裁切、淡入淡出、ducking、混音和 stem 导出。
-2. **librosa（可选）**：在确实需要节拍、onset、频谱或音频特征时使用。它是成熟的底层分析库，不会替 Agent 决定音乐是否符合叙事。
-3. **All-In-One（可选研究候选）**：需要音乐段落标签、downbeat 和结构边界时再评估。它依赖 PyTorch、NATTEN、Demucs 等，安装成本较高；当前上游维护节奏较慢，不作为默认依赖。
-4. **foley（可选研究候选）**：其目标是按叙事语境检索、索引、筛选并编排音效，方向与本工作流的 SFX 痛点高度相关。但项目仍处早期、可选依赖和模型较多，且包含付费/生成后端；在隔离环境完成最小验证前，不接入正式生产链路。测试时默认关闭生成与付费后端，只评估本地素材检索和时间线输出。
-5. **Freesound API（可选素材来源）**：可搜索声音并读取元数据，但需要 API key，素材许可证和商业用途需逐条核验。不要把 API 可访问等同于素材可自由使用。
+1. **FFprobe / FFmpeg:** media information, waveform/silence checks, loudness/peak measurement, trimming, fades, ducking, mixing and stem export.
+2. **librosa (optional):** only when beats, onset, spectra or audio features are needed. It is a mature low-level library, not a judge of narrative music fit.
+3. **All-In-One (optional research candidate):** evaluate when section labels, downbeats and structural boundaries are needed. It depends on PyTorch, NATTEN, Demucs and others, has high installation cost and currently slower upstream maintenance; not a default dependency.
+4. **foley (optional research candidate):** targets narrative-context retrieval, indexing, filtering and sequencing of effects, closely matching workflow SFX needs. It is early-stage, has many optional dependencies/models and includes paid/generation backends. Do not integrate into formal production before minimal isolated validation. During testing, disable generation and paid backends by default and assess only local asset retrieval and timeline output.
+5. **Freesound API (optional asset source):** searches sounds/metadata but requires an API key. Verify licenses and commercial use per asset; API accessibility does not imply unrestricted use.
 
-不要一次安装上述所有项目。只有当 FFmpeg 的基础分析无法解决具体问题时，才增加相应工具。
+Do not install all of these at once. Add a tool only when FFmpeg's basic analysis cannot resolve a specific need.
 
-## 八、许可与来源
+<a id="八许可与来源"></a>
+## VIII. Licensing and provenance
 
-每一首 BGM 和每一个 SFX 都应记录：
+For every BGM track and SFX, record:
 
-- 素材名称、作者/上传者、来源页面和文件来源；
-- 许可证名称及具体素材的许可页面；
-- 商业用途、改编、署名、地区和平台限制；
-- 下载/获取日期与许可核验状态；
-- 发布时需要展示的署名文本。
+- Asset name, author/uploader, source page and file source;
+- License name and that asset's license page;
+- Commercial use, adaptation, attribution, regional and platform limits;
+- Download/acquisition date and license verification status;
+- Attribution text required for publication.
 
-“开源工具”不等于“工具找到的声音素材开源”。音乐、音效、模型、数据集和软件代码可能适用不同许可。许可未核实的素材不得进入最终发布版。
+An open-source tool does not make the sounds it finds open source. Music, SFX, models, datasets and software code may have different licenses. Unverified assets must not enter the final release version.
 
-## 九、验收
+<a id="九验收"></a>
+## IX. Acceptance
 
-- BGM 是否支持开场钩子和叙事能量曲线，而不是全程同一强度？
-- 人声是否始终清晰，关键数字和信息是否没有被音乐遮挡？
-- 鼓点、节拍和转场音效是否服务于内容，而不是喧宾夺主？
-- 音效是否对应真实动作，且没有过度堆叠？
-- 配乐是否在关键揭晓、留白和结尾处安排了合理的起伏？
-- voice、BGM、SFX 是否可独立编辑和重新混音？
-- 响度、真峰值、音画同步和手机端听感是否经过检查？
-- 所有使用素材是否有可追踪的来源、许可和署名信息？
+- Does BGM support the hook and narrative energy curve instead of maintaining one intensity?
+- Is voice always clear, with key numbers/information unmasked?
+- Do downbeats, beats and transition effects serve content without dominating?
+- Do effects match actual actions without excessive layering?
+- Does music vary appropriately around reveals, silence and ending?
+- Can voice, BGM and SFX be edited/remixed independently?
+- Have loudness, true peak, audiovisual sync and phone listening been checked?
+- Are all assets' sources, licenses and attribution traceable?
 
-## 母版与兼容播放版
+<a id="母版与兼容播放版"></a>
+## Master and compatibility playback version
 
-保留锁定无损音频及母版。若目标播放器不支持 ALAC，可单独转换 AAC 音轨并复制视频流。核对编码、完整解码、时长、峰值与视频流哈希，记录有损转换和真机试听状态。见[专项检查](17-continuous-review-and-delivery.md)。
+Keep locked lossless audio and the master. If the target player cannot handle ALAC, separately convert the audio to AAC while copying the video stream. Check encoding, complete decoding, duration, peaks and video-stream hash; record lossy conversion and real-device listening status. See [specialized checks](17-continuous-review-and-delivery.md).

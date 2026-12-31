@@ -1,91 +1,102 @@
-# 08｜质量验收标准
+<a id="08质量验收标准"></a>
+# 08 | Quality acceptance standards
 
-## 阶段通过条件
+> English (canonical) | [简体中文](zh-CN/08-quality-gates.md)
 
-| 阶段 | 必须检查 | 记录证据 |
+<a id="阶段通过条件"></a>
+## Stage acceptance conditions
+
+| Stage | Required checks | Evidence to record |
 |---|---|---|
-| 样片 | 代表镜头符合美术指南，节奏、口播落点、字幕和技术标注可读。确认镜头、字体和效果在低成本本地路径可复现。 | 候选文件和版本、锁定编号、源时间范围、预览规格、关键节点抽帧或时码、创作者结论。 |
-| 全片预览 | 覆盖全时长。核对事实、镜头衔接、完整字幕与音轨、黑场和停顿标记。抽查关键画面的静止帧、闪烁、遮挡和音画落点。 | 全片候选版本、脚本及分镜版本、关键问题与复验记录、创作者确认。 |
-| 最终发布版 | 对实际待发文件检查完整播放及解码、画幅、时长、帧率、编码、混音和音画同步。复核字幕、封面、署名及发布权限。剪映或其他后期改变时码时检查导出后的实际字幕文件与落点。 | 发布候选、来源母版和后期版本、输出规格与媒体检查、手机端审片、素材与依赖清单、创作者最终确认。 |
+| Sample | Representative shots follow the style guide; rhythm, narration landing points, subtitles and technical labels are readable. Confirm shots, fonts and effects are reproducible with the low-cost local route. | Candidate file/version, lock ID, source time range, preview specifications, key-node frames or timecodes, Creator conclusion. |
+| Full preview | Cover the entire duration. Check facts, shot continuity, complete subtitles and audio tracks, black-screen and pause markers. Sample key frames for unintended stills, flicker, occlusion and audiovisual landing points. | Full candidate version, script/storyboard versions, key issues and revalidation records, Creator confirmation. |
+| Final release version | Check complete playback and decoding, aspect ratio, duration, frame rate, encoding, mixing and audiovisual sync in the actual file to publish. Recheck subtitles, cover, attribution and publication permissions. If 剪映 or other post-production changes timecodes, check actual exported subtitles and landing points. | Release candidate, source master and post-production versions, output specifications/media checks, phone review, asset/dependency manifests, final Creator confirmation. |
 
-在 `review.md` 按候选复用审片模板。每个必修项应有问题位置、修订版本、复验候选和结果。发现新问题或必修项复验失败时，结论为「修改后再审」或「暂停」。某项无需检查时记适用原因。以上阶段对应 [生产流程](02-production-workflow.md)。
+Reuse the review template by candidate in `review.md`. Each required fix needs its location, revised version, revalidation candidate and result. New issues or failed revalidation of required fixes yield “Revise and review again” or “Pause.” Record why a check is not applicable. These stages correspond to the [production workflow](02-production-workflow.md).
 
 ## Retention Audit
 
-Director 在锁定口播稿和开始录音前，独立审核拟录版本，并在 [脚本模板](../templates/SCRIPT.md#retention-audit) 记录审核日期、原句或段落证据、修改及复核结果。Creator 确认同一版本的审核结论和主观取舍。
+Before narration lock and recording, the Director independently reviews the intended recording version and records date, original-sentence/paragraph evidence, changes and recheck results in the [script template](../templates/SCRIPT.md#retention-audit). The Creator confirms the review conclusion and subjective trade-offs for that same version.
 
-- 开场给出继续观看的理由。钩子依赖背景时，及时补足必要情境。
-- 中段有可辨认的新发现。抽象知识用具体示例、对比、动作或可观察结果讲清楚。
-- 检查每个重要节点前后观众知道什么、期待什么、理解发生了什么变化。标出连续解释可能导致流失的段落。
-- 章节衔接建立可兑现的期待。悬念有线索和回收。结尾交付本期价值并视需要延伸。
-- 核对支撑叙事的事实、数字、适用边界及安全信息。
+- The opening gives a reason to keep watching. Supply necessary context promptly when the hook depends on background.
+- The middle contains identifiable new discoveries. Explain abstract knowledge with concrete examples, comparisons, actions or observable results.
+- Check what the audience knows and expects before and after each important node, and how understanding changes. Flag passages where continuous explanation may lose viewers.
+- Section transitions establish expectations that can be fulfilled. Suspense has clues and payoff. The ending delivers this episode's value and extends it when appropriate.
+- Check the facts, numbers, applicability boundaries and safety information supporting the narrative.
 
-只在同一版本的结论为 `PASS`、Creator 已确认且必修项全部关闭时放行。缺记录、版本不匹配、`REVISE`、待确认或必修项未关闭时，Producer 停止口播稿锁定与录音准备。Creator 同意的主观取舍可写入审核记录，事实与安全问题必须修复、复核后才能放行。录音和 SRT 的 Timeline Lock 依照 [真人配音与时间轴](10-voice-and-timeline.md) 在录音后另行核验。
+Proceed only with same-version `PASS`, Creator confirmation and all required fixes closed. For missing records, version mismatch, `REVISE`, pending confirmation or open required fixes, the Producer stops narration lock and recording preparation. Creator-approved subjective trade-offs may be recorded; factual and safety issues must be fixed and rechecked before proceeding. Verify recording/SRT Timeline Lock separately after recording under [human voice and timeline](10-voice-and-timeline.md).
 
 ## Music & Beat Map
 
-录音前在 [音频方案](../templates/AUDIO_PLAN.md) 完成音乐方向、候选、情绪结构和权利预选。收到 WAV/SRT 并完成 Timeline Lock 后，Producer 核对实际音乐和锁定输入，给出节奏测量或带时间码的可核对证据。Director 听辨同一音乐版本的重拍、乐句和节奏感，并确认正式 Beat Map。没有确认记录时，只推进获准的粗分镜与非时码准备，暂停正式动效细化。音乐源版本、剪辑映射或 lock_id 变化时，复核受影响的节拍与视觉事件，再继续相关工作。
+Before recording, complete music direction, candidates, emotional structure and rights preselection in the [audio plan](../templates/AUDIO_PLAN.md). After receiving WAV/SRT and completing Timeline Lock, the Producer checks actual music and locked inputs and supplies rhythm measurements or verifiable timecoded evidence. The Director listens for downbeats, phrases and rhythm in the same music version and confirms the formal Beat Map. Without confirmation, proceed only with authorized rough storyboards and preparation not tied to timecodes; pause detailed motion work. If the music source, edit mapping or `lock_id` changes, recheck affected beats and visual events before resuming related work.
 
 ## Visual Rhythm Map
 
-Director 在 [分镜](../templates/STORYBOARD.md#visual-rhythm-map) 记录重要节点的镜头或区间、初始与结束状态、观众焦点、文字与阅读停留、节拍或留白、转场意图和作用范围。Producer 按此落实并提交候选的对应时间码或帧证据。关键节点缺少意图或与已确认 Beat Map 冲突时，暂停对应镜头的正式实现。以信息揭示、观看节奏和可读性验收。
+In the [storyboard](../templates/STORYBOARD.md#visual-rhythm-map), the Director records important shots/ranges, initial/end states, audience focus, text/reading holds, beats/silence, transition intent and scope. The Producer implements this and supplies candidate timecode/frame evidence. Missing intent at key nodes or conflict with the confirmed Beat Map pauses formal implementation of those shots. Judge information reveal, viewing rhythm and readability.
 
 ## Mobile Audio Review
 
-全片预览阶段在 [审片记录](../templates/REVIEW.md#mobile-audio-review) 对实际候选进行手机扬声器试听，记录人声、BGM、重拍、SFX 与跨设备平衡。真实实听证据缺失时标 `UNVERIFIED`，手机音频项保持开放，暂停通过该候选的相应验收。技术测量、桌面监听、手机试听和 Creator 结论分别记录。最终候选音频变更后，复查受影响项目并更新相应验收记录。
+At full preview, listen to the actual candidate through phone speakers and record voice, BGM, downbeats, SFX and cross-device balance in the [review record](../templates/REVIEW.md#mobile-audio-review). Missing actual listening evidence means `UNVERIFIED`; the phone audio item remains open and corresponding candidate acceptance is paused. Record technical measurements, desktop listening, phone listening and Creator conclusions separately. After final-candidate audio changes, recheck affected items and update acceptance records.
 
-## A. 内容与叙事
-- 开场是否在前 3–5 秒给出具体冲突、问题或好奇点？
-- 是否明确受众？非专业观众能否理解核心概念？
-- 事实、数字、项目能力是否有来源？
-- 是否区分实测、估算、推断和观点？
-- 是否避免把实验结果夸大成普遍结论？
-- 是否留出观众理解画面和评论的空间？
-- 是否存在一个具体、值得知道的信息缺口或悬念？若没有，是否确实不适合而非遗漏？
-- 是否先提供必要铺垫，再暂时保留一块信息，并用口播或画面给出足够线索？
-- 是否在合适位置回收前面建立的期待？若结尾留到下一期，本期是否仍交付完整价值？
-- 互动是否让观众预测、补全或判断，而不是只要求泛泛评论？是否避免空洞吊胃口和误导？
+<a id="a-内容与叙事"></a>
+## A. Content and narrative
+- Does the opening give a specific conflict, question or curiosity point within 3–5 seconds?
+- Is the audience clear? Can non-specialists understand the core concept?
+- Are facts, numbers and project capabilities sourced?
+- Are measurements, estimates, inferences and opinions distinguished?
+- Are experimental results kept from becoming exaggerated general conclusions?
+- Is there room for viewers to understand visuals and comment?
+- Is there a specific information gap or suspense worth resolving? If absent, is it genuinely unsuitable rather than overlooked?
+- Is necessary setup provided before temporarily withholding a piece of information, with sufficient spoken or visual clues?
+- Are established expectations paid off at an appropriate point? If the ending carries into the next episode, does this one still deliver complete value?
+- Does interaction ask viewers to predict, complete or judge instead of merely making generic comments? Does it avoid empty teasing and misleading claims?
 
-## B. 视觉与镜头
-- 是否符合本期 `style-guide.md`？
-- 插画角色、线条、配色和材质是否一致？
-- 是否避免默认写实 AI 图片？
-- 2D/2.5D 深度是否清楚，视差是否自然？
-- 摄像机运动是否有明确起点、路径和落点？
-- 转场是否有视觉逻辑，而非随机炫技？
-- 是否按目标平台安全区检查文字、字幕、技术标注和有意破框？手机端实看结果和未验证的客户端行为是否已记录？
-- 画面密度是否有疏有密？
+<a id="b-视觉与镜头"></a>
+## B. Visuals and shots
+- Does the work follow this episode's `style-guide.md`?
+- Are illustrated characters, lines, colors and materials consistent?
+- Does it avoid defaulting to realistic AI images?
+- Is 2D/2.5D depth clear and parallax natural?
+- Do camera moves have clear starting points, paths and landing points?
+- Do transitions have visual logic instead of random showmanship?
+- Have text, subtitles, technical labels and intentional frame breaks been checked against target-platform safe areas? Are phone viewing results and unverified client behavior recorded?
+- Does visual density vary between sparse and dense?
 
-## C. 动画与性能
-- 同一时间点重复渲染是否得到一致画面？
-- 是否有意外掉帧、跳变、闪烁、冻结或黑帧？记录毫秒时间码、镜头 ID 和证据，将检测结果与分镜注明的预期黑场、静态和留白区间比对。
-- 是否存在不必要的实时模糊、过多粒子或高成本滤镜？
-- 是否可以局部重渲，避免修改一个镜头就重做全片？
-- 预览与最终输出的镜头、字体和位置是否一致？
+<a id="c-动画与性能"></a>
+## C. Animation and performance
+- Does repeated rendering at the same time produce the same image?
+- Are there unintended dropped frames, jumps, flicker, freezes or black frames? Record millisecond timecodes, shot IDs and evidence; compare detections with expected black, static and silent intervals in the storyboard.
+- Are there unnecessary real-time blurs, excessive particles or expensive filters?
+- Can individual sections be rerendered without rebuilding the whole video for one shot change?
+- Do shots, fonts and positions agree between preview and final output?
 
-## D. 音频与时间轴
-- 画面是否依据已锁定真人配音时间轴制作？记录 `lock_id`，核对 `shot_id` 与 `cue_id` 的映射，以及修改后受影响的字幕、镜头和音轨。
-- 是否有字幕错字、时间错位、断句不合理？
-- BGM 是否压住人声？
-- 音效是否强化动作，而非持续干扰？
-- 是否保留可编辑的 voice、BGM、SFX 独立音轨与素材来源记录？
-- BGM 是否经过节奏/段落/能量分析，并结合本期叙事安排，而不是全程同一强度？
-- SFX 是否只对应有意义的视觉动作或叙事强调，且没有过度堆叠？
-- 是否有一个首选和一个备选配乐方案，避免把大量选曲工作交还给创作者？
-- 是否核验每首音乐和每个音效的具体素材许可、商业用途与署名？
+<a id="d-音频与时间轴"></a>
+## D. Audio and timeline
+- Are visuals built against the locked human narration timeline? Record `lock_id`, verify `shot_id`/`cue_id` mapping, and check subtitles, shots and tracks affected by changes.
+- Are subtitles free of typos, timing errors and poor segmentation?
+- Does BGM mask the voice?
+- Do SFX reinforce actions instead of continually distracting?
+- Are editable separate voice, BGM and SFX tracks and asset provenance records retained?
+- Has BGM rhythm/section/energy analysis informed episode narrative scheduling instead of using one intensity throughout?
+- Do SFX correspond only to meaningful visual actions or narrative emphasis without excessive layering?
+- Is there one preferred and one alternative music plan, avoiding returning a large selection burden to the Creator?
+- Have the specific asset license, commercial use and attribution for every music track and sound effect been checked?
 
-## E. 技术输出
-- 时长、分辨率、帧率、编码符合平台要求。
-- 无意外黑帧、静止帧、画面越界、音频爆音。
-- 文件可正常播放，音画同步。
-- 输出文件名、封面、字幕和工程归档齐全。
+<a id="e-技术输出"></a>
+## E. Technical output
+- Duration, resolution, frame rate and encoding meet platform requirements.
+- No unintended black/still frames, out-of-bounds visuals or audio clipping.
+- Files play normally with audiovisual synchronization.
+- Output filenames, cover, subtitles and project archive are complete.
 
-自动 QA 不能替代创作者审片。最终必须由创作者确认事实表达、画面审美、音乐节奏、封面标题和发布版本。
+Automated QA cannot replace Creator review. The Creator must ultimately confirm factual presentation, visual aesthetics, music rhythm, cover/title and release version.
 
-## 全片转场与播放兼容性专项
+<a id="全片转场与播放兼容性专项"></a>
+## Whole-video transitions and playback compatibility
 
-逐边界记录转场类型、重复区间与叙事作用。连续重复闪出闪入或同一角落水墨效果时交 Director 复核。连续动态审片与静态联系表分别记录。兼容版须独立解码、核对视频流及音频结束点，真机播放证据单独登记。见[专项检查](17-continuous-review-and-delivery.md)。
+Record transition type, repeated intervals and narrative purpose at each boundary. Refer repeated flash-out/flash-in transitions or ink effects in the same corner to the Director. Record continuous dynamic review separately from static contact sheets. Compatibility exports require independent decoding, video-stream and audio-endpoint checks, and separate real-device playback evidence. See [specialized checks](17-continuous-review-and-delivery.md).
 
-## 创意 QA 独立记录
+<a id="创意-qa-独立记录"></a>
+## Separate creative QA record
 
-记录开头、视觉节奏表、转场集中与连续 1× 审片结果，分别登记技术和创意结论及未关闭项。缺少连续审片证据时创意节奏保持 UNVERIFIED。见[专项门禁](17-continuous-review-and-delivery.md)。
+Record opening, visual rhythm map, transition clustering and continuous 1× review results. Keep technical and creative conclusions and open items separate. Without continuous review evidence, creative rhythm remains UNVERIFIED. See [specialized gates](17-continuous-review-and-delivery.md).

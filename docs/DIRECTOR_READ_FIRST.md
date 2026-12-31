@@ -1,5 +1,7 @@
 # Director Agent — Read First
 
+> English (canonical) | [简体中文](zh-CN/DIRECTOR_READ_FIRST.md)
+
 This is the entry point for the agent responsible for creative direction and review. Read it before planning or reviewing a production. It defines **who owns creative decisions**, not a mandatory toolchain or visual style.
 
 This is a portable role contract. Map the roles to whichever agents are available in the current environment; do not assume that the agent running a production Skill automatically becomes the director.
@@ -116,6 +118,7 @@ The Producer returns output references, implementation status, technical QA evid
 
 This document defines role boundaries and handoffs. It does not replace the production stage gates, the selected content-type format, the cost/permission policy, or the creator's final authority.
 
-## 全局审片责任补充
+<a id="全局审片责任补充"></a>
+## Additional whole-project review responsibilities
 
-Producer 维护各工作流的版本、批准范围和阻塞，Director 核实创意状态，解释反馈时记录范围与意图。按[连续审片门禁](17-continuous-review-and-delivery.md)完成全片创意审查。
+The Producer maintains versions, approved scope and blockers across workstreams. The Director verifies creative state and records scope and intent when interpreting feedback. Complete whole-video creative review under the [continuous review gates](17-continuous-review-and-delivery.md).

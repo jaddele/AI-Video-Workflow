@@ -1,53 +1,60 @@
-# 口播稿
-- 版本：
-- 状态：草稿 / 待确认 / 定稿
-- 预计时长：
-- 目标语速与语气：
-- 核心观点：
+<a id="口播稿"></a>
+# Narration script
 
-## 口播正文
-（写入完整口播稿）
+> English (canonical) | [简体中文](zh-CN/SCRIPT.md)
+- Version:
+- Status: draft / pending confirmation / final
+- Estimated duration:
+- Target speech rate and tone:
+- Core point:
 
-## 观众互动与悬念设计
+<a id="口播正文"></a>
+## Narration
+(Write the complete narration.)
 
-- 是否适合：是 / 否（若否，说明原因）
-- 核心问题 / 信息缺口：
-- 必要铺垫（观众需要先知道什么）：
-- 暂时保留的信息（这一刻不说全的部分）：
-- 观众心理动作：预测 / 补全 / 判断 / 选择 / 自我代入
-- 口播原句：
-- 画面线索：
-- 揭晓 / 回收位置：
-- 结尾留下的尾巴（可选）：
-- 评论引导（可选，具体问题）：
-- 下一期承接（可选）：
+<a id="观众互动与悬念设计"></a>
+## Audience interaction and suspense
 
-## 事实核查表
-| 口播事实/数字 | 来源 | 状态 | 备注 |
+- Suitable: yes / no (explain if no)
+- Core question / information gap:
+- Necessary setup (what viewers need to know first):
+- Temporarily withheld information:
+- Mental action: predict / complete / judge / choose / personal involvement
+- Exact spoken line:
+- Visual clue:
+- Reveal / payoff location:
+- Ending hook (optional):
+- Comment prompt (optional, specific question):
+- Next-episode continuation (optional):
+
+<a id="事实核查表"></a>
+## Fact-check table
+| Spoken fact / number | Source | Status | Notes |
 |---|---|---|---|
-| | | 待核验 | |
+| | | Pending verification | |
 
-## 创作者修改记录
+<a id="创作者修改记录"></a>
+## Creator revision record
 
 ## Retention Audit
 
-- Creator 确认进入审核的脚本版本：
-- Director 审核版本 / 审核人 / 日期：
-- Creator 确认审核结论的版本 / 日期 / 出处：
-- 最终结论：`PASS` / `REVISE`（尚未审查时留空）
+- Script version Creator confirmed for review:
+- Director review version / reviewer / date:
+- Version / date / source of Creator confirmation of conclusion:
+- Final conclusion: `PASS` / `REVISE` (blank before review)
 
-| 检查项 | 原句或段落证据 | 观众认知变化（此时知道、期待或理解什么） | 必修项 / 状态 |
+| Check | Original sentence/paragraph evidence | Audience knowledge change (what is known, expected or understood now) | Required fixes / state |
 |---|---|---|---|
-| 开场观看理由及必要背景 | | | |
-| 中段新发现 | | | |
-| 抽象知识具体化 | | | |
-| 章节期待 | | | |
-| 悬念及兑现 | | | |
-| 结尾收束与延伸 | | | |
-| 连续解释造成的流失风险 | | | |
-| 事实、适用边界及安全 | | | |
+| Opening reason to watch and necessary background | | | |
+| New discoveries in the middle | | | |
+| Concrete explanation of abstract knowledge | | | |
+| Section expectations | | | |
+| Suspense and payoff | | | |
+| Closing and extension | | | |
+| Drop-off risk from continuous explanation | | | |
+| Facts, applicability and safety | | | |
 
-- 修改与复核记录（问题位置、修订版本、证据、关闭结果）：
-- Creator 确认的主观取舍及出处（如适用）：
+- Revisions/rechecks (location, revision, evidence, closure result):
+- Creator-confirmed subjective trade-offs and source if applicable:
 
-按 [Retention Audit 质量门](../docs/08-quality-gates.md#retention-audit) 放行。审核记录、通过结论和 Creator 确认必须对应同一拟录版本，全部必修项关闭后才可锁定口播稿和开始录音。
+Proceed under the [Retention Audit quality gate](../docs/08-quality-gates.md#retention-audit). Review record, passing conclusion and Creator confirmation must identify the same intended recording version. Close all required fixes before narration lock and recording.

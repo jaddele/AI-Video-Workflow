@@ -7,9 +7,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "video-reverse-analysis"
-SKILL = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-REPORT = (SKILL_DIR / "references" / "report-format.md").read_text(encoding="utf-8")
-PRODUCTION = (ROOT / "skills" / "video-workflow" / "SKILL.md").read_text(encoding="utf-8")
+# Retain the original Chinese semantic assertions on the complete reading editions.
+# test_video_reverse_analysis_english.py checks the canonical English equivalents.
+SKILL = (SKILL_DIR / "SKILL.zh-CN.md").read_text(encoding="utf-8")
+REPORT = (SKILL_DIR / "references" / "zh-CN" / "report-format.md").read_text(encoding="utf-8")
+PRODUCTION = (ROOT / "skills" / "video-workflow" / "SKILL.zh-CN.md").read_text(encoding="utf-8")
 
 
 class ReverseAnalysisContractTests(unittest.TestCase):
@@ -19,13 +21,14 @@ class ReverseAnalysisContractTests(unittest.TestCase):
                 self.assertIn(token, text)
 
     def test_metadata_and_relative_report_reference(self):
-        match = re.match(r"\A---\n(.*?)\n---\n", SKILL, re.DOTALL)
+        canonical = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+        match = re.match(r"\A---\n(.*?)\n---\n", canonical, re.DOTALL)
         self.assertIsNotNone(match)
         metadata = dict(line.split(": ", 1) for line in match[1].splitlines())
         self.assertEqual(metadata["name"], SKILL_DIR.name)
         self.assertTrue(metadata["description"].strip())
         self.assertIn("skip for ordinary content summaries", metadata["description"])
-        self.assertIn("(references/report-format.md)", SKILL)
+        self.assertIn("(references/zh-CN/report-format.md)", SKILL)
 
     def test_twelve_actionable_steps_in_order(self):
         sections = re.split(r"^### C(\d{2}) .+\n", SKILL, flags=re.MULTILINE)
@@ -95,8 +98,8 @@ class ReverseAnalysisContractTests(unittest.TestCase):
                                "仅作为证据记录")
 
     def test_production_invocation_does_not_bypass_gates(self):
-        entry = PRODUCTION.split("## Research：按需逆向分析", 1)[1].split("\n## ", 1)[0]
-        self.assert_has_tokens(entry, "(../video-reverse-analysis/SKILL.md)", "口播",
+        entry = PRODUCTION.split("## 研究：按需逆向分析", 1)[1].split("\n## ", 1)[0]
+        self.assert_has_tokens(entry, "(../video-reverse-analysis/SKILL.zh-CN.md)", "口播",
                                "可见提示词", "普通内容摘要不自动调用", "不新增生产阶段",
                                "不改变原有阶段门、审批或记忆恢复规则", "Creator 决定采用",
                                "style-guide.md", "storyboard.md", "tool-plan.md",

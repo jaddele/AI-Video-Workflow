@@ -1,20 +1,26 @@
-# 代码审查与发布门
+<a id="代码审查与发布门"></a>
+# Code review and release gates
 
-在同一条候选分支维护变更。旧分支用作历史证据，后续修复通过当前 PR 链接到明确的基线。PR 标题与正文以当前状态为准，注明基线、当前 head SHA、实际变更、适用测试、限制和待决项。每次更新 head 或合并状态后重新核对。历史审计保留当时的观察日期。
+> English (canonical) | [简体中文](zh-CN/20-code-review-and-release-gates.md)
 
-## 可追溯验收
+Maintain changes on one candidate branch. Older branches serve as historical evidence; later fixes link through the current PR to an explicit baseline. PR title/body reflect current state, identifying baseline, current head SHA, actual changes, relevant tests, limits and pending items. Recheck after every head or merge-state change. Historical audits retain their observation dates.
 
-1. 记录 PR 编号、head SHA 和基线 SHA。为每个矩阵组合保存 PR head 的 Timeline 与 Workflow 检查链接。PR 测试合并提交的运行记录单列。
-2. 记录独立 Reviewer、审查范围、审查的 SHA、证据链接、结论和未关闭事项。设计或执行者的自查记录在技术验证区。没有独立审查时标 UNVERIFIED。
-3. 单独记录 R1 干净环境验收：新克隆、无可用私人资料、Portable 默认途径、可复现操作及 Reviewer 证据。
-4. 单独记录 R1/R2 联合验收：同一候选 SHA、干净克隆、Portable 和 v2 候选脚本、输入锁定及下游耗用证据。
-5. 合并后记录实际进入 main 的提交 SHA 与 Push CI 链接。与此前测试合并 SHA 不同时，以实际 main 提交的结果作为发布依据。失败时暂停发布。
-6. [代码发布签收模板](../templates/CODE_RELEASE_SIGNOFF.md) 记录六格 CI、独立 Reviewer、R1/R2 分项签收和推荐版本决定。需要关联创作候选时，在 [审查模板](../templates/REVIEW.md) 引用。只有实际完成且证据能指向同一 SHA 时记录 PASS；等待 CI 为 PENDING，缺少可验证证据为 UNVERIFIED。
+<a id="可追溯验收"></a>
+## Traceable acceptance
 
-## 建议的 GitHub 保护
+1. Record PR number, head SHA and baseline SHA. Save PR-head Timeline/Workflow check links for each matrix combination. Record test-merge runs separately.
+2. Record independent Reviewer, scope, reviewed SHA, evidence links, conclusion and open issues. Put designer/executor self-checks in technical validation. Missing independent review is UNVERIFIED.
+3. Separately record R1 clean-environment acceptance: fresh clone, no available private data, default Portable route, reproducible steps and Reviewer evidence.
+4. Separately record R1/R2 joint acceptance: same candidate SHA, clean clone, Portable and v2 candidate scripts, input lock and downstream consumption evidence.
+5. After merge, record actual main commit SHA and Push CI link. If different from the prior test-merge SHA, actual main results govern release. Pause release on failure.
+6. The [code release sign-off template](../templates/CODE_RELEASE_SIGNOFF.md) records six-cell CI, independent Reviewer, separate R1/R2 sign-offs and recommendation decision. Reference it from the [review template](../templates/REVIEW.md) when linking a creative candidate. Record PASS only for completed work with evidence pointing to the same SHA; waiting for CI is PENDING, missing verifiable evidence is UNVERIFIED.
 
-维护者先在候选 PR 确认六个矩阵检查实际显示的名称，再要求 PR、至少一名独立审查者、会话解决、旧批准在 head 变化时重新核对，以及全部矩阵检查通过。保护 main 免于强推或删除。若使用 Merge Queue，工作流同样接受 merge_group。实际远端设置按维护者授权验证。将维护者可用的 bypass 名单保持为空，避免绕过必要审查；实施前按实际 GitHub 套餐和管理权限核对。
+<a id="建议的-github-保护"></a>
+## Recommended GitHub protection
 
-## 测试分组
+First verify actual names of the six matrix checks in a candidate PR, then require PRs, at least one independent reviewer, resolved conversations, rechecking old approvals after head changes and all matrix checks passing. Protect main from force-push/deletion. For Merge Queue, the workflow also accepts `merge_group`. Verify actual remote settings under maintainer authorization. Keep maintainer bypass lists empty to avoid bypassing required review; check actual GitHub plan/admin permissions before implementation.
 
-[CI 入口](../tools/ci_tests.py) 分别运行 Timeline 和 Workflow。行为测试执行程序或模拟输入输出；静态契约测试核对 Schema、角色及文档声明。每次运行打印两类数量及合计。PR 事件先验证 GitHub 测试合并 SHA，再单独验证原始 head SHA。Push 覆盖实际进入分支的提交，记录运行链接供发布验收。
+<a id="测试分组"></a>
+## Test groups
+
+The [CI entry point](../tools/ci_tests.py) runs Timeline and Workflow separately. Behavioral tests execute programs or simulated I/O; static contract tests check Schema, roles and documentation claims. Each run prints category counts and total. PR events validate GitHub's test-merge SHA, then original head SHA separately. Push covers the actual branch commit; record run links for release acceptance.

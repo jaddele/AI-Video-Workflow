@@ -1,9 +1,13 @@
-# 美术方向与镜头语言
+<a id="美术方向与镜头语言"></a>
+# Art direction and shot language
 
-每期根据主题、受众、媒介、画幅和成本提出可比较的画面方向，使用 [风格模板](../templates/STYLE_GUIDE.md) 记录创作者选择。插画、动态图形、实拍、录屏、纸艺或混合手法均可；不要求固定镜头顺序、画面比例或统一视觉风格。
+> English (canonical) | [简体中文](zh-CN/03-visual-language.md)
 
-设计时说明信息层级、色彩、字体、素材来源、构图安全区、动作和转场如何服务叙事。画面应在目标尺寸可读；动态片段应能在需要时定位到指定时刻。呈现一小段代表性样片，依据反馈修改，不把某一种审美作为全片默认。
+Propose comparable visual directions for each episode based on its topic, audience, medium, aspect ratio and cost. Record the Creator's choice in the [style template](../templates/STYLE_GUIDE.md). Illustration, motion graphics, live action, screen recordings, paper craft and mixed media are all options; no fixed shot order, image proportions or uniform visual style is required.
 
-## 反馈与节奏
+Explain how information hierarchy, color, typography, asset provenance, composition safe areas, motion and transitions support the narrative. Visuals must remain readable at the target size; dynamic segments should support locating a specified time when needed. Present a short representative sample and revise it based on feedback, without treating one aesthetic as the default for the entire video.
 
-Director 按反馈范围、强度、意图和场景解释审美意见。视觉节奏需结合口播、焦点停留与镜头重叠审查。转场服务叙事，保留风格选择空间。见[全片门禁](17-continuous-review-and-delivery.md)。
+<a id="反馈与节奏"></a>
+## Feedback and rhythm
+
+The Director interprets aesthetic feedback in terms of scope, strength, intent and scene. Review visual rhythm together with narration, focal-point dwell time and shot overlap. Transitions serve the narrative while preserving stylistic choice. See [whole-video gates](17-continuous-review-and-delivery.md).

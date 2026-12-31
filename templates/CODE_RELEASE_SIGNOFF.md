@@ -1,15 +1,19 @@
-# 代码候选签收与发布决定
+<a id="代码候选签收与发布决定"></a>
+# Code candidate sign-off and release decision
 
-- PR 编号、PR head SHA、base SHA：
-- PR 正文、实际范围及后续变更：
-- 审查范围、环境和证据统一标识：
-- 初始状态：PENDING 的检查待执行。UNVERIFIED 的事项缺少可审计证据。
+> English (canonical) | [简体中文](zh-CN/CODE_RELEASE_SIGNOFF.md)
 
-## CI 证据
+- PR number, PR head SHA, base SHA:
+- PR body, actual scope and subsequent changes:
+- Shared identifier for review scope, environment and evidence:
+- Initial state: PENDING checks await execution. UNVERIFIED items lack auditable evidence.
 
-填写 GitHub Actions 实际检查名、运行链接、checked-out SHA 和结论。实际合并后 Push 的 SHA 单独记录。
+<a id="ci-证据"></a>
+## CI evidence
 
-| 矩阵 | PR head | PR 测试合并或 Merge Queue | 实际合并后 Push |
+Record actual GitHub Actions check names, run links, checked-out SHA and conclusion. Record actual post-merge Push SHA separately.
+
+| Matrix | PR head | PR test merge or Merge Queue | Actual post-merge Push |
 |---|---|---|---|
 | Linux / Python 3.10 | PENDING | PENDING | PENDING |
 | Linux / Python 3.11 | PENDING | PENDING | PENDING |
@@ -18,27 +22,31 @@
 | Windows / Python 3.11 | PENDING | PENDING | PENDING |
 | Windows / Python 3.14 | PENDING | PENDING | PENDING |
 
-## 独立 Reviewer 签收
+<a id="独立-reviewer-签收"></a>
+## Independent Reviewer sign-off
 
-- Reviewer、审查 SHA / 范围、独立于实现的核验方式：
-- 可复现证据及未关闭事项：
-- 签收日期与结论：UNVERIFIED
+- Reviewer, reviewed SHA / scope, verification independent of implementation:
+- Reproducible evidence and open items:
+- Date and conclusion: UNVERIFIED
 
-## R1 干净 Portable 验收
+<a id="r1-干净-portable-验收"></a>
+## R1 clean Portable acceptance
 
-- 验收人、新克隆或公开导出 SHA、隔离范围、远程连接观察：
-- Quick Start、能力发现、无私人上下文的生产准备：
-- 证据及结论：UNVERIFIED
+- Acceptor, fresh clone/public export SHA, isolation scope, remote connection observations:
+- Quick Start, capability discovery, production preparation without private context:
+- Evidence and conclusion: UNVERIFIED
 
-## R1/R2 联合验收
+<a id="r1r2-联合验收"></a>
+## R1/R2 joint acceptance
 
-- 验收人、候选 SHA、Portable 到 v2 候选与锁定核验：
-- 合成及真实下游证据分别列示：
-- 证据及结论：UNVERIFIED
+- Acceptor, candidate SHA, Portable through v2 candidate and lock verification:
+- List synthetic and real downstream evidence separately:
+- Evidence and conclusion: UNVERIFIED
 
-## 推荐版本决定
+<a id="推荐版本决定"></a>
+## Recommended version decision
 
-- 维护者、日期和依据：
-- 当前状态（暂无推荐版本 / 推荐 Commit / 正式 Release）：
-- 对应 SHA/Tag、实际合并后的公开测试链接、兼容范围和未验证风险：
-- 下次复核条件：
+- Maintainer, date and basis:
+- Current state (no recommended version / recommended Commit / formal Release):
+- SHA/Tag, actual post-merge public test links, compatibility scope and unverified risks:
+- Next review conditions:

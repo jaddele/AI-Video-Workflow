@@ -1,14 +1,18 @@
-# 安装与复验
+<a id="安装与复验"></a>
+# Installation and verification
 
-## Python 版本
+> English (canonical) | [简体中文](zh-CN/21-install-and-verify.md)
 
-最低支持版本为 Python 3.10。v0.2.0 对应的 [GitHub Actions 运行 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) 在 Ubuntu 24.04 和 Windows Server 2022 上分别通过 Python 3.10、3.11、3.14 的测试，共六项作业。Python 3.12、3.13 不在该矩阵中。运行命令应使用 Python 3，Unix 系统通常用 `python3`。下文以 `python` 代表已选的解释器。
+<a id="python-版本"></a>
+## Python versions
 
-Python 负责配置、时基、验证和调用媒体进程。FFmpeg 与 ffprobe 是两个外部命令，与 Python 独立安装。Python 包或虚拟环境不会提供这两个二进制。工程需要它们生成或校验媒体、运行 Timeline 全套集成测试和 v1/v2 合成示例。缺少媒体工具时，Workflow 测试、公开文档和独立的 Markdown/Schema 审查仍可运行。精确字节复验需固定 FFmpeg 的版本、构建与参数。
+Minimum supported Python is 3.10. The v0.2.0 [GitHub Actions run 52284252115](https://github.com/jaddele/AI-Video-Workflow/actions/runs/52284252115) passed six jobs: Python 3.10, 3.11 and 3.14 on Ubuntu 24.04 and Windows Server 2022. Python 3.12/3.13 are outside that matrix. Use Python 3, commonly `python3` on Unix. Below, `python` means the selected interpreter.
+
+Python handles configuration, timebases, validation and media subprocesses. FFmpeg and ffprobe are external commands installed independently; a Python package or virtual environment does not supply these binaries. They are needed for media generation/validation, the complete Timeline integration suite and v1/v2 synthetic examples. Without them, Workflow tests, public docs and independent Markdown/Schema review remain available. Byte-exact revalidation requires pinned FFmpeg version, build and arguments.
 
 ## Windows
 
-在 [FFmpeg 下载页](https://ffmpeg.org/download.html) 的 Windows 区进入 [Gyan 构建](https://www.gyan.dev/ffmpeg/builds/)，下载 `ffmpeg-release-essentials.zip` 并在下载目录打开 PowerShell。以下步骤解压到新目录，并在当前终端启用两个工具。
+From the Windows section of the [FFmpeg download page](https://ffmpeg.org/download.html), open [Gyan builds](https://www.gyan.dev/ffmpeg/builds/), download `ffmpeg-release-essentials.zip` and open PowerShell in the download directory. These steps extract into a new directory and enable both tools in the current terminal.
 
 ```powershell
 $zip = Join-Path (Get-Location).Path 'ffmpeg-release-essentials.zip'
@@ -25,13 +29,13 @@ ffmpeg -version
 ffprobe -version
 ```
 
-需要长期使用时，可把同一个 `bin` 目录添加到 Windows 用户 PATH，然后新开终端。使用旧基线时，应取得当时的构建并验证完整版本，当前下载版本不保证相同。
+For persistent use, add the same `bin` directory to Windows user PATH and open a new terminal. For an older baseline, obtain that historical build and verify the full version; current downloads are not guaranteed to match.
 
-普通权限下，创建测试用的文件或目录符号链接可能报 `WinError 1314`，表示当前进程缺少创建符号链接所需的权限。相关 Timeline 用例调用 `skipTest`，跳过的方法或子测试不计入 PASS。若系统已启用 Windows 开发者模式，或终端具备创建符号链接的权限，可重跑 `python -B tools/ci_tests.py timeline`，以输出中的跳过记录确认实际覆盖范围。参见 [Python 符号链接权限说明](https://docs.python.org/3.14/library/os.html#os.symlink)。
+Creating test file/directory symlinks under normal privileges may produce `WinError 1314`, meaning the process lacks symlink creation permission. Relevant Timeline cases call `skipTest`; skipped methods/subtests do not count as PASS. If Windows Developer Mode is already enabled or the terminal has symlink privileges, rerun `python -B tools/ci_tests.py timeline` and inspect skip records for actual coverage. See [Python symlink permissions](https://docs.python.org/3.14/library/os.html#os.symlink).
 
 ## Linux
 
-Debian 或 Ubuntu 用发行版包管理器安装。Ubuntu 24.04 如查不到 `ffmpeg`，请检查该系统是否启用了 Universe 软件源。包使用管理员权限安装。[Ubuntu 软件包](https://packages.ubuntu.com/noble/ffmpeg)
+On Debian/Ubuntu, install through the distribution package manager. If Ubuntu 24.04 cannot find `ffmpeg`, check whether Universe is enabled. Package installation needs administrator privileges. [Ubuntu package](https://packages.ubuntu.com/noble/ffmpeg)
 
 ```sh
 sudo apt update
@@ -43,7 +47,7 @@ ffprobe -version
 
 ## macOS
 
-已安装 Homebrew 时，可以按其提供的公式安装。先按 Homebrew 安装器说明设置 shell 环境，再执行以下命令。[Homebrew FFmpeg 公式](https://formulae.brew.sh/formula/ffmpeg)
+With Homebrew already installed, use its formula. Set up the shell environment according to the Homebrew installer before running these commands. [Homebrew FFmpeg formula](https://formulae.brew.sh/formula/ffmpeg)
 
 ```sh
 brew install ffmpeg
@@ -52,21 +56,22 @@ ffmpeg -version
 ffprobe -version
 ```
 
-依赖就绪后，从仓库根运行 `python -B tools/ci_tests.py workflow` 和 `python -B tools/ci_tests.py timeline`。安装步骤依据官方资料整理。托管 CI 覆盖 Ubuntu 和 Windows。macOS 安装与运行尚未取得同等复验证据。
+Once dependencies are ready, run `python -B tools/ci_tests.py workflow` and `python -B tools/ci_tests.py timeline` from repository root. Installation steps are based on official documentation. Hosted CI covers Ubuntu and Windows; macOS installation/execution lacks equivalent revalidation evidence.
 
-## Skill 的安装、发现与激活
+<a id="skill-的安装发现与激活"></a>
+## Skill installation, discovery and activation
 
-从本仓库根目录操作。安装 [Video Workflow](../skills/video-workflow/) 或 [Video Reverse Analysis](../skills/video-reverse-analysis/) 时复制整个同名目录，保留 SKILL.md 与所有相对引用。逆向分析的 references/ 随目录复制。制作 Skill 涉及仓库公开文档和模板，执行时要能定位本仓库根。
+Work from repository root. Install [Video Workflow](../skills/video-workflow) or [Video Reverse Analysis](../skills/video-reverse-analysis) by copying the complete same-named directory, preserving SKILL.md and relative references. Include reverse analysis's `references/`. The production Skill uses public repository docs/templates, so execution must locate this repository root.
 
-| 宿主 | 项目安装示例 | 发现证据与显式调用 |
+| Host | Project installation example | Discovery evidence and explicit invocation |
 | --- | --- | --- |
-| Codex CLI 或支持此机制的宿主 | 仓库根下 .agents/skills/video-workflow/ | 从仓库根启动，使用 /skills 或技能选择器查找，再显式选择或用 $video-workflow 调用。 |
-| Claude Code | 仓库根下 .claude/skills/video-workflow/ | 从同一仓库启动，确认出现 /video-workflow，再用该命令调用。 |
-| 其他平台 | 使用该宿主公开文档指定的位置或导入方式 | 用该平台的技能列表、运行回执或显式导入。也可提供本仓库 SKILL.md 路径，按手工流程执行。 |
+| Codex CLI or a host supporting this mechanism | `.agents/skills/video-workflow/` under repository root | Start from root, find it through `/skills` or the selector, then explicitly select it or invoke `$video-workflow`. |
+| Claude Code | `.claude/skills/video-workflow/` under repository root | Start in the same repository, confirm `/video-workflow` appears and invoke it. |
+| Other platforms | Use the location/import method in that host's public documentation | Use its Skill list, execution receipt or explicit import. Alternatively provide repository SKILL.md path and follow the manual workflow. |
 
-平台路径以其自身文档为准。[OpenAI Skill 指南](https://learn.chatgpt.com/docs/build-skills) · [Claude Code Skill 指南](https://code.claude.com/docs/en/skills)
+Platform documentation governs paths. [OpenAI Skill guide](https://learn.chatgpt.com/docs/build-skills) · [Claude Code Skill guide](https://code.claude.com/docs/en/skills)
 
-以下为 PowerShell 中的项目安装示例。把 `$hostSkills` 换成相应宿主的目录。若安装位置已有版本，先比较来源和摘要。
+PowerShell project installation example follows. Replace `$hostSkills` with the host's directory. If already installed, compare provenance/digests before replacement.
 
 ```powershell
 $skillName = 'video-reverse-analysis'
@@ -90,5 +95,4 @@ $diff = @(Compare-Object @(Get-SkillDigests $src) @(Get-SkillDigests $dst) -Prop
 if ($diff.Count) { $diff; throw 'Skill copy differs from source' }
 ```
 
-分别记录文件存在、宿主已发现、会话已加载、任务已激活。SHA-256 一致只证明文件字节一致。技能列表证明发现。加载以运行界面或日志里的技能调用、实际读取入口及引用为依据。首次可交给制作执行者一项无媒体、无写入的预检，要求指出适用阶段、引用的规范和所需授权。核对输出实际遵循该 Skill 的阶段门，再记录激活。缺少证据的状态记为 UNVERIFIED。
-
+Record file existence, host discovery, session loading and task activation separately. Equal SHA-256 proves only byte identity. The Skill list proves discovery. Loading evidence comes from the runtime UI/log's Skill call and actual entry/reference reads. For a first check, give the production executor a media-free, read-only preflight and ask for applicable stage, cited standards and needed authorization. Check that output follows the Skill's gates before recording activation. States lacking evidence are UNVERIFIED.
