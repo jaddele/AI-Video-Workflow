@@ -34,6 +34,8 @@
 <a id="shotsjson-downstream-consumer-contract"></a>
 ## shots.json 下游消费契约
 
+真实项目消费者接入后的证据采集、全长输出验收与证据等级见 [真实项目消费者接入与生产证据验收](22-real-consumer-acceptance.md)。本节定义数据契约，该文档补充实际消费与成片证据边界。
+
 第 5 阶段向 Assets 和制作工程交接时，用 [`storyboard.py`](../../timeline-engine/storyboard.py) 将 `storyboard.md` 主表与从第 0 个采样帧到音频末尾的完整 v2 候选编译为派生文件 `shots.json`。交接时同时提供同版本的分镜、候选目录、项目确认的 `lock_id` 和帧率。生产导出须使用 `--require-approval`，并一并传入 `--approval`（项目正式批准的 Timeline Lock JSON）、`--audio`（已锁定的源 PCM WAV）、`--srt`（已锁定的工作 SRT）。参数和复验命令见 [Timeline Engine](../../timeline-engine/README.zh-CN.md#validate-existing-shotsjson)。
 
 **顶层字段**

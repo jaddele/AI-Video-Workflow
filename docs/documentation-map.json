@@ -26,8 +26,8 @@
     {
       "canonical": "README.md",
       "zh_CN": "README.zh-CN.md",
-      "canonical_sha256": "a9ee2ddeea33c5fb9be406531f34822b98348e7e844541a1927ca165ff4de7ab",
-      "translation_sha256": "888754ca7bcca59e3fefcc2e4a60d2dfd7238e2657df05985d49aabe123225bc",
+      "canonical_sha256": "0e0e35afb910fc3febb5d1fd6dd6e2413ae171991d0138539fa61fe6bb43e3c6",
+      "translation_sha256": "e838f1ace011323664b7640a4db93d349f1215cc91f50682e055910bd2eb3a4f",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -44,8 +44,8 @@
     {
       "canonical": "docs/02-production-workflow.md",
       "zh_CN": "docs/zh-CN/02-production-workflow.md",
-      "canonical_sha256": "f2f2eed4f356779712abe6527bedd927d1292432a08563ae72e3c74b97c6754b",
-      "translation_sha256": "4776a38f0e588e8afc9b2ea9207e413bf0dbda8d37921d0cc23b71196c8de484",
+      "canonical_sha256": "c513f5c3076bec61b55e4d68698a5428a183557a4734af88e1d3ff8ef36150f9",
+      "translation_sha256": "5675a23dd89f763e5c2ff264862cc0708a058f93d9a1d1b5adaecb18bf76b9d7",
       "allowed_verbatim_cjk": [
         "简体中文",
         "剪映"
@@ -226,6 +226,15 @@
       ]
     },
     {
+      "canonical": "docs/22-real-consumer-acceptance.md",
+      "zh_CN": "docs/zh-CN/22-real-consumer-acceptance.md",
+      "canonical_sha256": "929fb414d267e7a75dcd12d016dff7ae9395170da348bd9f78b322403efdcbc9",
+      "translation_sha256": "5918fca574fe35220db894e4497a768f1506dce6c5a8308ee39d69ae6c2f199d",
+      "allowed_verbatim_cjk": [
+        "简体中文"
+      ]
+    },
+    {
       "canonical": "docs/DIRECTOR_READ_FIRST.md",
       "zh_CN": "docs/zh-CN/DIRECTOR_READ_FIRST.md",
       "canonical_sha256": "433c7a716846ff45e06d5c3c732714a5fb7be9429aa49a04a4d4d88e1ee20b36",
@@ -237,8 +246,8 @@
     {
       "canonical": "docs/DOCUMENTATION_INDEX.md",
       "zh_CN": "docs/zh-CN/DOCUMENTATION_INDEX.md",
-      "canonical_sha256": "a925f9bb4fb84185a14acfbd19ac5ff9e8381a5596279761a05b741e5322bf66",
-      "translation_sha256": "943e699afc1280138ad3367399d2f3362f3239ddd6ee3e82a3c915b42d779241",
+      "canonical_sha256": "a6b98ce0249574d8254b1d0482834b7385bd6c0d7f873c4e4a447bf6dd6c4d04",
+      "translation_sha256": "d5dfecf0d5d62dc4d17b227d30e09ac9c1e14b9343f08adff387f2336631fec7",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]

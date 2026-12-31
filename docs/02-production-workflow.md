@@ -34,6 +34,8 @@ At closeout, verify agreed storage locations under [knowledge persistence](17-co
 <a id="shotsjson-下游消费契约"></a>
 ## shots.json downstream consumer contract
 
+For evidence collection after real project integration, full-length output acceptance and evidence levels, see [real project consumer integration and production evidence acceptance](22-real-consumer-acceptance.md). This section defines the data contract; that guide supplements actual consumption and deliverable evidence boundaries.
+
 When stage 5 hands work to Assets and the production project, use [`storyboard.py`](../timeline-engine/storyboard.py) to compile the main `storyboard.md` table and a complete v2 candidate spanning sample frame 0 through the end of the audio into derived `shots.json`. Supply the same-version storyboard, candidate directory, project-confirmed `lock_id` and frame rate. Production export must use `--require-approval` together with `--approval` (the project's formally approved Timeline Lock JSON), `--audio` (locked source PCM WAV) and `--srt` (locked working SRT). See [Timeline Engine](../timeline-engine/README.md#validate-existing-shotsjson) for arguments and revalidation commands.
 
 **Top-level fields**

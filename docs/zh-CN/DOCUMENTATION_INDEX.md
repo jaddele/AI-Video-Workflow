@@ -34,6 +34,7 @@
 | [docs/19-personal-memory-integration.md](../19-personal-memory-integration.md) | [docs/zh-CN/19-personal-memory-integration.md](19-personal-memory-integration.md) | 维护中的正式文档 |
 | [docs/20-code-review-and-release-gates.md](../20-code-review-and-release-gates.md) | [docs/zh-CN/20-code-review-and-release-gates.md](20-code-review-and-release-gates.md) | 维护中的正式文档 |
 | [docs/21-install-and-verify.md](../21-install-and-verify.md) | [docs/zh-CN/21-install-and-verify.md](21-install-and-verify.md) | 维护中的正式文档 |
+| [docs/22-real-consumer-acceptance.md](../22-real-consumer-acceptance.md) | [docs/zh-CN/22-real-consumer-acceptance.md](22-real-consumer-acceptance.md) | 维护中的正式文档 |
 | [docs/DIRECTOR_READ_FIRST.md](../DIRECTOR_READ_FIRST.md) | [docs/zh-CN/DIRECTOR_READ_FIRST.md](DIRECTOR_READ_FIRST.md) | 维护中的正式文档 |
 | [docs/DOCUMENTATION_INDEX.md](../DOCUMENTATION_INDEX.md) | [docs/zh-CN/DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) | 维护中的正式文档 |
 | [docs/DOCUMENTATION_LANGUAGE_POLICY.md](../DOCUMENTATION_LANGUAGE_POLICY.md) | [docs/zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md](DOCUMENTATION_LANGUAGE_POLICY.md) | 维护中的正式文档 |
