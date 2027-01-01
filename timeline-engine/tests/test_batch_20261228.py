@@ -5,12 +5,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from fractions import Fraction
 from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parents[1]
 ROOT = ENGINE.parent
 sys.path.insert(0, str(ENGINE))
 import artifacts
+from storyboard import load_production_shots
 
 
 class CliIntegrationTests(unittest.TestCase):
@@ -75,6 +77,143 @@ class CliIntegrationTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stderr)
         self.assertIn('Output missing or differs', result.stderr)
         self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, expected)
+
+
+    def test_synthetic_approval_requires_v2(self):
+        out = self.root / 'example'
+        result = subprocess.run([sys.executable, '-B', str(ROOT / 'examples/synthetic-timeline/generate.py'),
+                                 '--with-approval', '--output', str(out)],
+                                cwd=self.root, capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn('--with-approval requires --v2', result.stderr)
+        self.assertFalse(out.exists())
+
+    def test_v2_example_approval_cli_export_is_consumable(self):
+        out = self.root / 'approved'
+        command = [sys.executable, '-B', str(ROOT / 'examples/synthetic-timeline/generate.py'), '--v2']
+        result = subprocess.run(command + ['--with-approval', '--output', str(out)],
+                                cwd=self.root, capture_output=True, text=True, timeout=60)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        approval = out / 'approval.json'
+        audio = out / 'synthetic.wav'
+        srt = out / 'synthetic.srt'
+        candidate = out / 'candidate-v01'
+        lock_id = 'synthetic-example'
+        fps = Fraction(30)
+        sha = artifacts.digest(approval)
+        self.assertIn(f'Timeline Lock consistency verified: {sha}', result.stdout)
+        self.assertEqual(result.stdout.count('2 shots; 90 frames validated'), 2)
+
+        schema = json.loads((ROOT / 'resources/timeline-lock-approval.schema.json').read_bytes())
+        record = json.loads(approval.read_bytes())
+        self.assertEqual(set(record), set(schema['required']) | {'pcm_bit_depth'})
+        self.assertIn(record['pcm_bit_depth'], schema['properties']['pcm_bit_depth']['enum'])
+        self.assertEqual(record, {
+            'schema_version': 1, 'lock_id': lock_id,
+            'source_audio_sha256': artifacts.digest(audio), 'source_srt_sha256': artifacts.digest(srt),
+            'sample_rate': 48000, 'sample_count': 144000, 'channels': 1, 'pcm_bit_depth': 16,
+            'duration': {'numerator': 3, 'denominator': 1}, 'fps': {'numerator': 30, 'denominator': 1},
+            'approver': 'Synthetic example only — not a real approver',
+            'approved_at': '2000-01-01T00:00:00Z',
+            'approval_evidence': 'Synthetic fixture for mechanical validation only; not evidence of human authorization',
+        })
+        shots = out / 'shots.json'
+        data = load_production_shots(shots, out / 'storyboard.md', candidate, lock_id, fps,
+                                     approval=approval, audio=audio, srt=srt)
+        self.assertEqual(data, json.loads(shots.read_bytes()))
+        self.assertEqual(data['schemaVersion'], 2)
+        self.assertEqual(data['approval_sha256'], sha)
+        self.assertEqual(data['total_frames'], 90)
+        self.assertIn('Synthetic consumer S01: [0, 38) cues=C0011', result.stdout)
+        self.assertIn('Synthetic consumer S02: [38, 90) cues=C0024', result.stdout)
+        self.assertIn('SYNTHETIC_TESTED: loader consumed 2 shots; 90/90 frames; no rendering', result.stdout)
+        self.assertEqual([(shot['start_frame'], shot['end_frame']) for shot in data['shots']],
+                         [(0, 38), (38, 90)])
+        self.assertEqual([shot['cue_ids'] for shot in data['shots']], [['C0011'], ['C0024']])
+        # Compare this fixture to every applicable constraint in the existing approval Schema.
+        for key, value in record.items():
+            prop = schema['properties'][key]
+            with self.subTest(schema_field=key):
+                if prop.get('type') == 'integer':
+                    self.assertIs(type(value), int)
+                    if 'minimum' in prop:
+                        self.assertGreaterEqual(value, prop['minimum'])
+                elif prop.get('type') == 'string':
+                    self.assertIsInstance(value, str)
+                    self.assertGreaterEqual(len(value), prop.get('minLength', 0))
+                    if 'pattern' in prop:
+                        self.assertRegex(value, prop['pattern'])
+                elif '$ref' in prop:
+                    ratio = schema['$defs']['ratio']
+                    self.assertEqual(set(value), set(ratio['required']))
+                    for part, number in value.items():
+                        self.assertIs(type(number), int)
+                        self.assertGreaterEqual(number, ratio['properties'][part]['minimum'])
+                elif 'const' in prop:
+                    self.assertIs(type(value), type(prop['const']))
+                    self.assertEqual(value, prop['const'])
+                else:
+                    self.fail(f'Unhandled approval fixture constraint: {key}')
+                if 'const' in prop:
+                    self.assertEqual(value, prop['const'])
+                if 'enum' in prop:
+                    self.assertIn(value, prop['enum'])
+        from datetime import datetime
+        self.assertIsNotNone(datetime.fromisoformat(record['approved_at'].replace('Z', '+00:00')).tzinfo)
+        before = {str(path.relative_to(out)): path.read_bytes() for path in out.rglob('*') if path.is_file()}
+        repeated = subprocess.run(command + ['--with-approval', '--output', str(out)],
+                                  cwd=self.root, capture_output=True, timeout=30)
+        self.assertNotEqual(repeated.returncode, 0)
+        self.assertEqual({str(path.relative_to(out)): path.read_bytes()
+                          for path in out.rglob('*') if path.is_file()}, before)
+
+
+        ordinary = self.root / 'ordinary'
+        subprocess.run(command + ['--output', str(ordinary)], cwd=self.root,
+                       capture_output=True, check=True, timeout=60)
+        self.assertFalse((ordinary / 'approval.json').exists())
+        ordinary_shots = json.loads((ordinary / 'shots.json').read_bytes())
+        self.assertIsNone(ordinary_shots['approval_sha256'])
+        self.assertEqual(ordinary_shots['shots'], data['shots'])
+        with self.assertRaisesRegex(ValueError, 'non-null v2 approval_sha256'):
+            load_production_shots(ordinary / 'shots.json', ordinary / 'storyboard.md',
+                                  ordinary / 'candidate-v01', lock_id, fps,
+                                  approval=approval, audio=ordinary / 'synthetic.wav',
+                                  srt=ordinary / 'synthetic.srt')
+        # Exercise rejection through the actual approval-requiring CLI and loader.
+        original_approval = approval.read_bytes()
+        check = [sys.executable, '-B', str(ENGINE / 'storyboard.py'),
+                 '--storyboard', str(out / 'storyboard.md'), '--candidate', str(candidate),
+                 '--lock-id', lock_id, '--fps', str(fps), '--require-approval',
+                 '--approval', str(approval), '--audio', str(audio), '--srt', str(srt),
+                 '--check-output', str(shots)]
+        protected_shots = shots.read_bytes()
+        for field, value, message in [('lock_id', 'wrong-lock', 'Candidate lockId'),
+                                      ('source_audio_sha256', '0' * 64, 'SHA-256 mismatch')]:
+            with self.subTest(invalid_approval=field):
+                changed = dict(record, **{field: value})
+                approval.write_text(json.dumps(changed), encoding='utf-8')
+                rejected = subprocess.run(check, capture_output=True, text=True, timeout=30)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn(message, rejected.stderr)
+                with self.assertRaisesRegex(ValueError, message):
+                    load_production_shots(shots, out / 'storyboard.md', candidate, lock_id, fps,
+                                          approval=approval, audio=audio, srt=srt)
+                self.assertEqual(shots.read_bytes(), protected_shots)
+        approval.write_bytes(original_approval)
+        original_srt = srt.read_bytes()
+        srt.write_bytes(original_srt + b'\n')
+        rejected = subprocess.run(check, capture_output=True, text=True, timeout=30)
+        self.assertNotEqual(rejected.returncode, 0)
+        self.assertIn('SHA-256 mismatch', rejected.stderr)
+        with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+            load_production_shots(shots, out / 'storyboard.md', candidate, lock_id, fps,
+                                  approval=approval, audio=audio, srt=srt)
+        self.assertEqual(shots.read_bytes(), protected_shots)
+        srt.write_bytes(original_srt)
+        self.assertEqual(load_production_shots(shots, out / 'storyboard.md', candidate, lock_id, fps,
+                                              approval=approval, audio=audio, srt=srt), data)
+
 
 
 class PublicationTests(unittest.TestCase):

@@ -40,6 +40,7 @@
 | `docs/19-personal-memory-integration.md` | 公共流程与工程规范 |
 | `docs/20-code-review-and-release-gates.md` | 代码审查、分支保护建议与发布门 |
 | `docs/21-install-and-verify.md` | Python/FFmpeg 三平台安装与验证、Skill 宿主安装、发现和激活说明 |
+| `docs/22-real-consumer-acceptance.md` | 真实项目消费者接入验收步骤和证据等级边界；不提供内置渲染器，不声称公共生产可复现 |
 | `docs/DIRECTOR_READ_FIRST.md` | 采用 V0.2 工作树角色契约，补事实核验、人工听辨、完整性职责与入口互引，审核细则指向质量规范 |
 | `docs/FUTURE_DEVELOPMENT_BACKLOG.md` | 公开的、脱敏后的延后开发方向、风险约束、验证指标和重启条件；不代表已实现能力，不承载私人开发者记忆 |
 | `examples/synthetic-timeline/README.md` | 合成 v1/v2 示例、输出边界与只读复验 |
@@ -131,6 +132,7 @@
 | `docs/zh-CN/19-personal-memory-integration.md` | `docs/19-personal-memory-integration.md` 的完整简体中文阅读译本；规则与接口一致 |
 | `docs/zh-CN/20-code-review-and-release-gates.md` | `docs/20-code-review-and-release-gates.md` 的完整简体中文阅读译本；规则与接口一致 |
 | `docs/zh-CN/21-install-and-verify.md` | `docs/21-install-and-verify.md` 的完整简体中文阅读译本；规则与接口一致 |
+| `docs/zh-CN/22-real-consumer-acceptance.md` | `docs/22-real-consumer-acceptance.md` 的完整简体中文阅读译本；证据等级及边界一致 |
 | `docs/zh-CN/DIRECTOR_READ_FIRST.md` | `docs/DIRECTOR_READ_FIRST.md` 的完整简体中文阅读译本；规则与接口一致 |
 | `docs/zh-CN/DOCUMENTATION_INDEX.md` | `docs/DOCUMENTATION_INDEX.md` 的完整简体中文阅读译本；规则与接口一致 |
 | `docs/zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md` | `docs/DOCUMENTATION_LANGUAGE_POLICY.md` 的完整简体中文阅读译本；规则与接口一致 |

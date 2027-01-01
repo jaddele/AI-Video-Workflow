@@ -32,6 +32,7 @@ English is canonical; every maintained document has a complete Simplified Chines
 | [docs/19-personal-memory-integration.md](19-personal-memory-integration.md) | [docs/zh-CN/19-personal-memory-integration.md](zh-CN/19-personal-memory-integration.md) | Maintained documentation |
 | [docs/20-code-review-and-release-gates.md](20-code-review-and-release-gates.md) | [docs/zh-CN/20-code-review-and-release-gates.md](zh-CN/20-code-review-and-release-gates.md) | Maintained documentation |
 | [docs/21-install-and-verify.md](21-install-and-verify.md) | [docs/zh-CN/21-install-and-verify.md](zh-CN/21-install-and-verify.md) | Maintained documentation |
+| [docs/22-real-consumer-acceptance.md](22-real-consumer-acceptance.md) | [docs/zh-CN/22-real-consumer-acceptance.md](zh-CN/22-real-consumer-acceptance.md) | Maintained documentation |
 | [docs/DIRECTOR_READ_FIRST.md](DIRECTOR_READ_FIRST.md) | [docs/zh-CN/DIRECTOR_READ_FIRST.md](zh-CN/DIRECTOR_READ_FIRST.md) | Maintained documentation |
 | [docs/DOCUMENTATION_INDEX.md](DOCUMENTATION_INDEX.md) | [docs/zh-CN/DOCUMENTATION_INDEX.md](zh-CN/DOCUMENTATION_INDEX.md) | Maintained documentation |
 | [docs/DOCUMENTATION_LANGUAGE_POLICY.md](DOCUMENTATION_LANGUAGE_POLICY.md) | [docs/zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md](zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md) | Maintained documentation |

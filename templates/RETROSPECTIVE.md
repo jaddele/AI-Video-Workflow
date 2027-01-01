@@ -3,6 +3,8 @@
 
 > English (canonical) | [简体中文](zh-CN/RETROSPECTIVE.md)
 
+Default to a short review in the existing project record: outcome/accepted version, an important problem, reusable lesson and unknowns. Sections 1, 6 and 7 may supply only the relevant lines; do not require every field/table or a separate report. Sections 2 and 8 are optional deep time/cost/value analysis only for a concrete decision and adequate evidence. Do not require Creator timing, reconstruct active labor from machine/wall-clock time, or maintain a second ledger. Without reliable comparable data, net savings/ROI remain UNKNOWN. Use section 9 only for an actual closeout/cleanup task with its own authorization.
+
 - Project:
 - Review scope / version:
 - Status: in progress / stage retrospective / final retrospective
@@ -30,7 +32,7 @@
 - Content, visual, audio, technical and Creator acceptance:
 - Net-savings conclusion: section 8.
 
-Reference only key stage/final-snapshot results. Complete details and measurement evidence follow the [primary cost ledger](../docs/05-cost-and-permission.md#episode-production-cost-ledger).
+Only when time/cost analysis is triggered, reference key stage/final-snapshot results from available evidence; leave unmeasured items UNKNOWN. Complete details and measurement evidence follow the [primary cost ledger](../docs/05-cost-and-permission.md#episode-production-cost-ledger).
 
 <a id="3-仓库能力复用情况"></a>
 ## 3. Repository capability reuse

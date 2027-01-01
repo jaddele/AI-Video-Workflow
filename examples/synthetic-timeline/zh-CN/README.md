@@ -27,6 +27,21 @@ python <repo>/timeline-engine/storyboard.py --storyboard demo-v2/storyboard.md -
 如果提示已有输出，换一个新目录。媒体工具缺失时检查两个命令是否均可从当前终端使用。`--check` 或 `--check-output` 失败时核对候选、锁定编号、FPS 及输入哈希，使用同一次生成的文件组。修改后的分镜应重新导出，再做只读校验。
 
 
+<a id="test-only-approved-v2-path"></a>
+## 测试专用批准 v2 路径
+
+默认 `--v2` 仍是不带批准的路径：不写批准记录，`approval_sha256` 为 null。若需用明确的合成夹具走通现有生产一致性检查，使用新的输出目录：
+
+```
+python <repo>/examples/synthetic-timeline/generate.py --v2 --with-approval --output demo-v2-approved
+python <repo>/timeline-engine/timeline_lock.py --approval demo-v2-approved/approval.json --audio demo-v2-approved/synthetic.wav --srt demo-v2-approved/synthetic.srt --candidate demo-v2-approved/candidate-v01 --fps 30
+python <repo>/timeline-engine/storyboard.py --storyboard demo-v2-approved/storyboard.md --candidate demo-v2-approved/candidate-v01 --lock-id synthetic-example --fps 30 --require-approval --approval demo-v2-approved/approval.json --audio demo-v2-approved/synthetic.wav --srt demo-v2-approved/synthetic.srt --check-output demo-v2-approved/shots.json
+```
+
+`--with-approval` 必须配合 `--v2`，无效组合在创建输出前失败。生成器按既有[批准 Schema](../../../resources/timeline-lock-approval.schema.json)生成 `approval.json`，批准人和证据明确标作合成测试，并使用固定夹具日期。它执行 Timeline Lock 校验、带 `--require-approval` 导出和复验，调用 `load_production_shots`，直接消费返回的镜头区间及 Cue 引用。输出应包括 `S01: [0, 38)` 对应 `C0011`、`S02: [38, 90)` 对应 `C0024`，以及 `SYNTHETIC_TESTED: loader consumed 2 shots; 90/90 frames; no rendering`。
+
+该夹具只证明合成证据第 4 级（L4）的一致性和 loader 返回值消费，不是真实批准人、Creator 授权、身份认证、渲染器或真实全长生产第 6 级（L6）。正式生产仍需项目获授权的批准流程。批准／输入不匹配由既有校验器／loader 拒绝，已有输出目录绝不覆盖。使用同次生成的权威输入，保留已验证快照或在使用前复验，不得以测试夹具代替项目批准。
+
 <a id="production-approval-boundary"></a>
 ## 生产批准边界
 

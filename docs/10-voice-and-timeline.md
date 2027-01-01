@@ -3,7 +3,7 @@
 
 > English (canonical) | [简体中文](zh-CN/10-voice-and-timeline.md)
 
-SRT exported from 剪映 is the current default interchange format. Locked human narration determines duration and listening experience; SRT provides traceable subtitle anchors; `storyboard.md` is the manually maintained shot timeline. Existing time labels may aid checking but must first be normalized to the millisecond timebase below.
+Always identify the approved narration version and timebase when narration is active. Apply the detailed WAV/SRT lock steps below only when the selected subtitle, precise synchronization or formal handoff path requires them; narration alone does not require an SRT. With no narration/audio, declare the project duration and timebase in the Brief/storyboard; do not manufacture voice WAV/SRT, a voice lock or Cue evidence. Existing formal `load_production_shots` remains unchanged: choosing it requires all approved WAV/SRT, candidate, storyboard, frame-rate and approval checks. For active narration, SRT exported from 剪映 is the default interchange format. Locked narration determines duration/listening experience; SRT supplies traceable anchors and `storyboard.md` maintains shots. Normalize existing time labels to the millisecond timebase below before using them.
 
 > Timeline Engine does not support overlapping subtitles. v1 rejects subtitles crossing extraction boundaries; v2 permits explicitly selected clipping and links storyboards through source Cue IDs. See [tool documentation](../timeline-engine/README.md) for configuration and candidate validation.
 
