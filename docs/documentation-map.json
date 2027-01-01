@@ -17,8 +17,8 @@
     {
       "canonical": "MANIFEST.md",
       "zh_CN": "MANIFEST.zh-CN.md",
-      "canonical_sha256": "a71aa824eb69713331c8a49def4cc0b070999c16961eb58921183d9a9e5bebbf",
-      "translation_sha256": "e54e8db1d7da6ffdfe341e2db8234be5dcd6552a35106426b71b900cff29e234",
+      "canonical_sha256": "2e88147b53d1e7bdbf63355ec570f9805db13aeb10e99de231bd0d88cc6417e0",
+      "translation_sha256": "ff2603debfa028728e12e6685050a7489d73fa9a1f79d015c667df0ea641cef3",
       "allowed_verbatim_cjk": [
         "简体中文"
       ]
@@ -466,8 +466,8 @@
     },
     {
       "path": "REVIEW_MATRIX.md",
-      "reason": "Remediation evidence snapshot; includes dated 2026-12-29 test results",
-      "sha256": "85f37abe2eeb71183dffb9b5acfc45b436a921b3e61fd5f29ae23846a78824d8"
+      "reason": "Remediation evidence ledger; retains dated 2026-12-29 snapshot and adds 2027-01-01 PR-head verification",
+      "sha256": "fb9141ef8c860865ea47f01d97a10da3ff98ff2814227c96ed59f9c144ac588b"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

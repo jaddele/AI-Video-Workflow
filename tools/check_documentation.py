@@ -117,6 +117,18 @@ def validate(root=ROOT):
             errors.append(f'{row["path"]}: exception lacks justification')
         if path.is_file() and digest(path) != row['sha256']:
             errors.append(f'{row["path"]}: preserved evidence/notice changed')
+    # The real-consumer guide must be registered exactly once in both inventories.
+    required_inventory_paths = (
+        'docs/22-real-consumer-acceptance.md',
+        'docs/zh-CN/22-real-consumer-acceptance.md',
+    )
+    for manifest in ('MANIFEST.md', 'MANIFEST.zh-CN.md'):
+        if manifest not in cache:  # Small synthetic checker fixtures may omit inventories.
+            continue
+        for required in required_inventory_paths:
+            rows = re.findall(r'^\| `' + re.escape(required) + r'` \|', cache[manifest], re.M)
+            if len(rows) != 1:
+                errors.append(f'{manifest}: expected exactly one inventory row for {required}; found {len(rows)}')
     checked_links = 0
     for row in pairs:
         en, zh = row['canonical'], row['zh_CN']

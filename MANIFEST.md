@@ -40,6 +40,7 @@ The table records tracked and non-ignored new files in the review candidate by p
 | `docs/19-personal-memory-integration.md` | Public process and engineering rules |
 | `docs/20-code-review-and-release-gates.md` | Code review, recommended branch protection and release gates |
 | `docs/21-install-and-verify.md` | Three-platform Python/FFmpeg installation/verification, host Skill installation, discovery and activation |
+| `docs/22-real-consumer-acceptance.md` | Real project consumer acceptance steps and evidence-level boundaries; no built-in renderer or claim of public production reproducibility |
 | `docs/DIRECTOR_READ_FIRST.md` | Adopts V0.2 worktree role contract, adds fact-checking, manual listening, integrity responsibilities and cross-linked entries; detailed review follows quality rules |
 | `docs/FUTURE_DEVELOPMENT_BACKLOG.md` | Public sanitized deferred directions, risks, metrics and reopening conditions; no claim of implemented capabilities and no private developer memory |
 | `examples/synthetic-timeline/README.md` | Synthetic v1/v2 examples, output boundaries and read-only revalidation |
@@ -131,6 +132,7 @@ The table records tracked and non-ignored new files in the review candidate by p
 | `docs/zh-CN/19-personal-memory-integration.md` | Complete Simplified Chinese reading localization of `docs/19-personal-memory-integration.md`; same rules and interfaces |
 | `docs/zh-CN/20-code-review-and-release-gates.md` | Complete Simplified Chinese reading localization of `docs/20-code-review-and-release-gates.md`; same rules and interfaces |
 | `docs/zh-CN/21-install-and-verify.md` | Complete Simplified Chinese reading localization of `docs/21-install-and-verify.md`; same rules and interfaces |
+| `docs/zh-CN/22-real-consumer-acceptance.md` | Complete Simplified Chinese reading localization of `docs/22-real-consumer-acceptance.md`; same evidence levels and boundaries |
 | `docs/zh-CN/DIRECTOR_READ_FIRST.md` | Complete Simplified Chinese reading localization of `docs/DIRECTOR_READ_FIRST.md`; same rules and interfaces |
 | `docs/zh-CN/DOCUMENTATION_INDEX.md` | Complete Simplified Chinese reading localization of `docs/DOCUMENTATION_INDEX.md`; same rules and interfaces |
 | `docs/zh-CN/DOCUMENTATION_LANGUAGE_POLICY.md` | Complete Simplified Chinese reading localization of `docs/DOCUMENTATION_LANGUAGE_POLICY.md`; same rules and interfaces |
